@@ -26,6 +26,7 @@ from .wz_quantizer import (
     SideInfoColumnsCache,
     SideInfoMatrix,
     WZcfgQuant,
+    _SideInfoRows,
 )
 
 
@@ -169,7 +170,7 @@ class PriorEvaluation:
     """One prior model paired with the exact side information used to evaluate it."""
 
     model: EncoderDecoderLayeredRNN
-    side_information: SideInfoMatrix | torch.Tensor
+    side_information: SideInfoMatrix | _SideInfoRows | torch.Tensor
 
 
 class _WZRoundCodec(BaseRoundCodec):
@@ -279,6 +280,9 @@ class _WZRoundCodec(BaseRoundCodec):
         """Return data available where this child trains its quantizer."""
         raise NotImplementedError("Subclasses must return the quantizer training data.")
 
+    def set_previous_codec(self, previous: _WZRoundCodec | None) -> None:
+        """Accept an optional preceding codec; ordinary WZ rounds need no preceding weights."""
+
     def refresh_side_information(
         self, side_information: Sequence[HistoryVector]
     ) -> None:
@@ -310,8 +314,10 @@ class _WZRoundCodec(BaseRoundCodec):
         return self.quantizer
 
     def release_round_resources(self) -> None:
-        """Release transient encoded side-information columns after this client-round."""
+        """Release SI snapshots after this client-round; the protocol refreshes them before reuse."""
         self._side_info_columns_cache.clear()
+        assert self.quantizer.side_info_list_used is not None
+        self.quantizer.side_info_list_used.clear()
 
     def get_encod_payload(
         self, delta_vec: torch.Tensor, record: CancerRecord
@@ -467,6 +473,11 @@ class ServerSIPriorMixin:
     _server_si_prior_model: EncoderDecoderLayeredRNN | None = None
     server_si_prior_training_result: PriorTrainingResult | None = None
 
+    def release_round_resources(self) -> None:
+        """Release the server-SI snapshot after coding while keeping its trained prior."""
+        super().release_round_resources()
+        self._server_si_prior_side_information.clear()
+
     def set_server_si_prior_training(
         self,
         history: ReconstructionHistory,
@@ -555,6 +566,11 @@ class _CurrentTargetWZRoundCodec(_WZRoundCodec):
 
     si: list[HistoryVector]
     _send_quantizer_state: bool
+
+    def release_round_resources(self) -> None:
+        """Drop training-only SI references once the client-round has finished."""
+        super().release_round_resources()
+        self.si.clear()
 
     def extra_training_problems(
         self,
