@@ -1,0 +1,37 @@
+{
+  "removed": [
+    {
+      "path": "Experiments/history_distortion/results/svhn_seed44_round0_5_complete/layers.csv",
+      "bytes": 1914744,
+      "sha256": "690918d90368a1c90bd093bf1ca48735c7df696c7703e722493c1dd65e709188",
+      "rows": 7812,
+      "replacement": "layer_summary.csv",
+      "replacement_rows": 434
+    },
+    {
+      "path": "Experiments/history_distortion/results/svhn_seed44_round0_5_complete/magnitude_bins.csv",
+      "bytes": 8961150,
+      "sha256": "77ee6ed936befb2cdfeb4e794e1c0f16d0d5abf27ba774ff7a6d842d3b33495e",
+      "rows": 36407,
+      "replacement": "magnitude_summary.csv",
+      "replacement_rows": 49
+    },
+    {
+      "path": "Experiments/history_distortion/results/svhn_seed44_round_shared_20261005/layers.csv",
+      "bytes": 2527046,
+      "sha256": "f7c05aae2c4fe9a349199c7f608f8a10e3d39aa189e9f1722c45f5c198a401d2",
+      "rows": 10044,
+      "replacement": "layer_summary.csv",
+      "replacement_rows": 558
+    },
+    {
+      "path": "Experiments/history_distortion/results/svhn_seed44_round_shared_20261005/magnitude_bins.csv",
+      "bytes": 11761138,
+      "sha256": "03672b027bd878b4c43a47383534986859a9782b5bd0a657123668c58ad6722e",
+      "rows": 46809,
+      "replacement": "magnitude_summary.csv",
+      "replacement_rows": 63
+    }
+  ],
+  "pooling": "Sum additive statistics per method/layer or method/magnitude bin before forming error ratios; retain maxima, not averages of percentages. No pooled percentile is inferred."
+}

@@ -64,3 +64,13 @@ left open.
 Exact identity and shared router gradients work, but their training-round gain reverses when frozen.
 OMI beats TMI by 0.02457 bit yet ties T and loses to O; plain lag-1 OM is best by 0.00879 bit over O.
 Giving OM/TM raw-source local history at the encoder also loses about 0.012 bit to matched controls.
+
+### 2026-10 — History storage distortion
+[2026-10_history_storage_distortion](../../Archive/2026-10_history_storage_distortion/README.md)
+
+**How much distortion does compressed reconstruction history add to real updates?** On one
+seed-44 SVHN/ResNet18 trajectory, centered 18-bit-prefix storage changes exact zeros and has a
+large relative-error tail near zero. Round-shared factors reduce the >1% full-SI error fraction,
+but do not remove zero or small-value distortion. The archive retains five reports, six figures,
+compact measurements, pooled layer/magnitude tables, and regeneration code. This is a storage
+diagnostic; codec RD, deployment feasibility across workers, and FL convergence were not tested.
