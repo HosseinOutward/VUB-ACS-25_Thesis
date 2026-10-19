@@ -1,0 +1,73 @@
+{
+  "cohorts": {
+    "untrimmed": {
+      "current_e1_raw_mae_received_prefix_bins": {
+        "quantizer_prior_stage_rates": [
+          0.5222642802349425,
+          0.6015528756095394,
+          0.7849745579098152
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.5208344361744821,
+          0.5987560328406593,
+          0.7809855020605028
+        ],
+        "coder_stage_rates": [
+          0.5303893649966614,
+          0.6085145634245847,
+          0.7911744387213732
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.5303893649966614,
+          0.6085145634245847,
+          0.7911744387213732
+        ],
+        "stage_wmapes": [
+          54.23533634988587,
+          47.976296569957555,
+          34.56157201020166
+        ],
+        "wmape_db": [
+          -5.314353242918939,
+          -6.379465590601649,
+          -9.228130242943088
+        ],
+        "marginal_rate": 1.9114359617233276,
+        "observations": 3
+      }
+    },
+    "trimmed": {}
+  },
+  "common_distortion_db": [
+    -9.057299632824716,
+    -5.376759638658384
+  ],
+  "ranking_distortion_db": {
+    "current_e1_raw_mae_received_prefix_bins": null
+  },
+  "selection": [
+    {
+      "method": "current_e1_raw_mae_received_prefix_bins",
+      "seed": 43,
+      "gap_vs_all_o_percent": null,
+      "retained": false,
+      "reason": "unrankable stage curve or no shared span with all-O mean"
+    },
+    {
+      "method": "current_e1_raw_mae_received_prefix_bins",
+      "seed": 44,
+      "gap_vs_all_o_percent": null,
+      "retained": false,
+      "reason": "unrankable stage curve or no shared span with all-O mean"
+    },
+    {
+      "method": "current_e1_raw_mae_received_prefix_bins",
+      "seed": 45,
+      "gap_vs_all_o_percent": null,
+      "retained": false,
+      "reason": "unrankable stage curve or no shared span with all-O mean"
+    }
+  ]
+}

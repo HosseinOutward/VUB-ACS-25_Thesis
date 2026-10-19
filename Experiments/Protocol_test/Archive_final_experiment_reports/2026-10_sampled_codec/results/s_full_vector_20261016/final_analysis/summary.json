@@ -1,0 +1,226 @@
+{
+  "cohorts": {
+    "untrimmed": {
+      "O": {
+        "quantizer_prior_stage_rates": [
+          0.25185921788215637,
+          0.43684329092502594,
+          0.7336586564779282
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.24385812878608704,
+          0.4140235632658005,
+          0.7002959102392197
+        ],
+        "coder_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "stage_wmapes": [
+          71.97263827676255,
+          55.77755277644293,
+          37.49550860338841
+        ],
+        "wmape_db": [
+          -2.8566515446830816,
+          -5.070810883866873,
+          -8.52041502175781
+        ],
+        "marginal_rate": 1.5198059678077698,
+        "observations": 1
+      },
+      "current_e1_mae_received_prefix_bins_n3600000": {
+        "quantizer_prior_stage_rates": [
+          0.5026636881070126,
+          0.5822635616575349,
+          0.7658036781846838
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.5012555085122585,
+          0.5792822949588299,
+          0.76152029260993
+        ],
+        "coder_stage_rates": [
+          0.510694225409828,
+          0.5889582227726482,
+          0.771624775681425
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.510694225409828,
+          0.5889582227726482,
+          0.771624775681425
+        ],
+        "stage_wmapes": [
+          54.79570983821854,
+          47.95782865625856,
+          34.649900699611
+        ],
+        "wmape_db": [
+          -5.225068854591618,
+          -6.382809765822679,
+          -9.205960113206714
+        ],
+        "marginal_rate": 1.974444329738617,
+        "observations": 1
+      },
+      "current_e1_mae_received_prefix_bins_n11181642": {
+        "quantizer_prior_stage_rates": [
+          0.8052032366394997,
+          0.8052032366394997,
+          0.8052032366394997
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.8052032366394997,
+          0.8052032366394997,
+          0.8052032366394997
+        ],
+        "coder_stage_rates": [
+          0.80987962233096,
+          0.80987962233096,
+          0.80987962233096
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.80987962233096,
+          0.80987962233096,
+          0.80987962233096
+        ],
+        "stage_wmapes": [
+          33.45396082083819,
+          33.45396082083819,
+          33.45396082083819
+        ],
+        "wmape_db": [
+          -9.5110491209728,
+          -9.5110491209728,
+          -9.5110491209728
+        ],
+        "marginal_rate": 2.3741676807403564,
+        "observations": 1
+      }
+    },
+    "trimmed": {
+      "O": {
+        "quantizer_prior_stage_rates": [
+          0.25185921788215637,
+          0.43684329092502594,
+          0.7336586564779282
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.24385812878608704,
+          0.4140235632658005,
+          0.7002959102392197
+        ],
+        "coder_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "stage_wmapes": [
+          71.97263827676255,
+          55.77755277644293,
+          37.49550860338841
+        ],
+        "wmape_db": [
+          -2.8566515446830816,
+          -5.070810883866873,
+          -8.52041502175781
+        ],
+        "marginal_rate": 1.5198059678077698,
+        "observations": 1
+      },
+      "current_e1_mae_received_prefix_bins_n3600000": {
+        "quantizer_prior_stage_rates": [
+          0.5026636881070126,
+          0.5822635616575349,
+          0.7658036781846838
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.5012555085122585,
+          0.5792822949588299,
+          0.76152029260993
+        ],
+        "coder_stage_rates": [
+          0.510694225409828,
+          0.5889582227726482,
+          0.771624775681425
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.510694225409828,
+          0.5889582227726482,
+          0.771624775681425
+        ],
+        "stage_wmapes": [
+          54.79570983821854,
+          47.95782865625856,
+          34.649900699611
+        ],
+        "wmape_db": [
+          -5.225068854591618,
+          -6.382809765822679,
+          -9.205960113206714
+        ],
+        "marginal_rate": 1.974444329738617,
+        "observations": 1
+      }
+    }
+  },
+  "common_distortion_db": [
+    -8.52041502175781,
+    -5.225068854591618
+  ],
+  "ranking_distortion_db": {
+    "O": [
+      -8.52041502175781,
+      -2.8566515446830816
+    ],
+    "current_e1_mae_received_prefix_bins_n3600000": [
+      -8.52041502175781,
+      -5.225068854591618
+    ],
+    "current_e1_mae_received_prefix_bins_n11181642": null
+  },
+  "selection": [
+    {
+      "method": "O",
+      "seed": 43,
+      "gap_vs_all_o_percent": 0.0,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "current_e1_mae_received_prefix_bins_n3600000",
+      "seed": 43,
+      "gap_vs_all_o_percent": 8.946580637315728,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "current_e1_mae_received_prefix_bins_n11181642",
+      "seed": 43,
+      "gap_vs_all_o_percent": null,
+      "retained": false,
+      "reason": "unrankable stage curve or no shared span with all-O mean"
+    }
+  ]
+}

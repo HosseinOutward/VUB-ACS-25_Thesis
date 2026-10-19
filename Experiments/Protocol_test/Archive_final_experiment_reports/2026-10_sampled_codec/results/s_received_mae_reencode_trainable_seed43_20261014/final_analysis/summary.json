@@ -1,0 +1,56 @@
+{
+  "cohorts": {
+    "untrimmed": {
+      "current_e1_mae_reencode_teacher_trainable_encoder": {
+        "quantizer_prior_stage_rates": [
+          0.4907292459620226,
+          0.6962148744809389,
+          0.904942230513974
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.4886483810842037,
+          0.6125274337828159,
+          0.784243781119585
+        ],
+        "coder_stage_rates": [
+          0.49802202574541377,
+          0.6220624842040194,
+          0.7940873084650716
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.49802202574541377,
+          0.6220624842040194,
+          0.7940873084650717
+        ],
+        "stage_wmapes": [
+          55.25205515164879,
+          58.05365665535488,
+          34.230888009895935
+        ],
+        "wmape_db": [
+          -5.153031267093815,
+          -4.723408398705336,
+          -9.311636686950134
+        ],
+        "marginal_rate": 1.8526175618171692,
+        "observations": 1
+      }
+    },
+    "trimmed": {}
+  },
+  "common_distortion_db": null,
+  "ranking_distortion_db": {
+    "current_e1_mae_reencode_teacher_trainable_encoder": null
+  },
+  "selection": [
+    {
+      "method": "current_e1_mae_reencode_teacher_trainable_encoder",
+      "seed": 43,
+      "gap_vs_all_o_percent": null,
+      "retained": false,
+      "reason": "unrankable stage curve or no shared span with all-O mean"
+    }
+  ]
+}

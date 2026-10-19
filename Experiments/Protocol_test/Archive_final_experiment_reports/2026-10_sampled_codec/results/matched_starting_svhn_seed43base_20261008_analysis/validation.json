@@ -1,0 +1,32 @@
+{
+  "completed_fits": 9,
+  "methods": [
+    "O",
+    "S_tau025",
+    "T"
+  ],
+  "fit_seeds": [
+    43,
+    44,
+    45
+  ],
+  "starting_seed": 43,
+  "target_client": 0,
+  "target_round": 5,
+  "all_native_symbol_errors_zero": true,
+  "client_exclusions": [],
+  "retained_target_coverage": "1/1",
+  "historical_stage_metrics_reproduced": 18,
+  "historical_metrics_precision": "original retained table rounding",
+  "historical_weight_bytes_checked": false,
+  "frozen_starting_tensors_match_new_O_S": true,
+  "encoder_decoder_unchanged_during_prior_fitting": true,
+  "workers_exit_codes": [
+    0,
+    0
+  ],
+  "plotters_exit_codes": [
+    0,
+    0
+  ]
+}

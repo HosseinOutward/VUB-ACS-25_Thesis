@@ -1,0 +1,265 @@
+{
+  "cohorts": {
+    "untrimmed": {
+      "O": {
+        "quantizer_prior_stage_rates": [
+          0.25185921788215637,
+          0.43684329092502594,
+          0.7336586564779282
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.24385812878608704,
+          0.4140235632658005,
+          0.7002959102392197
+        ],
+        "coder_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "stage_wmapes": [
+          71.97263827676255,
+          55.77755277644293,
+          37.49550860338841
+        ],
+        "wmape_db": [
+          -2.8566515446830816,
+          -5.070810883866873,
+          -8.52041502175781
+        ],
+        "marginal_rate": 1.5198059678077698,
+        "observations": 1
+      },
+      "current_e1_mse_n1800000": {
+        "quantizer_prior_stage_rates": [
+          0.41208004727270764,
+          0.582348272108428,
+          0.8688287261286158
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.40718790818937123,
+          0.5288632728625089,
+          0.7735057391691953
+        ],
+        "coder_stage_rates": [
+          0.41651843262375954,
+          0.5387888469332143,
+          0.7842168440019811
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.41651843262375954,
+          0.5387888469332143,
+          0.7842168440019811
+        ],
+        "stage_wmapes": [
+          63.19053112284577,
+          55.19227820858789,
+          38.34436989926777
+        ],
+        "wmape_db": [
+          -3.986959886626948,
+          -5.162433578017895,
+          -8.32596788915283
+        ],
+        "marginal_rate": 1.8283259272575378,
+        "observations": 1
+      },
+      "current_e1_mse_n2400000": {
+        "quantizer_prior_stage_rates": [
+          0.4804458057497307,
+          0.5966607747828085,
+          0.8187202524411947
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.46126076159998775,
+          0.5436992826871574,
+          0.7464602473191917
+        ],
+        "coder_stage_rates": [
+          0.47093047693710816,
+          0.5535602016233394,
+          0.75683481907219
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.4709304769371082,
+          0.5535602016233394,
+          0.75683481907219
+        ],
+        "stage_wmapes": [
+          60.26145247038633,
+          55.07784046221536,
+          38.63160399930164
+        ],
+        "wmape_db": [
+          -4.3992080963757605,
+          -5.180461925212078,
+          -8.26114518808275
+        ],
+        "marginal_rate": 1.975611388683319,
+        "observations": 1
+      }
+    },
+    "trimmed": {
+      "O": {
+        "quantizer_prior_stage_rates": [
+          0.25185921788215637,
+          0.43684329092502594,
+          0.7336586564779282
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.24385812878608704,
+          0.4140235632658005,
+          0.7002959102392197
+        ],
+        "coder_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "stage_wmapes": [
+          71.97263827676255,
+          55.77755277644293,
+          37.49550860338841
+        ],
+        "wmape_db": [
+          -2.8566515446830816,
+          -5.070810883866873,
+          -8.52041502175781
+        ],
+        "marginal_rate": 1.5198059678077698,
+        "observations": 1
+      },
+      "current_e1_mse_n1800000": {
+        "quantizer_prior_stage_rates": [
+          0.41208004727270764,
+          0.582348272108428,
+          0.8688287261286158
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.40718790818937123,
+          0.5288632728625089,
+          0.7735057391691953
+        ],
+        "coder_stage_rates": [
+          0.41651843262375954,
+          0.5387888469332143,
+          0.7842168440019811
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.41651843262375954,
+          0.5387888469332143,
+          0.7842168440019811
+        ],
+        "stage_wmapes": [
+          63.19053112284577,
+          55.19227820858789,
+          38.34436989926777
+        ],
+        "wmape_db": [
+          -3.986959886626948,
+          -5.162433578017895,
+          -8.32596788915283
+        ],
+        "marginal_rate": 1.8283259272575378,
+        "observations": 1
+      },
+      "current_e1_mse_n2400000": {
+        "quantizer_prior_stage_rates": [
+          0.4804458057497307,
+          0.5966607747828085,
+          0.8187202524411947
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.46126076159998775,
+          0.5436992826871574,
+          0.7464602473191917
+        ],
+        "coder_stage_rates": [
+          0.47093047693710816,
+          0.5535602016233394,
+          0.75683481907219
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.4709304769371082,
+          0.5535602016233394,
+          0.75683481907219
+        ],
+        "stage_wmapes": [
+          60.26145247038633,
+          55.07784046221536,
+          38.63160399930164
+        ],
+        "wmape_db": [
+          -4.3992080963757605,
+          -5.180461925212078,
+          -8.26114518808275
+        ],
+        "marginal_rate": 1.975611388683319,
+        "observations": 1
+      }
+    }
+  },
+  "common_distortion_db": [
+    -8.26114518808275,
+    -4.3992080963757605
+  ],
+  "ranking_distortion_db": {
+    "O": [
+      -8.52041502175781,
+      -2.8566515446830816
+    ],
+    "current_e1_mse_n1800000": [
+      -8.32596788915283,
+      -3.986959886626948
+    ],
+    "current_e1_mse_n2400000": [
+      -8.26114518808275,
+      -4.3992080963757605
+    ]
+  },
+  "selection": [
+    {
+      "method": "O",
+      "seed": 43,
+      "gap_vs_all_o_percent": 0.0,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "current_e1_mse_n1800000",
+      "seed": 43,
+      "gap_vs_all_o_percent": 19.84398242054091,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "current_e1_mse_n2400000",
+      "seed": 43,
+      "gap_vs_all_o_percent": 19.431992593541395,
+      "retained": true,
+      "reason": "retained"
+    }
+  ]
+}

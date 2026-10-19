@@ -1,0 +1,24 @@
+{
+  "ranking": "each individual seed curve by full-SI mean rate on one common interval versus full-five O mean; lower is better; ties by seed",
+  "common_distortion_db": [
+    -6.143485429911042,
+    -5.674847122391982
+  ],
+  "kept_seeds": {
+    "O": [
+      43,
+      46,
+      47
+    ],
+    "S_received_MAE": [
+      45,
+      44,
+      47
+    ],
+    "S_received_raw_MAE_ld05": [
+      43,
+      47,
+      46
+    ]
+  }
+}

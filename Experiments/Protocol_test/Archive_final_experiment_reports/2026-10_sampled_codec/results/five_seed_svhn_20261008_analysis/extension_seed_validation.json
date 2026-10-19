@@ -1,0 +1,45 @@
+[
+  {
+    "method": "O",
+    "seed": 46,
+    "epochs": 35,
+    "lr": 0.000850922952939808,
+    "tau": 0.5,
+    "joint_hash": "564ed7605c19cdcf221d5f6dd79e5c3b8ac1d7bca8903ca8d2e0550696366e24",
+    "native_hash": "ca728a5907a127f6fd7e3a84a91a5d55950e677e0d466e5a08e15e208480f86b",
+    "symbol_error": 0.0
+  },
+  {
+    "method": "S_tau025",
+    "seed": 46,
+    "epochs": 35,
+    "lr": 0.000850922952939808,
+    "tau": 0.25,
+    "joint_hash": "0647158e3d57713036a10645336ab34d3f1f15ff2bbf6dc0367e71091a88d0ce",
+    "native_hash": "002061a6df48d8035f06a41ac2619dae7f0fd405f515d337bd3656fd01505d42",
+    "symbol_error": 0.0,
+    "sample_count": 3000000,
+    "sample_hash": "8af77548e1ed103a3269736301465f9b58e876142fcb2cf1d2fc6bacee3123f8",
+    "samples_reproduce": true
+  },
+  {
+    "method": "O_tau025",
+    "seed": 46,
+    "epochs": 35,
+    "lr": 0.000850922952939808,
+    "tau": 0.25,
+    "joint_hash": "7ba1958627ab659b3a1bc60889c37e202dcf5b2d58442c9eb5cc0c11743e5bf9",
+    "native_hash": "e6dffa5ce1c8b192b5e7d1f0bf48c46fe1243d0c56eb3b43f0741af360e69e33",
+    "symbol_error": 0.0
+  },
+  {
+    "method": "T",
+    "seed": 46,
+    "epochs": 35,
+    "lr": 0.000850922952939808,
+    "tau": 0.5,
+    "joint_hash": "4c43804c6c0e81f0b9bbd47405fe0b61a1d7ec2bb7c139b2f8d692a05231ab4f",
+    "native_hash": "356b43791aad115354fd4b9d39bf2a5ddae0b7f7432ddba214d94c0c7cd3525a",
+    "symbol_error": 0.0
+  }
+]

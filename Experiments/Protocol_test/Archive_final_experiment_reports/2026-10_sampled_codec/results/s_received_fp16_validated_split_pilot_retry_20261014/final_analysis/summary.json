@@ -1,0 +1,265 @@
+{
+  "cohorts": {
+    "untrimmed": {
+      "received_fp16_training_message_validated_split_n20000": {
+        "quantizer_prior_stage_rates": [
+          0.38114139422946547,
+          0.5049178598838386,
+          0.7804619966464577
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.38114139422946547,
+          0.5049178598838386,
+          0.7804619966464577
+        ],
+        "coder_stage_rates": [
+          0.38691419381876113,
+          0.5107514620840123,
+          0.7859368060612206
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.38691419381876113,
+          0.5107514620840123,
+          0.7859368060612206
+        ],
+        "stage_wmapes": [
+          70.0342629398656,
+          58.67209326435719,
+          36.39522618572026
+        ],
+        "wmape_db": [
+          -3.0937887525165966,
+          -4.631368340687077,
+          -8.779111545240143
+        ],
+        "marginal_rate": 1.799346178622776,
+        "observations": 1
+      },
+      "received_fp16_training_message_validated_split_n100000": {
+        "quantizer_prior_stage_rates": [
+          0.43063767985940915,
+          0.5368869005286787,
+          0.7927644847476576
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.43063767985940915,
+          0.5368869005286787,
+          0.7927644847476576
+        ],
+        "coder_stage_rates": [
+          0.4360540249813042,
+          0.5426387287305389,
+          0.7991391604202674
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.4360540249813042,
+          0.5426387287305389,
+          0.7991391604202674
+        ],
+        "stage_wmapes": [
+          69.59133271894629,
+          59.98805980784252,
+          39.013220746740274
+        ],
+        "wmape_db": [
+          -3.1488969281131682,
+          -4.438703684196061,
+          -8.175763898251162
+        ],
+        "marginal_rate": 1.7993364854300116,
+        "observations": 1
+      },
+      "O": {
+        "quantizer_prior_stage_rates": [
+          0.25185921788215637,
+          0.43684329092502594,
+          0.7336586564779282
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.24385812878608704,
+          0.4140235632658005,
+          0.7002959102392197
+        ],
+        "coder_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "stage_wmapes": [
+          71.97263827676255,
+          55.77755277644293,
+          37.49550860338841
+        ],
+        "wmape_db": [
+          -2.8566515446830816,
+          -5.070810883866873,
+          -8.52041502175781
+        ],
+        "marginal_rate": 1.5198059678077698,
+        "observations": 1
+      }
+    },
+    "trimmed": {
+      "received_fp16_training_message_validated_split_n20000": {
+        "quantizer_prior_stage_rates": [
+          0.38114139422946547,
+          0.5049178598838386,
+          0.7804619966464577
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.38114139422946547,
+          0.5049178598838386,
+          0.7804619966464577
+        ],
+        "coder_stage_rates": [
+          0.38691419381876113,
+          0.5107514620840123,
+          0.7859368060612206
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.38691419381876113,
+          0.5107514620840123,
+          0.7859368060612206
+        ],
+        "stage_wmapes": [
+          70.0342629398656,
+          58.67209326435719,
+          36.39522618572026
+        ],
+        "wmape_db": [
+          -3.0937887525165966,
+          -4.631368340687077,
+          -8.779111545240143
+        ],
+        "marginal_rate": 1.799346178622776,
+        "observations": 1
+      },
+      "received_fp16_training_message_validated_split_n100000": {
+        "quantizer_prior_stage_rates": [
+          0.43063767985940915,
+          0.5368869005286787,
+          0.7927644847476576
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.43063767985940915,
+          0.5368869005286787,
+          0.7927644847476576
+        ],
+        "coder_stage_rates": [
+          0.4360540249813042,
+          0.5426387287305389,
+          0.7991391604202674
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.4360540249813042,
+          0.5426387287305389,
+          0.7991391604202674
+        ],
+        "stage_wmapes": [
+          69.59133271894629,
+          59.98805980784252,
+          39.013220746740274
+        ],
+        "wmape_db": [
+          -3.1488969281131682,
+          -4.438703684196061,
+          -8.175763898251162
+        ],
+        "marginal_rate": 1.7993364854300116,
+        "observations": 1
+      },
+      "O": {
+        "quantizer_prior_stage_rates": [
+          0.25185921788215637,
+          0.43684329092502594,
+          0.7336586564779282
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.24385812878608704,
+          0.4140235632658005,
+          0.7002959102392197
+        ],
+        "coder_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "stage_wmapes": [
+          71.97263827676255,
+          55.77755277644293,
+          37.49550860338841
+        ],
+        "wmape_db": [
+          -2.8566515446830816,
+          -5.070810883866873,
+          -8.52041502175781
+        ],
+        "marginal_rate": 1.5198059678077698,
+        "observations": 1
+      }
+    }
+  },
+  "common_distortion_db": [
+    -8.52041502175781,
+    -2.8566515446830816
+  ],
+  "ranking_distortion_db": {
+    "received_fp16_training_message_validated_split_n20000": [
+      -8.52041502175781,
+      -3.0937887525165966
+    ],
+    "received_fp16_training_message_validated_split_n100000": [
+      -8.175763898251162,
+      -3.1488969281131682
+    ],
+    "O": [
+      -8.52041502175781,
+      -2.8566515446830816
+    ]
+  },
+  "selection": [
+    {
+      "method": "received_fp16_training_message_validated_split_n20000",
+      "seed": 43,
+      "gap_vs_all_o_percent": 21.318375201383073,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "received_fp16_training_message_validated_split_n100000",
+      "seed": 43,
+      "gap_vs_all_o_percent": 32.619150747603726,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "O",
+      "seed": 43,
+      "gap_vs_all_o_percent": 0.0,
+      "retained": true,
+      "reason": "retained"
+    }
+  ]
+}

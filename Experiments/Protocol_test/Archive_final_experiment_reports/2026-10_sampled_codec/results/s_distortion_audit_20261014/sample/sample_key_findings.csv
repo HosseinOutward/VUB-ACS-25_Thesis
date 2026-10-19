@@ -1,0 +1,29 @@
+metric,value,definition
+pooled_sample_wmape_pct,33.62866799883468,100 * pooled sum|decoded-heldout| / pooled sum|heldout|
+pooled_raw_mae_lambda05_sample_wmape_pct,31.672996012930817,Matched raw-unit-MAE lambda=.5 contrast; same sample coordinates and heldout denominator
+raw_mae_lambda05_minus_normalized_mae_sample_wmape_pp,-1.9556719859038576,Negative means lower sample distortion for the raw-unit-MAE lambda=.5 contrast
+normalized_mae_mean_sample_coder_rate_bits_per_float,0.2616246880377676,Mean of sample coder rate across seeds; metadata excluded
+raw_mae_lambda05_mean_sample_coder_rate_bits_per_float,0.2808344606275178,Mean of sample coder rate across seeds; metadata excluded
+pooled_baseline_heldout_wmape_pct,159.5987748123997,100 * pooled sum|baseline-heldout| / pooled sum|heldout|; domain shift diagnostic
+exact_zero_target_coordinate_pct,62.12095,Share of sampled coordinates with heldout target exactly zero
+exact_zero_decoded_nonzero_pct,100.0,Mean across seeds; exact-zero targets decoded to nonzero values
+exact_zero_error_numerator_share_pct,0.12038928127234164,Pooled raw-L1 error share from exact-zero heldout targets
+nonzero_true_sign_flip_pct,9.110430289155733,100 * count(decoded*heldout<0) / count(heldout!=0)
+positive_target_through_origin_slope,0.8591027479122897,"Pooled sum(target*decoded)/sum(target^2), target>0"
+negative_target_through_origin_slope,0.8913364696069133,"Pooled sum(target*decoded)/sum(target^2), target<0"
+positive_target_mean_signed_error,-7.468840261526564e-05,"Pooled mean(decoded-target), target>0"
+negative_target_mean_signed_error,6.964157207413818e-05,"Pooled mean(decoded-target), target<0"
+lowest_nonzero_magnitude_quintile_error_share_pct,9.259477416099887,Mean across seeds; raw-L1 numerator share
+lowest_nonzero_magnitude_quintile_denominator_share_pct,1.738142008622439,Mean across seeds; heldout sum|target| denominator share
+lowest_nonzero_magnitude_quintile_wmape_pct,179.14403809380678,Mean across seeds; raw-L1 WMAPE within lowest nonzero-|target| quintile
+lowest_nonzero_magnitude_quintile_true_sign_flip_pct,40.020296675215356,Mean across seeds; true sign flips among nonzero values
+magnitude_bin_1_abs_shift_error_correlation,0.37544190093790303,"Within nonzero heldout-|target| band, correlation between |target-baseline| and |decoded-target|"
+magnitude_bin_2_abs_shift_error_correlation,0.25702547517316116,"Within nonzero heldout-|target| band, correlation between |target-baseline| and |decoded-target|"
+magnitude_bin_3_abs_shift_error_correlation,0.25851065906973264,"Within nonzero heldout-|target| band, correlation between |target-baseline| and |decoded-target|"
+magnitude_bin_4_abs_shift_error_correlation,0.23758656728460492,"Within nonzero heldout-|target| band, correlation between |target-baseline| and |decoded-target|"
+magnitude_bin_5_abs_shift_error_correlation,0.3997918354833419,"Within nonzero heldout-|target| band, correlation between |target-baseline| and |decoded-target|"
+top_error_0.01pct_raw_l1_share_pct,0.656778657706667,Mean across seeds; top coordinates ranked by absolute reconstruction error
+top_error_0.1pct_raw_l1_share_pct,3.6750666774826213,Mean across seeds; top coordinates ranked by absolute reconstruction error
+top_error_1pct_raw_l1_share_pct,17.235954271388728,Mean across seeds; top coordinates ranked by absolute reconstruction error
+top_error_5pct_raw_l1_share_pct,44.67122800858239,Mean across seeds; top coordinates ranked by absolute reconstruction error
+top_error_10pct_raw_l1_share_pct,63.90182078956711,Mean across seeds; top coordinates ranked by absolute reconstruction error

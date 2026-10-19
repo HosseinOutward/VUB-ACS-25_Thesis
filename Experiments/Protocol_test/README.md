@@ -1,9 +1,6 @@
 # Sparse protocol replay
 
-This experiment measures explicit protocol windows (including optional retraining within a window)
-placed at selected points in one deterministic, uncompressed FL trajectory. It does not
-run compressed FL: the full client population always trains and advances the trajectory,
-independent of which clients are measured for compression.
+This directory contains the generic sparse replay runner, plan/record contracts, analysis, and official sampled codecs. It measures explicit protocol windows on a deterministic, uncompressed FL trajectory; the full client population advances the trajectory regardless of which clients are measured.
 
 ## Prior and coder columns
 
@@ -92,15 +89,20 @@ systemd-run --user --collect --unit=fl-wz-global-plot --service-type=exec \
   and the remaining workers use warm starts; worker curves remain intentionally aggregated.
 - `plans/or_tr_svhn_30c_start12_seed44.json` (+ `plans/svhn_30c_fl_config_seed44.json`) regenerates
   an independent seed-44 FL trajectory and compares OR with TR at start 12.
+- `plans/or_tr_svhn_30c_f9_warm_seed44_20261004.json` repeats paired warm-pool OR/TR on an independent
+  seed-44 trajectory at starts 5, 12, and 20. It measures 1,800 client-rounds with current
+  defaults and the prior-versus-marginal acceptance gate, without frozen-prior refitting.
+  Trace generation stays on `cuda:0`; quantizer fitting uses GPU 1, one case at a time.
 
 These plans train real 30-client quantizers and are not smoke tests.
+
 
 ## Running and reporting a new experiment
 
 Copy an ordinary OR/TR plan to a new named plan and set a fresh `output_root` under `Runs_exp/`;
 do not overwrite historical output or change `trace_device` for a same-trace comparison.
 Keep one trained round + `F*9`, all clients, and the same seed/placements for paired methods.
-Launch long runs through the detached supervisor, one quantizer job at a time on this host:
+Launch long runs through the detached supervisor, keep its live plotter enabled, and bound workers by measured host RAM:
 
 ```bash
 .venv/bin/python -m Experiments.Protocol_test.detached_replay launch Experiments/Protocol_test/plans/<new_plan>.json
@@ -140,15 +142,33 @@ Also report stage failures and symbol errors; disclose rANS overhead separately 
 payload-plus-model `final_bytes` into symbol-rate curves. Historical analysis helpers and full
 rate-table examples are preserved in the dated archive linked below.
 
+
+## Official sampled codecs
+
+`S` acquires coordinates through the preceding deployed quantizer, then fits from their decoded labels with decoder-visible history as side information. Acquisition is charged as a packet; the acquired reconstructions replace those coordinates in reported stages and committed history. The newly fitted machine codes the remaining coordinates. `SR` adds conditional rANS for the ordinary symbols. `F` reuses the ordinary prefix without new acquisition. With no preceding model, S explicitly fits a cold sampling model from decoder-visible history. SO/SOR remain raw-label oracle controls and must be labeled as such; O retains its free full-target fitting assumption.
+Plan options include `sample_size` (default 3,600,000, capped at vector size), `sample_extra_planes` (default 1), and sample-fit epochs/LR/tau/batch (28 / 0.0006807383623518464 / 0.30 / 7,500). `sample_refiner` opts into an independent prefix-conditioned refiner; `sample_training`, `sample_fit_mode`, and acquisition/final distortion fields select the documented fitting contract. These defaults are provisional.
+
+Use the ordinary replay plan format and detached supervisor for long runs:
+
+```bash
+.venv/bin/python -m Experiments.Protocol_test.detached_replay launch <fresh-plan.json>
+```
+
+Use a fresh named output root, preserve trace device for matched comparisons, keep the live plotter enabled, and stop through the specific user service unit. See `replay_plan.py`, `detached_replay.py`, and the archive-linked historical reports for the relevant contracts and assumptions. Sample acquisition and conditional entropy coding are separate rate stages; identify decoder-side information and any prior refitting explicitly.
+
 ## Candidate acceptance
 
 Cold and warm quantizer/prior lineages admit only finite candidates whose total hard-symbol
 prior rate is no greater than the empirical marginal rate of the same symbols, before the
 existing lowest-loss argmin. Quantizers also retain their symbol-usability checks. Required
-accepted quotas and bounded rejection budgets are unchanged: exhaustion fails loudly rather
-than deploying a rejected candidate. The policy is recorded in protocol identity, so records
+accepted quotas stay at three for cold quantizers and ordinary prior fitting, and two per warm
+quantizer/full-SI-prior parent.
+`WZcfgQuant.max_training_attempts` defaults to eight total attempts per lineage for both quantizers
+and priors; fitting stops once the accepted quota is met. Exhaustion fails loudly rather
+than deploying a rejected candidate. The policy and attempt limit are recorded in protocol identity, so records
 from before the gate cannot silently be reused. This is a training-time guard, not a guarantee
 against frozen-prior failure on later targets/SI.
+
 
 ## Comparison contract
 
@@ -162,20 +182,6 @@ comparison. Full-SI rANS versus full-SI rANS is the requested comparison; native
 removes the union of flagged clients from both methods across the whole matched window; it
 is not a deployment fix. Partial windows must be labeled partial.
 
-## Archived investigation
-
-The [alternating prior/quantizer diagnostic](../Archive/2026-10_alternating_prior_quantizer/README.md)
-tested whether prior underfitting constrains the quantizer. Prior-only fitting improved estimated
-RD, but quantizer continuation with that prior frozen did not improve the curve after refitting.
-Its experiment code, report, plot, and compact measurements are archived together.
-
-OM/TM/OMR/TMR, historical 50/30/20 target/SI mixtures, T-in-O embeddings, joint-prior fallback
-selection and their training/confirmation diagnostics are not registered by the active runner.
-Their source snapshots, plans, compact evidence and self-contained handoff are in
-[2026-10_oracle_protocol_stability](Archive_final_experiment_reports/2026-10_oracle_protocol_stability/README.md).
-Stable WZ defaults, ordinary OR/TR warm replay, rate accounting and candidate acceptance remain
-active. Closed run folders are now colocated with archived plans under that investigation's
-`runs/` and `plans/`; `Runs_exp/` is reserved for new experiments. The handoff indexes them.
 
 ## Reruns and recovery
 
@@ -186,6 +192,7 @@ output requires inspection or a new output directory. Seeded reruns reproduce tr
 symbols, rates, and WMAPE exactly, but
 `encoder_size`, `decoder_size`, and `final_bytes` jitter by ~0.1%: they are gzip'd pickles, and
 pickling bitwise-equal torch tensors does not yield identical bytes.
+
 
 ## Identity versus provenance
 
@@ -209,24 +216,12 @@ Each case also writes a small atomic `pre_run_identity.json` before replay start
 interrupted after its CSV is complete but before `complete.json`, recovery compares this sidecar
 with the freshly computed identity before marking the case complete.
 
-## Oracle assumptions
 
-Every case records `oracle_assumptions` explicitly, rather than inferring them from a codec's
-display label:
+## Archived investigations
 
-- `initial_history_source`: the five-round seed history is either raw updates or the declared
-  n-split reconstruction; a worker's own seeded history remains locally available.
-- `history_replacement = "decoded_updates_after_start"`: history begins with raw deltas before the
-  sparse start, then clients retain their decoded reconstruction so later rounds see the
-  protocol trajectory being measured.
-- `client_order = "normal"`: clients are processed in ascending id order each round; a client sees
-  its own preceding rounds and earlier clients' current-round updates, never a later client's or
-  its own future update.
-- `frozen_prior_refit`: whether frozen rounds refit their priors (`protocol.refit_priors_on_frozen`).
-  Frozen rounds always code with the most recent side information; only parameters stay frozen.
-- `server_history = "decoder_visible_reconstructions"`: after the raw prefix, the server-visible
-  ledger holds the decoded values the protocol actually produced.
+Completed sampled-codec development studies are indexed in the [2026-10 archive](Archive_final_experiment_reports/2026-10_sampled_codec/README.md). History-storage distortion and other completed investigations remain indexed in the archive directory. No new measurement is implied by the promotion.
 
-Quantizer SI access, prior-weight transmission, and SW oracle search are per-token
-facts and already live in `protocol_snapshot`'s `round_codecs[token]["codec_provenance"]`
-(supplied by the codec/transport package); they are not duplicated here.
+
+## Decoder ledger and frozen-prior assumptions
+
+Each case records its initial-history source, whether decoded updates replace history after the sparse start, client ordering, frozen-prior refit policy, and server history source. Clients run in ascending id order; each sees its own earlier rounds and earlier clients' current-round updates, never a later client's current update. Frozen rounds refresh side information; prior parameters remain fixed unless `refit_priors_on_frozen` is enabled. Quantizer SI access, prior-weight transmission, and entropy-coder side information are per-codec facts recorded in `codec_provenance`; check them before treating any information as a decoder-side prior.

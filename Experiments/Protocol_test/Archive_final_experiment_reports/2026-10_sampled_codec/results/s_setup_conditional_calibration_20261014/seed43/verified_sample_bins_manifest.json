@@ -1,0 +1,26 @@
+{
+  "path": "verified_sample_bins_uint8.npz",
+  "compressed_bytes": 1376710,
+  "shape": [
+    4,
+    3600000
+  ],
+  "dtype": "uint8",
+  "sample_bins_content_hash": "3d8b2a9986a777365f30c92748a6f8e2ba28d07b0da92c8baa6b86f368be7818",
+  "prefix_bins_content_hash": "b44c14b8f91a2bfeeee7067df869e6ecaa4d6ff1c1c8f976451532faf84d7e50",
+  "sample_indices_hash": "d286c98d8509b7fa495425fe6effa596b8d6dbdfecfa55a83110aff7f2e7ce15",
+  "sample_rans_header_digest": "e97fe8b89dc04d86",
+  "acquisition_state_hash": "a0655ebd5213f91ef7c3cdcab224589dafeea061178813e2992613313f6b42b4",
+  "main_final_state_hash": "d970ac9f7e90880c5da0f150c63a7e4a8b1fa6ac3388cc7add065e3c0d5d75d6",
+  "normalization_factors_equal_sample": true,
+  "normalized_sample_inputs_equal": true,
+  "prefix_encoder_weights_equal": true,
+  "main_ordinary_header_digest": "b9093c3f38bcb898",
+  "regenerated_main_ordinary_digest": "b9093c3f38bcb898",
+  "main_ordinary_header_digest_matches": true,
+  "prefix_bin_mismatch_count_by_stage": [
+    0,
+    1,
+    6
+  ]
+}

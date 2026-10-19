@@ -74,3 +74,11 @@ large relative-error tail near zero. Round-shared factors reduce the >1% full-SI
 but do not remove zero or small-value distortion. The archive retains five reports, six figures,
 compact measurements, pooled layer/magnitude tables, and regeneration code. This is a storage
 diagnostic; codec RD, deployment feasibility across workers, and FL convergence were not tested.
+
+---
+
+### 2026-10 — Sampled-codec development studies
+
+[2026-10_sampled_codec](2026-10_sampled_codec/README.md)
+
+Can a useful quantizer be fitted from acquired current-update samples after paying the acquisition cost? The studies cover sample/optimizer searches, extra planes, refinement, held-out fitting and full-vector acquisition. Most use one fixed SVHN/ResNet18 target rather than a complete protocol window. The archive retains reports, code, dated plans, compact measured records/configurations/figures, and provenance hashes. Historical full-target-fitted priors and free raw-sample controls remain explicitly identified as access confounds.

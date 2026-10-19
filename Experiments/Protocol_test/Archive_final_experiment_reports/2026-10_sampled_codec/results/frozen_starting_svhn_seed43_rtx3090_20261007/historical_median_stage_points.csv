@@ -1,0 +1,22 @@
+curve,stage,full_si_rans,wmape_percent,source
+O,1,0.363,66.059,rounded historical median table; original weights deleted
+O,2,0.444,55.778,rounded historical median table; original weights deleted
+O,3,0.604,44.504,rounded historical median table; original weights deleted
+S1M,1,0.368,65.556,rounded historical median table; original weights deleted
+S1M,2,0.515,53.418,rounded historical median table; original weights deleted
+S1M,3,0.716,35.409,rounded historical median table; original weights deleted
+S100k,1,0.381,74.648,rounded historical median table; original weights deleted
+S100k,2,0.702,50.236,rounded historical median table; original weights deleted
+S100k,3,0.97,32.807,rounded historical median table; original weights deleted
+S10k,1,0.384,84.129,rounded historical median table; original weights deleted
+S10k,2,0.666,82.181,rounded historical median table; original weights deleted
+S10k,3,0.853,75.367,rounded historical median table; original weights deleted
+S1k,1,0.375,85.026,rounded historical median table; original weights deleted
+S1k,2,0.5,83.969,rounded historical median table; original weights deleted
+S1k,3,0.668,81.208,rounded historical median table; original weights deleted
+S3M,1,0.378,64.812,rounded historical median table; original weights deleted
+S3M,2,0.483,54.638,rounded historical median table; original weights deleted
+S3M,3,0.626,42.69,rounded historical median table; original weights deleted
+S300k,1,0.37,68.357,rounded historical median table; original weights deleted
+S300k,2,0.608,46.793,rounded historical median table; original weights deleted
+S300k,3,0.897,31.147,rounded historical median table; original weights deleted

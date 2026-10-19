@@ -1,0 +1,682 @@
+{
+  "cohorts": {
+    "untrimmed": {
+      "O": {
+        "quantizer_prior_stage_rates": [
+          0.3365999341011047,
+          0.4596475884318352,
+          0.6729676023125648
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.31537243723869324,
+          0.4244822971522808,
+          0.6183610163629055
+        ],
+        "coder_stage_rates": [
+          0.32051264027233206,
+          0.4298157998619523,
+          0.6240567530242875
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.32051264027233206,
+          0.4298157998619523,
+          0.6240567530242875
+        ],
+        "stage_wmapes": [
+          67.37923630723449,
+          57.47068857162444,
+          42.9311082234095
+        ],
+        "wmape_db": [
+          -3.4294783145403946,
+          -4.811071988745771,
+          -7.3445580100062235
+        ],
+        "marginal_rate": 1.332573089003563,
+        "observations": 5
+      },
+      "S_e0": {
+        "quantizer_prior_stage_rates": [
+          0.5017663880125057,
+          0.6074332980597352,
+          0.7919899970813999
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.49044481962919234,
+          0.5734737232327461,
+          0.737537358701229
+        ],
+        "coder_stage_rates": [
+          0.500101434118531,
+          0.5832975156958164,
+          0.747777687749259
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.500101434118531,
+          0.5832975156958164,
+          0.747777687749259
+        ],
+        "stage_wmapes": [
+          56.98835141092328,
+          51.106670838374896,
+          39.39543100015973
+        ],
+        "wmape_db": [
+          -4.884278126884109,
+          -5.830448173739734,
+          -8.091082876423028
+        ],
+        "marginal_rate": 1.7645379543304442,
+        "observations": 5
+      },
+      "S_e1": {
+        "quantizer_prior_stage_rates": [
+          0.4988844494188208,
+          0.6258596232356182,
+          0.811091585142654
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.4935539488680661,
+          0.5851737533695995,
+          0.7531363104470075
+        ],
+        "coder_stage_rates": [
+          0.5031272508992866,
+          0.5949397414082833,
+          0.7632831027857984
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.5031272508992866,
+          0.5949397414082833,
+          0.7632831027857984
+        ],
+        "stage_wmapes": [
+          56.65563432196965,
+          51.890947201775475,
+          37.109632627396095
+        ],
+        "wmape_db": [
+          -4.93513787372975,
+          -5.698168035031942,
+          -8.610266899919736
+        ],
+        "marginal_rate": 1.7540124773979187,
+        "observations": 5
+      },
+      "S_e2": {
+        "quantizer_prior_stage_rates": [
+          0.5687249088656728,
+          0.7052710340636545,
+          0.9163548155465715
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.5629464724101126,
+          0.6549839385785162,
+          0.8360927828587592
+        ],
+        "coder_stage_rates": [
+          0.5727344874750954,
+          0.6649639471555251,
+          0.8464900593311787
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.5727344874750954,
+          0.6649639471555251,
+          0.8464900593311787
+        ],
+        "stage_wmapes": [
+          56.089616194963085,
+          52.49332537939638,
+          35.60402066109981
+        ],
+        "wmape_db": [
+          -5.022350634639383,
+          -5.597918288139844,
+          -8.970019112266316
+        ],
+        "marginal_rate": 2.030679905414581,
+        "observations": 5
+      },
+      "S_e3": {
+        "quantizer_prior_stage_rates": [
+          0.5317321739158594,
+          0.6460410316446641,
+          0.8528561165315101
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.5254448674390005,
+          0.6048468746015715,
+          0.7900763369867491
+        ],
+        "coder_stage_rates": [
+          0.5307090318219811,
+          0.6103072160600385,
+          0.7960021613999089
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.530709031821981,
+          0.6103072160600383,
+          0.7960021613999089
+        ],
+        "stage_wmapes": [
+          56.21467879591398,
+          52.55351684797163,
+          37.7492454960241
+        ],
+        "wmape_db": [
+          -5.00300533001261,
+          -5.5879643190470105,
+          -8.461834486093457
+        ],
+        "marginal_rate": 2.278025043010712,
+        "observations": 5
+      },
+      "S_e6": {
+        "quantizer_prior_stage_rates": [
+          0.6636995186229612,
+          0.7616480299800996,
+          0.9476237819577484
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.6584169083709639,
+          0.7338624650115889,
+          0.9055246943111342
+        ],
+        "coder_stage_rates": [
+          0.6642396170437223,
+          0.7398893293131724,
+          0.9119556501630083
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.6642396170437223,
+          0.7398893293131724,
+          0.9119556501630083
+        ],
+        "stage_wmapes": [
+          55.15777887942694,
+          49.7891888706569,
+          35.458626892254095
+        ],
+        "wmape_db": [
+          -5.167864610558334,
+          -6.0572989775505635,
+          -9.005561722509816
+        ],
+        "marginal_rate": 2.2478007674217224,
+        "observations": 5
+      }
+    },
+    "trimmed": {
+      "O": {
+        "quantizer_prior_stage_rates": [
+          0.29231027762095135,
+          0.4134189933538437,
+          0.6777127683162689
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.28590142726898193,
+          0.39392926668127376,
+          0.6424990283946196
+        ],
+        "coder_stage_rates": [
+          0.29094856253371965,
+          0.39916975819234185,
+          0.6482303761826752
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.29094856253371965,
+          0.39916975819234185,
+          0.6482303761826752
+        ],
+        "stage_wmapes": [
+          68.74103620234519,
+          58.75721592394839,
+          40.91569445940639
+        ],
+        "wmape_db": [
+          -3.2556785118929907,
+          -4.618775808864822,
+          -7.762201463469738
+        ],
+        "marginal_rate": 1.481468915939331,
+        "observations": 3
+      },
+      "S_e0": {
+        "quantizer_prior_stage_rates": [
+          0.49056099168225886,
+          0.5899626934221539,
+          0.7826857129232003
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.4841084231932958,
+          0.56328717370828,
+          0.7325938940048218
+        ],
+        "coder_stage_rates": [
+          0.4937974822183242,
+          0.5731842723397275,
+          0.7429410933862247
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.4937974822183242,
+          0.5731842723397275,
+          0.7429410933862247
+        ],
+        "stage_wmapes": [
+          57.19353872636375,
+          51.189069111337226,
+          38.97667045902636
+        ],
+        "wmape_db": [
+          -4.853060631826775,
+          -5.816455363082007,
+          -8.183905255641386
+        ],
+        "marginal_rate": 1.7356358369191487,
+        "observations": 3
+      },
+      "S_e1": {
+        "quantizer_prior_stage_rates": [
+          0.500311424778656,
+          0.6086132461649553,
+          0.7878563071781528
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.49546596547588706,
+          0.5783657445572317,
+          0.7442173922124008
+        ],
+        "coder_stage_rates": [
+          0.5050444886955482,
+          0.5881373534703876,
+          0.7543221290754971
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.5050444886955482,
+          0.5881373534703876,
+          0.7543221290754971
+        ],
+        "stage_wmapes": [
+          56.211137177721184,
+          50.180296085472065,
+          36.88850732654851
+        ],
+        "wmape_db": [
+          -5.003552572734517,
+          -5.989335609767613,
+          -8.662178358168637
+        ],
+        "marginal_rate": 1.7777431805928547,
+        "observations": 3
+      },
+      "S_e2": {
+        "quantizer_prior_stage_rates": [
+          0.5117751981994729,
+          0.6236220457146665,
+          0.8235973007413003
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.5042951360034446,
+          0.5909773215341071,
+          0.7713685586738089
+        ],
+        "coder_stage_rates": [
+          0.5140502024061702,
+          0.6009259343723101,
+          0.7817427887603627
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.5140502024061702,
+          0.6009259343723102,
+          0.7817427887603629
+        ],
+        "stage_wmapes": [
+          56.96916729394255,
+          51.00640913291169,
+          36.255919019105995
+        ],
+        "wmape_db": [
+          -4.887202569718003,
+          -5.847504997188391,
+          -8.81242163703709
+        ],
+        "marginal_rate": 1.9355847636858623,
+        "observations": 3
+      },
+      "S_e3": {
+        "quantizer_prior_stage_rates": [
+          0.5239738470434333,
+          0.621819024221326,
+          0.8189508786894454
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.5174331488318179,
+          0.5919287102527354,
+          0.7775702225274775
+        ],
+        "coder_stage_rates": [
+          0.5272499334176501,
+          0.6019447471727916,
+          0.7880626715348843
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.52724993341765,
+          0.6019447471727916,
+          0.7880626715348843
+        ],
+        "stage_wmapes": [
+          56.05658079093832,
+          50.26054884416328,
+          36.56192285131417
+        ],
+        "wmape_db": [
+          -5.027467917071062,
+          -5.975455464614146,
+          -8.739419441611131
+        ],
+        "marginal_rate": 2.258415718873342,
+        "observations": 3
+      },
+      "S_e6": {
+        "quantizer_prior_stage_rates": [
+          0.5394853172821631,
+          0.6369083800437351,
+          0.813162971596622
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.5349972992865636,
+          0.6114974965382013,
+          0.7770389268525832
+        ],
+        "coder_stage_rates": [
+          0.5447986977225706,
+          0.6214824859056182,
+          0.7874416536199842
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.5447986977225706,
+          0.6214824859056182,
+          0.7874416536199842
+        ],
+        "stage_wmapes": [
+          55.96619002705082,
+          50.219331274945404,
+          36.56895824700903
+        ],
+        "wmape_db": [
+          -5.0414851452486475,
+          -5.982581493766097,
+          -8.737748227759024
+        ],
+        "marginal_rate": 2.143754462401072,
+        "observations": 3
+      }
+    }
+  },
+  "common_distortion_db": [
+    -7.3445580100062235,
+    -5.375270608051607
+  ],
+  "ranking_distortion_db": {
+    "O": [
+      -6.143485429911042,
+      -3.7935100227445484
+    ],
+    "S_e0": [
+      -7.3445580100062235,
+      -5.001395110124695
+    ],
+    "S_e1": [
+      -7.3445580100062235,
+      -5.178371219768593
+    ],
+    "S_e2": [
+      -7.3445580100062235,
+      -5.415410414878109
+    ],
+    "S_e3": [
+      -7.3445580100062235,
+      -5.1902578659742895
+    ],
+    "S_e6": [
+      -7.3445580100062235,
+      -5.375270608051607
+    ]
+  },
+  "selection": [
+    {
+      "method": "O",
+      "seed": 43,
+      "gap_vs_all_o_percent": -5.423045036161626,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "O",
+      "seed": 44,
+      "gap_vs_all_o_percent": 5.289741401379821,
+      "retained": false,
+      "reason": "worst RD seed"
+    },
+    {
+      "method": "O",
+      "seed": 45,
+      "gap_vs_all_o_percent": 3.1090345665568075,
+      "retained": false,
+      "reason": "worst RD seed"
+    },
+    {
+      "method": "O",
+      "seed": 46,
+      "gap_vs_all_o_percent": -4.44036816398437,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "O",
+      "seed": 47,
+      "gap_vs_all_o_percent": -0.18486100666082345,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e0",
+      "seed": 43,
+      "gap_vs_all_o_percent": 12.78182326654984,
+      "retained": false,
+      "reason": "worst RD seed"
+    },
+    {
+      "method": "S_e0",
+      "seed": 44,
+      "gap_vs_all_o_percent": 12.226508341341445,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e0",
+      "seed": 45,
+      "gap_vs_all_o_percent": 11.43225587659047,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e0",
+      "seed": 46,
+      "gap_vs_all_o_percent": 11.985178739166058,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e0",
+      "seed": 47,
+      "gap_vs_all_o_percent": 19.1795477749353,
+      "retained": false,
+      "reason": "worst RD seed"
+    },
+    {
+      "method": "S_e1",
+      "seed": 43,
+      "gap_vs_all_o_percent": 10.651653604650383,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e1",
+      "seed": 44,
+      "gap_vs_all_o_percent": 12.338064354115515,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e1",
+      "seed": 45,
+      "gap_vs_all_o_percent": 23.051142458342056,
+      "retained": false,
+      "reason": "worst RD seed"
+    },
+    {
+      "method": "S_e1",
+      "seed": 46,
+      "gap_vs_all_o_percent": 11.17747078406654,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e1",
+      "seed": 47,
+      "gap_vs_all_o_percent": 19.54758438951982,
+      "retained": false,
+      "reason": "worst RD seed"
+    },
+    {
+      "method": "S_e2",
+      "seed": 43,
+      "gap_vs_all_o_percent": 20.27407144148134,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e2",
+      "seed": 44,
+      "gap_vs_all_o_percent": 56.256097329203854,
+      "retained": false,
+      "reason": "worst RD seed"
+    },
+    {
+      "method": "S_e2",
+      "seed": 45,
+      "gap_vs_all_o_percent": null,
+      "retained": false,
+      "reason": "unrankable stage curve or no shared span with all-O mean"
+    },
+    {
+      "method": "S_e2",
+      "seed": 46,
+      "gap_vs_all_o_percent": 12.552694145750129,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e2",
+      "seed": 47,
+      "gap_vs_all_o_percent": 13.425936164919252,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e3",
+      "seed": 43,
+      "gap_vs_all_o_percent": 12.501102466249913,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e3",
+      "seed": 44,
+      "gap_vs_all_o_percent": 14.752034307789694,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e3",
+      "seed": 45,
+      "gap_vs_all_o_percent": 17.06382081523016,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e3",
+      "seed": 46,
+      "gap_vs_all_o_percent": 20.042375637834095,
+      "retained": false,
+      "reason": "worst RD seed"
+    },
+    {
+      "method": "S_e3",
+      "seed": 47,
+      "gap_vs_all_o_percent": null,
+      "retained": false,
+      "reason": "unrankable stage curve or no shared span with all-O mean"
+    },
+    {
+      "method": "S_e6",
+      "seed": 43,
+      "gap_vs_all_o_percent": 15.601073136175222,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e6",
+      "seed": 44,
+      "gap_vs_all_o_percent": 35.07032353110107,
+      "retained": false,
+      "reason": "worst RD seed"
+    },
+    {
+      "method": "S_e6",
+      "seed": 45,
+      "gap_vs_all_o_percent": 101.61184187712561,
+      "retained": false,
+      "reason": "worst RD seed"
+    },
+    {
+      "method": "S_e6",
+      "seed": 46,
+      "gap_vs_all_o_percent": 23.949362462375106,
+      "retained": true,
+      "reason": "retained"
+    },
+    {
+      "method": "S_e6",
+      "seed": 47,
+      "gap_vs_all_o_percent": 13.9197049033951,
+      "retained": true,
+      "reason": "retained"
+    }
+  ]
+}

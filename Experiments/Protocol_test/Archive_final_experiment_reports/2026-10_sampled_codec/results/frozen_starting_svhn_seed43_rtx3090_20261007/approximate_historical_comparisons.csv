@@ -1,0 +1,25 @@
+table,historical_curve,F_vs_curve_percent,curve_vs_F_percent,approximate
+## Full square equal-distortion rate changes,O,14.186241399628157,-12.42377472604537,True
+## Full square equal-distortion rate changes,S1k,nan,nan,True
+## Full square equal-distortion rate changes,S10k,nan,nan,True
+## Full square equal-distortion rate changes,S100k,-15.184565795135109,17.90306910232636,True
+## Full square equal-distortion rate changes,S300k,2.6930685853187755,-2.6224443600897347,True
+## Full square equal-distortion rate changes,S1M,9.06109849355829,-8.30827730393114,True
+## Full square equal-distortion rate changes,S3M,10.685286832911757,-9.653755380371418,True
+## Full square equal-distortion rate changes,X1k,nan,nan,True
+## Full square equal-distortion rate changes,X10k,nan,nan,True
+## Full square equal-distortion rate changes,X100k,-14.054268876726153,16.352492081971832,True
+## Full square equal-distortion rate changes,X300k,8.10982191178575,-7.5014663500261,True
+## Full square equal-distortion rate changes,X1M,30.42956020323422,-23.330263596549084,True
+## Full square equal-distortion rate changes,X3M,105.89246413072365,-51.43095672675579,True
+## Full directed square comparison,O,14.210137816804359,-12.442098476054502,True
+## Full directed square comparison,S35,10.717082436541274,-9.679700910366646,True
+## Full directed square comparison,E10,9.954228471287884,-9.053065634385502,True
+## Full directed square comparison,E20,8.852405978670216,-8.132485358573387,True
+## Full directed square comparison,E70,10.04916417886147,-9.131522491646272,True
+## Full directed square comparison,L0.1,10.26644036939499,-9.310575670169627,True
+## Full directed square comparison,L0.3,12.43679822778464,-11.061145838205967,True
+## Full directed square comparison,L3†,16.659784102909406,-14.280657409937657,True
+## Full directed square comparison,T0.1,16.98813660759965,-14.52124728217621,True
+## Full directed square comparison,T0.25,17.241908345419553,-14.706267228797767,True
+## Full directed square comparison,T1,13.449534229105065,-11.855081045942839,True

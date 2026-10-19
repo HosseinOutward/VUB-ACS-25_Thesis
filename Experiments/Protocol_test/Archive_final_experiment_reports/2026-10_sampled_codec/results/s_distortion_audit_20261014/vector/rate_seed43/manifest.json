@@ -1,0 +1,16 @@
+{
+  "source": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/frozen_starting_svhn_seed43_rtx3090_20261007/problem/c13435385fb67dcc38578bab6ea6080e119612b356dff5517102221110e5c5a0.pkl",
+  "source_target_hash": "7adfd1c464234afbe8299f27ec32685a363fd7bd4ac073dc71a0c594531af3b3",
+  "source_baseline_hash": "ab4f4c425e600c5bf6e8b6268970b7b50be42c7a9894e03efea86c38ac352a20",
+  "coordinate_count": 11181642,
+  "side_info_vectors": 150,
+  "layer_count": 62,
+  "seeds": [
+    43
+  ],
+  "decoding": "saved encoder weights regenerated symbols from exact target using payload metadata; expected and regenerated rANS-header BLAKE2 digests are persisted in validation.csv; saved decoder weights and SI decoded stages; no fit",
+  "sample_reconstruction_scale": "raw (verified against recorded sample WMAPE)",
+  "physical_rans_decode": "prior CDF did not reproduce stream; diagnostics use regenerated symbols only after wire symbol-digest match",
+  "rate_attribution": "per-coordinate actual rANS byte allocation unavailable; stage records retain full-stream measured rates",
+  "side_info_content_hash": "88df865ca05dc259a1888dfc3f21429eac1b4d693003d70b58d452af9db24053"
+}

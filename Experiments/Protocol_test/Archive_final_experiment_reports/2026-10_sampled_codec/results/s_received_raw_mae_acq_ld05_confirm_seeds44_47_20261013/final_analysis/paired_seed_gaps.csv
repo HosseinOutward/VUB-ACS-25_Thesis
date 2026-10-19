@@ -1,0 +1,16 @@
+seed,comparison,rate_gap_percent
+43,S_received_MAE vs O,9.061901043388904
+43,S_received_raw_MAE_ld05 vs O,8.593590265104918
+43,S_received_raw_MAE_ld05 vs S_received_MAE,-0.41933492249406557
+44,S_received_MAE vs O,3.448605409159062
+44,S_received_raw_MAE_ld05 vs O,7.537944262737532
+44,S_received_raw_MAE_ld05 vs S_received_MAE,3.2796582219633974
+45,S_received_MAE vs O,4.902486875505996
+45,S_received_raw_MAE_ld05 vs O,9.855051400871803
+45,S_received_raw_MAE_ld05 vs S_received_MAE,3.966050547088193
+46,S_received_MAE vs O,11.018388949408049
+46,S_received_raw_MAE_ld05 vs O,11.706987723921412
+46,S_received_raw_MAE_ld05 vs S_received_MAE,0.6834819306705051
+47,S_received_MAE vs O,8.271343207307098
+47,S_received_raw_MAE_ld05 vs O,9.379754348068744
+47,S_received_raw_MAE_ld05 vs S_received_MAE,0.8314567702826465

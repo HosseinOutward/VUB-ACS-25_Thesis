@@ -1,0 +1,56 @@
+{
+  "cohorts": {
+    "untrimmed": {
+      "O": {
+        "quantizer_prior_stage_rates": [
+          0.25185921788215637,
+          0.43684329092502594,
+          0.7336586564779282
+        ],
+        "temporal_si_prior_stage_rates": null,
+        "server_si_prior_stage_rates": [
+          0.24385812878608704,
+          0.4140235632658005,
+          0.7002959102392197
+        ],
+        "coder_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "temporal_si_rans_stage_rates": null,
+        "server_si_rans_stage_rates": [
+          0.24887292939623715,
+          0.41925935385876245,
+          0.7062082652977085
+        ],
+        "stage_wmapes": [
+          71.97263827676255,
+          55.77755277644293,
+          37.49550860338841
+        ],
+        "wmape_db": [
+          -2.8566515446830816,
+          -5.070810883866873,
+          -8.52041502175781
+        ],
+        "marginal_rate": 1.5198059678077698,
+        "observations": 1
+      }
+    },
+    "trimmed": {}
+  },
+  "common_distortion_db": [
+    -8.52041502175781,
+    -2.8566515446830816
+  ],
+  "selection": [
+    {
+      "method": "O",
+      "seed": 43,
+      "common_mean_bpf": 0.473339777745536,
+      "retained": true,
+      "reason": "retained"
+    }
+  ]
+}

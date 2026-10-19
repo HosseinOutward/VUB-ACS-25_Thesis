@@ -1,0 +1,339 @@
+rate_source,row,column,rate_change_percent
+server_si_rans_stage_rates,S04 original5_avg,S04 original5_avg,0.0
+server_si_rans_stage_rates,S04 original5_avg,S08 original5_avg,1.3335377383169555
+server_si_rans_stage_rates,S04 original5_avg,S04 new15_avg,-2.408073047720889
+server_si_rans_stage_rates,S04 original5_avg,S08 new15_avg,-1.9790870903135964
+server_si_rans_stage_rates,S04 original5_avg,S04 avg20,-1.8177397034364013
+server_si_rans_stage_rates,S04 original5_avg,S08 avg20,-1.2030203053008042
+server_si_rans_stage_rates,S04 original5_avg,S04 trimmed12,-0.33845324135124616
+server_si_rans_stage_rates,S04 original5_avg,S08 trimmed12,0.7985732614476713
+server_si_rans_stage_rates,S04 original5_avg,S04 best3,2.6276083412372984
+server_si_rans_stage_rates,S04 original5_avg,S08 best3,2.459990616539256
+server_si_rans_stage_rates,S04 original5_avg,O avg5,0.8350070997111836
+server_si_rans_stage_rates,S04 original5_avg,O trimmed3,3.1811010654101364
+server_si_rans_stage_rates,S04 original5_avg,F,-10.787749432675422
+server_si_rans_stage_rates,S08 original5_avg,S04 original5_avg,-1.3159885345764541
+server_si_rans_stage_rates,S08 original5_avg,S08 original5_avg,0.0
+server_si_rans_stage_rates,S08 original5_avg,S04 new15_avg,-3.6916002206437146
+server_si_rans_stage_rates,S08 original5_avg,S08 new15_avg,-3.2977663271205433
+server_si_rans_stage_rates,S08 original5_avg,S04 avg20,-3.109637745226054
+server_si_rans_stage_rates,S08 original5_avg,S08 avg20,-2.493800255569773
+server_si_rans_stage_rates,S08 original5_avg,S04 trimmed12,-1.6282169447581707
+server_si_rans_stage_rates,S08 original5_avg,S08 trimmed12,-0.5255799942652626
+server_si_rans_stage_rates,S08 original5_avg,S04 best3,1.1836754401833502
+server_si_rans_stage_rates,S08 original5_avg,S08 best3,1.0380248825322191
+server_si_rans_stage_rates,S08 original5_avg,O avg5,-0.70722949204894
+server_si_rans_stage_rates,S08 original5_avg,O trimmed3,1.7294283912872477
+server_si_rans_stage_rates,S08 original5_avg,F,-11.785220233538334
+server_si_rans_stage_rates,S04 new15_avg,S04 original5_avg,2.4674920589470464
+server_si_rans_stage_rates,S04 new15_avg,S08 original5_avg,3.833103061727965
+server_si_rans_stage_rates,S04 new15_avg,S04 new15_avg,0.0
+server_si_rans_stage_rates,S04 new15_avg,S08 new15_avg,0.43856460995651403
+server_si_rans_stage_rates,S04 new15_avg,S04 avg20,0.6044761412784172
+server_si_rans_stage_rates,S04 new15_avg,S08 avg20,1.2335385911827461
+server_si_rans_stage_rates,S04 new15_avg,S04 trimmed12,2.121701943686785
+server_si_rans_stage_rates,S04 new15_avg,S08 trimmed12,3.2844593063087695
+server_si_rans_stage_rates,S04 new15_avg,S04 best3,5.159161798812238
+server_si_rans_stage_rates,S04 new15_avg,S08 best3,4.989423163175696
+server_si_rans_stage_rates,S04 new15_avg,O avg5,3.5388514157143174
+server_si_rans_stage_rates,S04 new15_avg,O trimmed3,5.881131712083993
+server_si_rans_stage_rates,S04 new15_avg,F,-8.594599150580773
+server_si_rans_stage_rates,S08 new15_avg,S04 original5_avg,2.0190457643840447
+server_si_rans_stage_rates,S08 new15_avg,S08 original5_avg,3.4102276667942326
+server_si_rans_stage_rates,S08 new15_avg,S04 new15_avg,-0.4366496192569431
+server_si_rans_stage_rates,S08 new15_avg,S08 new15_avg,0.0
+server_si_rans_stage_rates,S08 new15_avg,S04 avg20,0.16533733433480252
+server_si_rans_stage_rates,S08 new15_avg,S08 avg20,0.7979172198312817
+server_si_rans_stage_rates,S08 new15_avg,S04 trimmed12,1.692429791797434
+server_si_rans_stage_rates,S08 new15_avg,S08 trimmed12,2.851764575657042
+server_si_rans_stage_rates,S08 new15_avg,S04 best3,4.752273167848363
+server_si_rans_stage_rates,S08 new15_avg,S08 best3,4.596642168365757
+server_si_rans_stage_rates,S08 new15_avg,O avg5,3.248732216344409
+server_si_rans_stage_rates,S08 new15_avg,O trimmed3,5.565415666896706
+server_si_rans_stage_rates,S08 new15_avg,F,-9.067803004204679
+server_si_rans_stage_rates,S04 avg20,S04 original5_avg,1.8513932129346407
+server_si_rans_stage_rates,S04 avg20,S08 original5_avg,3.209439693340435
+server_si_rans_stage_rates,S04 avg20,S04 new15_avg,-0.6008441815546597
+server_si_rans_stage_rates,S04 avg20,S08 new15_avg,-0.16506442122082085
+server_si_rans_stage_rates,S04 avg20,S04 avg20,0.0
+server_si_rans_stage_rates,S04 avg20,S08 avg20,0.6255931880212082
+server_si_rans_stage_rates,S04 avg20,S04 trimmed12,1.5078613543240798
+server_si_rans_stage_rates,S04 avg20,S08 trimmed12,2.6642075979181774
+server_si_rans_stage_rates,S04 avg20,S04 best3,4.527519549343576
+server_si_rans_stage_rates,S04 avg20,S08 best3,4.358298920430269
+server_si_rans_stage_rates,S04 avg20,O avg5,2.8642385226290608
+server_si_rans_stage_rates,S04 avg20,O trimmed3,5.207202560159222
+server_si_rans_stage_rates,S04 avg20,F,-9.141784525116622
+server_si_rans_stage_rates,S08 avg20,S04 original5_avg,1.217669111969169
+server_si_rans_stage_rates,S08 avg20,S08 original5_avg,2.55758122263628
+server_si_rans_stage_rates,S08 avg20,S04 new15_avg,-1.2185078269013356
+server_si_rans_stage_rates,S08 avg20,S08 new15_avg,-0.7916008999383343
+server_si_rans_stage_rates,S08 avg20,S04 avg20,-0.6217038510791912
+server_si_rans_stage_rates,S08 avg20,S08 avg20,0.0
+server_si_rans_stage_rates,S08 avg20,S04 trimmed12,0.8645737725514665
+server_si_rans_stage_rates,S08 avg20,S08 trimmed12,2.021846326396953
+server_si_rans_stage_rates,S08 avg20,S04 best3,3.8590633852633136
+server_si_rans_stage_rates,S08 avg20,S08 best3,3.6957576828081864
+server_si_rans_stage_rates,S08 avg20,O avg5,2.289219525125621
+server_si_rans_stage_rates,S08 avg20,O trimmed3,4.638410291045859
+server_si_rans_stage_rates,S08 avg20,F,-9.707253528708126
+server_si_rans_stage_rates,S04 trimmed12,S04 original5_avg,0.3396026374855303
+server_si_rans_stage_rates,S04 trimmed12,S08 original5_avg,1.6551666485945735
+server_si_rans_stage_rates,S04 trimmed12,S04 new15_avg,-2.0776210181619965
+server_si_rans_stage_rates,S04 trimmed12,S08 new15_avg,-1.6642633038294712
+server_si_rans_stage_rates,S04 trimmed12,S04 avg20,-1.4854626372835578
+server_si_rans_stage_rates,S04 trimmed12,S08 avg20,-0.8571629663563256
+server_si_rans_stage_rates,S04 trimmed12,S04 trimmed12,0.0
+server_si_rans_stage_rates,S04 trimmed12,S08 trimmed12,1.14042989981332
+server_si_rans_stage_rates,S04 trimmed12,S04 best3,2.8835265135774404
+server_si_rans_stage_rates,S04 trimmed12,S08 best3,2.6990721757400316
+server_si_rans_stage_rates,S04 trimmed12,O avg5,1.0261573322396336
+server_si_rans_stage_rates,S04 trimmed12,O trimmed3,3.4615850510479147
+server_si_rans_stage_rates,S04 trimmed12,F,-10.281811373454914
+server_si_rans_stage_rates,S08 trimmed12,S04 original5_avg,-0.7922465919992351
+server_si_rans_stage_rates,S08 trimmed12,S08 original5_avg,0.5283569326013289
+server_si_rans_stage_rates,S08 trimmed12,S04 new15_avg,-3.1800130710546783
+server_si_rans_stage_rates,S08 trimmed12,S08 new15_avg,-2.7726938739678153
+server_si_rans_stage_rates,S08 trimmed12,S04 avg20,-2.595069557593509
+server_si_rans_stage_rates,S08 trimmed12,S08 avg20,-1.981777824259807
+server_si_rans_stage_rates,S08 trimmed12,S04 trimmed12,-1.1275707458856914
+server_si_rans_stage_rates,S08 trimmed12,S08 trimmed12,0.0
+server_si_rans_stage_rates,S08 trimmed12,S04 best3,1.823593454207337
+server_si_rans_stage_rates,S08 trimmed12,S08 best3,1.6731982643915315
+server_si_rans_stage_rates,S08 trimmed12,O avg5,0.06720159111301825
+server_si_rans_stage_rates,S08 trimmed12,O trimmed3,2.463215357471633
+server_si_rans_stage_rates,S08 trimmed12,F,-11.555975771259869
+server_si_rans_stage_rates,S04 best3,S04 original5_avg,-2.560332822431647
+server_si_rans_stage_rates,S04 best3,S08 original5_avg,-1.1698284679163513
+server_si_rans_stage_rates,S04 best3,S04 new15_avg,-4.9060507050090525
+server_si_rans_stage_rates,S04 best3,S08 new15_avg,-4.536677843958215
+server_si_rans_stage_rates,S04 best3,S04 avg20,-4.331413936600975
+server_si_rans_stage_rates,S04 best3,S08 avg20,-3.715673201238285
+server_si_rans_stage_rates,S04 best3,S04 trimmed12,-2.8027096380652394
+server_si_rans_stage_rates,S04 best3,S08 trimmed12,-1.7909340972408851
+server_si_rans_stage_rates,S04 best3,S04 best3,0.0
+server_si_rans_stage_rates,S04 best3,S08 best3,-0.15491331068478317
+server_si_rans_stage_rates,S04 best3,O avg5,-2.3010251489261564
+server_si_rans_stage_rates,S04 best3,O trimmed3,0.3126996827455435
+server_si_rans_stage_rates,S04 best3,F,-13.10452206266339
+server_si_rans_stage_rates,S08 best3,S04 original5_avg,-2.400928012716566
+server_si_rans_stage_rates,S08 best3,S08 original5_avg,-1.0273606236256467
+server_si_rans_stage_rates,S08 best3,S04 new15_avg,-4.752310292648317
+server_si_rans_stage_rates,S08 best3,S08 new15_avg,-4.394636455888034
+server_si_rans_stage_rates,S08 best3,S04 avg20,-4.176283980781755
+server_si_rans_stage_rates,S08 best3,S08 avg20,-3.5640394220494804
+server_si_rans_stage_rates,S08 best3,S04 trimmed12,-2.628136864879697
+server_si_rans_stage_rates,S08 best3,S08 trimmed12,-1.6456630586563605
+server_si_rans_stage_rates,S08 best3,S04 best3,0.15515366436289652
+server_si_rans_stage_rates,S08 best3,S08 best3,0.0
+server_si_rans_stage_rates,S08 best3,O avg5,-2.2842090360416187
+server_si_rans_stage_rates,S08 best3,O trimmed3,0.33002253778422036
+server_si_rans_stage_rates,S08 best3,F,-12.862679487568721
+server_si_rans_stage_rates,O avg5,S04 original5_avg,-0.8280924688044924
+server_si_rans_stage_rates,O avg5,S08 original5_avg,0.7122668532975492
+server_si_rans_stage_rates,O avg5,S04 new15_avg,-3.4178971152631674
+server_si_rans_stage_rates,O avg5,S08 new15_avg,-3.146510515535541
+server_si_rans_stage_rates,O avg5,S04 avg20,-2.784484252025992
+server_si_rans_stage_rates,O avg5,S08 avg20,-2.2379870877432126
+server_si_rans_stage_rates,O avg5,S04 trimmed12,-1.015734300241631
+server_si_rans_stage_rates,O avg5,S08 trimmed12,-0.06715646090275641
+server_si_rans_stage_rates,O avg5,S04 best3,2.355219338210758
+server_si_rans_stage_rates,O avg5,S08 best3,2.3376048164867536
+server_si_rans_stage_rates,O avg5,O avg5,0.0
+server_si_rans_stage_rates,O avg5,O trimmed3,2.905854653959695
+server_si_rans_stage_rates,O avg5,F,-12.925299643480715
+server_si_rans_stage_rates,O trimmed3,S04 original5_avg,-3.0830268649619517
+server_si_rans_stage_rates,O trimmed3,S08 original5_avg,-1.7000276307807964
+server_si_rans_stage_rates,O trimmed3,S04 new15_avg,-5.554466236794853
+server_si_rans_stage_rates,O trimmed3,S08 new15_avg,-5.2720065863785655
+server_si_rans_stage_rates,O trimmed3,S04 avg20,-4.949473451859589
+server_si_rans_stage_rates,O trimmed3,S08 avg20,-4.432798891099724
+server_si_rans_stage_rates,O trimmed3,S04 trimmed12,-3.3457684311911233
+server_si_rans_stage_rates,O trimmed3,S08 trimmed12,-2.4039996684449307
+server_si_rans_stage_rates,O trimmed3,S04 best3,-0.31172491990994633
+server_si_rans_stage_rates,O trimmed3,S08 best3,-0.32893697164269464
+server_si_rans_stage_rates,O trimmed3,O avg5,-2.823799154801423
+server_si_rans_stage_rates,O trimmed3,O trimmed3,0.0
+server_si_rans_stage_rates,O trimmed3,F,-14.818684955642153
+server_si_rans_stage_rates,F,S04 original5_avg,12.092228773596938
+server_si_rans_stage_rates,F,S08 original5_avg,13.359689005332585
+server_si_rans_stage_rates,F,S04 new15_avg,9.402725736895427
+server_si_rans_stage_rates,F,S08 new15_avg,9.97204873937443
+server_si_rans_stage_rates,F,S04 avg20,10.06159374508489
+server_si_rans_stage_rates,F,S08 avg20,10.750867492766433
+server_si_rans_stage_rates,F,S04 trimmed12,11.460119214235691
+server_si_rans_stage_rates,F,S08 trimmed12,13.065863829729178
+server_si_rans_stage_rates,F,S04 best3,15.08078714074572
+server_si_rans_stage_rates,F,S08 best3,14.761389737401545
+server_si_rans_stage_rates,F,O avg5,14.843920898446129
+server_si_rans_stage_rates,F,O trimmed3,17.396637922207915
+server_si_rans_stage_rates,F,F,0.0
+coder_stage_rates,S04 original5_avg,S04 original5_avg,0.0
+coder_stage_rates,S04 original5_avg,S08 original5_avg,1.3335377383169555
+coder_stage_rates,S04 original5_avg,S04 new15_avg,-2.408073047720889
+coder_stage_rates,S04 original5_avg,S08 new15_avg,-1.9790870903135964
+coder_stage_rates,S04 original5_avg,S04 avg20,-1.8177397034364013
+coder_stage_rates,S04 original5_avg,S08 avg20,-1.2030203053008042
+coder_stage_rates,S04 original5_avg,S04 trimmed12,-0.33845324135124616
+coder_stage_rates,S04 original5_avg,S08 trimmed12,0.7985732614476713
+coder_stage_rates,S04 original5_avg,S04 best3,2.6276083412372984
+coder_stage_rates,S04 original5_avg,S08 best3,2.459990616539256
+coder_stage_rates,S04 original5_avg,O avg5,0.8350070997111836
+coder_stage_rates,S04 original5_avg,O trimmed3,3.1811010654101364
+coder_stage_rates,S04 original5_avg,F,-10.787749432675422
+coder_stage_rates,S08 original5_avg,S04 original5_avg,-1.3159885345764541
+coder_stage_rates,S08 original5_avg,S08 original5_avg,0.0
+coder_stage_rates,S08 original5_avg,S04 new15_avg,-3.6916002206437146
+coder_stage_rates,S08 original5_avg,S08 new15_avg,-3.2977663271205433
+coder_stage_rates,S08 original5_avg,S04 avg20,-3.109637745226054
+coder_stage_rates,S08 original5_avg,S08 avg20,-2.493800255569773
+coder_stage_rates,S08 original5_avg,S04 trimmed12,-1.6282169447581707
+coder_stage_rates,S08 original5_avg,S08 trimmed12,-0.5255799942652626
+coder_stage_rates,S08 original5_avg,S04 best3,1.1836754401833502
+coder_stage_rates,S08 original5_avg,S08 best3,1.0380248825322191
+coder_stage_rates,S08 original5_avg,O avg5,-0.70722949204894
+coder_stage_rates,S08 original5_avg,O trimmed3,1.7294283912872477
+coder_stage_rates,S08 original5_avg,F,-11.785220233538334
+coder_stage_rates,S04 new15_avg,S04 original5_avg,2.4674920589470464
+coder_stage_rates,S04 new15_avg,S08 original5_avg,3.833103061727965
+coder_stage_rates,S04 new15_avg,S04 new15_avg,0.0
+coder_stage_rates,S04 new15_avg,S08 new15_avg,0.43856460995651403
+coder_stage_rates,S04 new15_avg,S04 avg20,0.6044761412784172
+coder_stage_rates,S04 new15_avg,S08 avg20,1.2335385911827461
+coder_stage_rates,S04 new15_avg,S04 trimmed12,2.121701943686785
+coder_stage_rates,S04 new15_avg,S08 trimmed12,3.2844593063087695
+coder_stage_rates,S04 new15_avg,S04 best3,5.159161798812238
+coder_stage_rates,S04 new15_avg,S08 best3,4.989423163175696
+coder_stage_rates,S04 new15_avg,O avg5,3.5388514157143174
+coder_stage_rates,S04 new15_avg,O trimmed3,5.881131712083993
+coder_stage_rates,S04 new15_avg,F,-8.594599150580773
+coder_stage_rates,S08 new15_avg,S04 original5_avg,2.0190457643840447
+coder_stage_rates,S08 new15_avg,S08 original5_avg,3.4102276667942326
+coder_stage_rates,S08 new15_avg,S04 new15_avg,-0.4366496192569431
+coder_stage_rates,S08 new15_avg,S08 new15_avg,0.0
+coder_stage_rates,S08 new15_avg,S04 avg20,0.16533733433480252
+coder_stage_rates,S08 new15_avg,S08 avg20,0.7979172198312817
+coder_stage_rates,S08 new15_avg,S04 trimmed12,1.692429791797434
+coder_stage_rates,S08 new15_avg,S08 trimmed12,2.851764575657042
+coder_stage_rates,S08 new15_avg,S04 best3,4.752273167848363
+coder_stage_rates,S08 new15_avg,S08 best3,4.596642168365757
+coder_stage_rates,S08 new15_avg,O avg5,3.248732216344409
+coder_stage_rates,S08 new15_avg,O trimmed3,5.565415666896706
+coder_stage_rates,S08 new15_avg,F,-9.067803004204679
+coder_stage_rates,S04 avg20,S04 original5_avg,1.8513932129346407
+coder_stage_rates,S04 avg20,S08 original5_avg,3.209439693340435
+coder_stage_rates,S04 avg20,S04 new15_avg,-0.6008441815546597
+coder_stage_rates,S04 avg20,S08 new15_avg,-0.16506442122082085
+coder_stage_rates,S04 avg20,S04 avg20,0.0
+coder_stage_rates,S04 avg20,S08 avg20,0.6255931880212082
+coder_stage_rates,S04 avg20,S04 trimmed12,1.5078613543240798
+coder_stage_rates,S04 avg20,S08 trimmed12,2.6642075979181774
+coder_stage_rates,S04 avg20,S04 best3,4.527519549343576
+coder_stage_rates,S04 avg20,S08 best3,4.358298920430269
+coder_stage_rates,S04 avg20,O avg5,2.8642385226290608
+coder_stage_rates,S04 avg20,O trimmed3,5.207202560159222
+coder_stage_rates,S04 avg20,F,-9.141784525116622
+coder_stage_rates,S08 avg20,S04 original5_avg,1.217669111969169
+coder_stage_rates,S08 avg20,S08 original5_avg,2.55758122263628
+coder_stage_rates,S08 avg20,S04 new15_avg,-1.2185078269013356
+coder_stage_rates,S08 avg20,S08 new15_avg,-0.7916008999383343
+coder_stage_rates,S08 avg20,S04 avg20,-0.6217038510791912
+coder_stage_rates,S08 avg20,S08 avg20,0.0
+coder_stage_rates,S08 avg20,S04 trimmed12,0.8645737725514665
+coder_stage_rates,S08 avg20,S08 trimmed12,2.021846326396953
+coder_stage_rates,S08 avg20,S04 best3,3.8590633852633136
+coder_stage_rates,S08 avg20,S08 best3,3.6957576828081864
+coder_stage_rates,S08 avg20,O avg5,2.289219525125621
+coder_stage_rates,S08 avg20,O trimmed3,4.638410291045859
+coder_stage_rates,S08 avg20,F,-9.707253528708126
+coder_stage_rates,S04 trimmed12,S04 original5_avg,0.3396026374855303
+coder_stage_rates,S04 trimmed12,S08 original5_avg,1.6551666485945735
+coder_stage_rates,S04 trimmed12,S04 new15_avg,-2.0776210181619965
+coder_stage_rates,S04 trimmed12,S08 new15_avg,-1.6642633038294712
+coder_stage_rates,S04 trimmed12,S04 avg20,-1.4854626372835578
+coder_stage_rates,S04 trimmed12,S08 avg20,-0.8571629663563256
+coder_stage_rates,S04 trimmed12,S04 trimmed12,0.0
+coder_stage_rates,S04 trimmed12,S08 trimmed12,1.14042989981332
+coder_stage_rates,S04 trimmed12,S04 best3,2.8835265135774404
+coder_stage_rates,S04 trimmed12,S08 best3,2.6990721757400316
+coder_stage_rates,S04 trimmed12,O avg5,1.0261573322396336
+coder_stage_rates,S04 trimmed12,O trimmed3,3.4615850510479147
+coder_stage_rates,S04 trimmed12,F,-10.281811373454914
+coder_stage_rates,S08 trimmed12,S04 original5_avg,-0.7922465919992351
+coder_stage_rates,S08 trimmed12,S08 original5_avg,0.5283569326013289
+coder_stage_rates,S08 trimmed12,S04 new15_avg,-3.1800130710546783
+coder_stage_rates,S08 trimmed12,S08 new15_avg,-2.7726938739678153
+coder_stage_rates,S08 trimmed12,S04 avg20,-2.595069557593509
+coder_stage_rates,S08 trimmed12,S08 avg20,-1.981777824259807
+coder_stage_rates,S08 trimmed12,S04 trimmed12,-1.1275707458856914
+coder_stage_rates,S08 trimmed12,S08 trimmed12,0.0
+coder_stage_rates,S08 trimmed12,S04 best3,1.823593454207337
+coder_stage_rates,S08 trimmed12,S08 best3,1.6731982643915315
+coder_stage_rates,S08 trimmed12,O avg5,0.06720159111301825
+coder_stage_rates,S08 trimmed12,O trimmed3,2.463215357471633
+coder_stage_rates,S08 trimmed12,F,-11.555975771259869
+coder_stage_rates,S04 best3,S04 original5_avg,-2.560332822431647
+coder_stage_rates,S04 best3,S08 original5_avg,-1.1698284679163513
+coder_stage_rates,S04 best3,S04 new15_avg,-4.9060507050090525
+coder_stage_rates,S04 best3,S08 new15_avg,-4.536677843958215
+coder_stage_rates,S04 best3,S04 avg20,-4.331413936600975
+coder_stage_rates,S04 best3,S08 avg20,-3.715673201238285
+coder_stage_rates,S04 best3,S04 trimmed12,-2.8027096380652394
+coder_stage_rates,S04 best3,S08 trimmed12,-1.7909340972408851
+coder_stage_rates,S04 best3,S04 best3,0.0
+coder_stage_rates,S04 best3,S08 best3,-0.15491331068478317
+coder_stage_rates,S04 best3,O avg5,-2.3010251489261564
+coder_stage_rates,S04 best3,O trimmed3,0.3126996827455435
+coder_stage_rates,S04 best3,F,-13.10452206266339
+coder_stage_rates,S08 best3,S04 original5_avg,-2.400928012716566
+coder_stage_rates,S08 best3,S08 original5_avg,-1.0273606236256467
+coder_stage_rates,S08 best3,S04 new15_avg,-4.752310292648317
+coder_stage_rates,S08 best3,S08 new15_avg,-4.394636455888034
+coder_stage_rates,S08 best3,S04 avg20,-4.176283980781755
+coder_stage_rates,S08 best3,S08 avg20,-3.5640394220494804
+coder_stage_rates,S08 best3,S04 trimmed12,-2.628136864879697
+coder_stage_rates,S08 best3,S08 trimmed12,-1.6456630586563605
+coder_stage_rates,S08 best3,S04 best3,0.15515366436289652
+coder_stage_rates,S08 best3,S08 best3,0.0
+coder_stage_rates,S08 best3,O avg5,-2.2842090360416187
+coder_stage_rates,S08 best3,O trimmed3,0.33002253778422036
+coder_stage_rates,S08 best3,F,-12.862679487568721
+coder_stage_rates,O avg5,S04 original5_avg,-0.8280924688044924
+coder_stage_rates,O avg5,S08 original5_avg,0.7122668532975492
+coder_stage_rates,O avg5,S04 new15_avg,-3.4178971152631674
+coder_stage_rates,O avg5,S08 new15_avg,-3.146510515535541
+coder_stage_rates,O avg5,S04 avg20,-2.784484252025992
+coder_stage_rates,O avg5,S08 avg20,-2.2379870877432126
+coder_stage_rates,O avg5,S04 trimmed12,-1.015734300241631
+coder_stage_rates,O avg5,S08 trimmed12,-0.06715646090275641
+coder_stage_rates,O avg5,S04 best3,2.355219338210758
+coder_stage_rates,O avg5,S08 best3,2.3376048164867536
+coder_stage_rates,O avg5,O avg5,0.0
+coder_stage_rates,O avg5,O trimmed3,2.905854653959695
+coder_stage_rates,O avg5,F,-12.925299643480715
+coder_stage_rates,O trimmed3,S04 original5_avg,-3.0830268649619517
+coder_stage_rates,O trimmed3,S08 original5_avg,-1.7000276307807964
+coder_stage_rates,O trimmed3,S04 new15_avg,-5.554466236794853
+coder_stage_rates,O trimmed3,S08 new15_avg,-5.2720065863785655
+coder_stage_rates,O trimmed3,S04 avg20,-4.949473451859589
+coder_stage_rates,O trimmed3,S08 avg20,-4.432798891099724
+coder_stage_rates,O trimmed3,S04 trimmed12,-3.3457684311911233
+coder_stage_rates,O trimmed3,S08 trimmed12,-2.4039996684449307
+coder_stage_rates,O trimmed3,S04 best3,-0.31172491990994633
+coder_stage_rates,O trimmed3,S08 best3,-0.32893697164269464
+coder_stage_rates,O trimmed3,O avg5,-2.823799154801423
+coder_stage_rates,O trimmed3,O trimmed3,0.0
+coder_stage_rates,O trimmed3,F,-14.818684955642153
+coder_stage_rates,F,S04 original5_avg,12.092228773596938
+coder_stage_rates,F,S08 original5_avg,13.359689005332585
+coder_stage_rates,F,S04 new15_avg,9.402725736895427
+coder_stage_rates,F,S08 new15_avg,9.97204873937443
+coder_stage_rates,F,S04 avg20,10.06159374508489
+coder_stage_rates,F,S08 avg20,10.750867492766433
+coder_stage_rates,F,S04 trimmed12,11.460119214235691
+coder_stage_rates,F,S08 trimmed12,13.065863829729178
+coder_stage_rates,F,S04 best3,15.08078714074572
+coder_stage_rates,F,S08 best3,14.761389737401545
+coder_stage_rates,F,O avg5,14.843920898446129
+coder_stage_rates,F,O trimmed3,17.396637922207915
+coder_stage_rates,F,F,0.0

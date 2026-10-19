@@ -1,0 +1,7 @@
+seed,method,stage,wire_coordinates,native_model_nll_proxy_bits_per_symbol,recorded_server_si_prior_bits_per_symbol,native_minus_recorded_bits_per_symbol,marginal_symbol_surprisal_bits_per_symbol,native_model_nll_proxy_top_stage3_error_1pct_share_percent,marginal_surprisal_top_stage3_error_1pct_share_percent,interpretation
+43,O,1,11181642,0.45683667063713074,0.24385812878608704,0.2129785418510437,0.39264389872550964,1.0173686754288518,2.600101121412307,model NLL proxy; native prior CDF does not reproduce physical rANS stream
+43,O,2,11181642,0.7201153635978699,0.17016543447971344,0.5499499291181564,0.5411872267723083,1.0173686754288518,2.600101121412307,model NLL proxy; native prior CDF does not reproduce physical rANS stream
+43,O,3,11181642,1.1786003112792969,0.2862723469734192,0.8923279643058777,0.5859747529029846,1.0173686754288518,2.600101121412307,model NLL proxy; native prior CDF does not reproduce physical rANS stream
+43,S,1,7581642,0.7471955418586731,0.5012555085122585,0.24594003334641457,0.6227989196777344,1.454972206519691,2.4488733691848643,model NLL proxy; native prior CDF does not reproduce physical rANS stream
+43,S,2,7581642,0.3196532428264618,0.07802678644657135,0.24162645637989044,0.6536787152290344,1.454972206519691,2.4488733691848643,model NLL proxy; native prior CDF does not reproduce physical rANS stream
+43,S,3,7581642,1.0330920219421387,0.18223799765110016,0.8508540242910385,0.5086683630943298,1.454972206519691,2.4488733691848643,model NLL proxy; native prior CDF does not reproduce physical rANS stream

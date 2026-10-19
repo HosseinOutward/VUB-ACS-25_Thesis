@@ -1,0 +1,16 @@
+{
+  "weights_and_samples_exact": {
+    "joint": true,
+    "native": true,
+    "sample_indices": true
+  },
+  "metrics_exact": {
+    "marginal_rate": true,
+    "quantizer_prior_stage_rates": true,
+    "server_si_prior_stage_rates": true,
+    "coder_stage_rates": true,
+    "server_si_rans_stage_rates": true,
+    "stage_wmapes": true
+  },
+  "training_config_exact": true
+}

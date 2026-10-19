@@ -1,0 +1,62 @@
+[
+  {
+    "method": "T",
+    "seed": 43,
+    "flags": []
+  },
+  {
+    "method": "T",
+    "seed": 44,
+    "flags": []
+  },
+  {
+    "method": "T",
+    "seed": 45,
+    "flags": []
+  },
+  {
+    "method": "O",
+    "seed": 43,
+    "flags": []
+  },
+  {
+    "method": "O",
+    "seed": 44,
+    "flags": []
+  },
+  {
+    "method": "O",
+    "seed": 45,
+    "flags": []
+  },
+  {
+    "method": "S_tau025",
+    "seed": 43,
+    "flags": []
+  },
+  {
+    "method": "S_tau025",
+    "seed": 44,
+    "flags": []
+  },
+  {
+    "method": "S_tau025",
+    "seed": 45,
+    "flags": []
+  },
+  {
+    "method": "O_tau025",
+    "seed": 43,
+    "flags": []
+  },
+  {
+    "method": "O_tau025",
+    "seed": 44,
+    "flags": []
+  },
+  {
+    "method": "O_tau025",
+    "seed": 45,
+    "flags": []
+  }
+]

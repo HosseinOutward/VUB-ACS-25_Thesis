@@ -1,0 +1,39 @@
+{
+  "weight_and_sample_bitwise_equal": {
+    "joint": true,
+    "native": true,
+    "sample_indices": true
+  },
+  "measurements": {
+    "marginal_rate": {
+      "exact": true,
+      "max_absolute_difference": 0.0
+    },
+    "quantizer_prior_stage_rates": {
+      "exact": true,
+      "max_absolute_difference": 0.0
+    },
+    "server_si_prior_stage_rates": {
+      "exact": true,
+      "max_absolute_difference": 0.0
+    },
+    "coder_stage_rates": {
+      "exact": true,
+      "max_absolute_difference": 0.0
+    },
+    "server_si_rans_stage_rates": {
+      "exact": true,
+      "max_absolute_difference": 0.0
+    },
+    "stage_wmapes": {
+      "exact": true,
+      "max_absolute_difference": 0.0
+    },
+    "symbol_error_rate": {
+      "exact": true,
+      "max_absolute_difference": 0.0
+    }
+  },
+  "initial_state_identical": true,
+  "runtime_identical": true
+}

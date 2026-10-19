@@ -1,0 +1,39 @@
+{
+  "positions": 3600000,
+  "stages": 4,
+  "alphabet": 2,
+  "lanes": 2048,
+  "precision": 16,
+  "expected_digest": "6f4cf87e9d693bb0",
+  "regenerated_digest": "6f4cf87e9d693bb0",
+  "digest_matches": true,
+  "acquisition_state_hash": "753254a62a0261b334cebe1106975ec060d6b3adf4415226a5fc117e8a34bcc5",
+  "source_target_hash": "7adfd1c464234afbe8299f27ec32685a363fd7bd4ac073dc71a0c594531af3b3",
+  "sample_indices_hash": "29dabb2c9ff0663551dedd23b1b6531a6ce363af9637d8f0a1197e87f80fe616",
+  "sample_model_device": "cpu",
+  "numerical_runtime": {
+    "float32_matmul_precision": "high",
+    "cudnn_allow_tf32": true,
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false,
+    "matmul_allow_fp16_reduced_precision_reduction": true,
+    "matmul_allow_bf16_reduced_precision_reduction": true,
+    "matmul_allow_tf32": true,
+    "mixed_precision": false,
+    "deterministic_algorithms": false,
+    "deterministic_warn_only": false,
+    "torch_version": "2.5.1+cu121",
+    "device": "cuda",
+    "cuda_version": "12.1",
+    "cudnn_version": 90100,
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "gpu_capability": [
+      8,
+      6
+    ]
+  },
+  "actual_wrapper": "_SampleQuantizer.encode_prepared + batch_loop",
+  "batch_size": 100000,
+  "execution_device": "cuda:0",
+  "frozen_prefix": false
+}

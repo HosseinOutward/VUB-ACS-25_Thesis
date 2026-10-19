@@ -1,0 +1,10 @@
+{
+  "identity": "9f030bdc818658480028ca293d03b22e547cebeb61770ca7777457ca9c08c5ba",
+  "plan": {
+    "name": "s_full_vector_labels_20261016",
+    "source_root": "/home/hojjat/proj/proj/FL_WZ_Quant/_/experiments/s_full_vector_20261016",
+    "output_root": "/home/hojjat/proj/proj/FL_WZ_Quant/_/experiments/s_full_vector_labels_20261016",
+    "fit_device": "cuda:0"
+  },
+  "source_identity": "f814c91a747f4e81c42a2c1121619137d17c0104c58339726f16f7369c5f4457"
+}

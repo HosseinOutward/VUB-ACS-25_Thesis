@@ -1,0 +1,152 @@
+{
+  "source_target_hash": "7adfd1c464234afbe8299f27ec32685a363fd7bd4ac073dc71a0c594531af3b3",
+  "full_sample_seed": 494155588,
+  "small_sample_seed": 494155588,
+  "current_s_sample_wmape_percent": 33.469236194591026,
+  "current_s_sample_count": 3600000,
+  "current_s_full_si_rans_bits_per_float": 0.771624775681425,
+  "sample_count_candidates": [
+    100000,
+    300000,
+    600000
+  ],
+  "zero_fraction_by_candidate": {
+    "100000": 0.6229100227355957,
+    "300000": 0.6206200122833252,
+    "600000": 0.6204100251197815
+  },
+  "rows": [
+    {
+      "sample_count": 100000,
+      "format": "fp16",
+      "wire_bytes": 92596,
+      "wire_bits_per_full_vector_coordinate": 0.06624858853467139,
+      "raw_label_wmape_percent": 0.01761016808450222,
+      "normalized_saturation_fraction": 0.0,
+      "sample_fraction": 0.008943230341304077,
+      "metadata_factor_rows": 52,
+      "wire_sha256": "a012139b1180fec1343460feebcfcc8fdd3e45d1601d9f1dde66864f8eed44bb"
+    },
+    {
+      "sample_count": 100000,
+      "format": "uniform_4bit_zero_atom",
+      "wire_bytes": 16679,
+      "wire_bits_per_full_vector_coordinate": 0.011933131109008855,
+      "raw_label_wmape_percent": 78.33387756347656,
+      "normalized_saturation_fraction": 3.9999998989515007e-05,
+      "sample_fraction": 0.008943230341304077,
+      "metadata_factor_rows": 52,
+      "wire_sha256": "6ac579f5e863dd79b2bec30c35690aa1370adaaa4363d1160c9314453bbb0812"
+    },
+    {
+      "sample_count": 100000,
+      "format": "uniform_6bit_zero_atom",
+      "wire_bytes": 33205,
+      "wire_bits_per_full_vector_coordinate": 0.02375679707864015,
+      "raw_label_wmape_percent": 25.183115005493164,
+      "normalized_saturation_fraction": 3.9999998989515007e-05,
+      "sample_fraction": 0.008943230341304077,
+      "metadata_factor_rows": 52,
+      "wire_sha256": "ea0a236b6ea92df81c98e171abc54f4058759e8de61f56774b8d135bea742b06"
+    },
+    {
+      "sample_count": 100000,
+      "format": "uniform_8bit_zero_atom",
+      "wire_bytes": 40132,
+      "wire_bits_per_full_vector_coordinate": 0.028712777604577217,
+      "raw_label_wmape_percent": 6.283176898956299,
+      "normalized_saturation_fraction": 3.9999998989515007e-05,
+      "sample_fraction": 0.008943230341304077,
+      "metadata_factor_rows": 52,
+      "wire_sha256": "b4aa4f993a412979a444500d66b5c656691978ebf905bdf997aa9e0987b93978"
+    },
+    {
+      "sample_count": 300000,
+      "format": "fp16",
+      "wire_bytes": 275202,
+      "wire_bits_per_full_vector_coordinate": 0.19689559011100516,
+      "raw_label_wmape_percent": 0.0176959540694952,
+      "normalized_saturation_fraction": 0.0,
+      "sample_fraction": 0.02682969102391223,
+      "metadata_factor_rows": 58,
+      "wire_sha256": "471bab60342bc41b1879f8448d841eb71b0a53599b230e0fc3171871cfe01cd3"
+    },
+    {
+      "sample_count": 300000,
+      "format": "uniform_4bit_zero_atom",
+      "wire_bytes": 48875,
+      "wire_bits_per_full_vector_coordinate": 0.034968030634498944,
+      "raw_label_wmape_percent": 75.40133666992188,
+      "normalized_saturation_fraction": 3.9999998989515007e-05,
+      "sample_fraction": 0.02682969102391223,
+      "metadata_factor_rows": 58,
+      "wire_sha256": "9da63511dcdaec9c43ac9c2b6b07839fdf42aa36689bf2ca13710b419fa041f5"
+    },
+    {
+      "sample_count": 300000,
+      "format": "uniform_6bit_zero_atom",
+      "wire_bytes": 97134,
+      "wire_bits_per_full_vector_coordinate": 0.06949533887777841,
+      "raw_label_wmape_percent": 22.944120407104492,
+      "normalized_saturation_fraction": 3.9999998989515007e-05,
+      "sample_fraction": 0.02682969102391223,
+      "metadata_factor_rows": 58,
+      "wire_sha256": "451d20861eeed4e0a95e4514950e4d0c481ca6eb41869943f509c146c345995f"
+    },
+    {
+      "sample_count": 300000,
+      "format": "uniform_8bit_zero_atom",
+      "wire_bytes": 118854,
+      "wire_bits_per_full_vector_coordinate": 0.08503509591882838,
+      "raw_label_wmape_percent": 5.7271409034729,
+      "normalized_saturation_fraction": 3.9999998989515007e-05,
+      "sample_fraction": 0.02682969102391223,
+      "metadata_factor_rows": 58,
+      "wire_sha256": "56bc7b296bda2daeb23361cf6b2490c31a5ab48deaa0b80fb239b31784df6789"
+    },
+    {
+      "sample_count": 600000,
+      "format": "fp16",
+      "wire_bytes": 547058,
+      "wire_bits_per_full_vector_coordinate": 0.39139725632425004,
+      "raw_label_wmape_percent": 0.01764504797756672,
+      "normalized_saturation_fraction": 0.0,
+      "sample_fraction": 0.05365938204782446,
+      "metadata_factor_rows": 61,
+      "wire_sha256": "57ff8b9a50dfdae91626a3e18f2b7850df23952c11e68cfe11242012bd1e7819"
+    },
+    {
+      "sample_count": 600000,
+      "format": "uniform_4bit_zero_atom",
+      "wire_bytes": 97156,
+      "wire_bits_per_full_vector_coordinate": 0.06951107896317911,
+      "raw_label_wmape_percent": 74.14148712158203,
+      "normalized_saturation_fraction": 3.833333175862208e-05,
+      "sample_fraction": 0.05365938204782446,
+      "metadata_factor_rows": 61,
+      "wire_sha256": "31c328d4b09cc0ae3446a1dc07044a9f55cacf09c0c213107993830bd4f96052"
+    },
+    {
+      "sample_count": 600000,
+      "format": "uniform_6bit_zero_atom",
+      "wire_bytes": 193303,
+      "wire_bits_per_full_vector_coordinate": 0.13830026037320817,
+      "raw_label_wmape_percent": 22.091083526611328,
+      "normalized_saturation_fraction": 3.833333175862208e-05,
+      "sample_fraction": 0.05365938204782446,
+      "metadata_factor_rows": 61,
+      "wire_sha256": "5c0c3a9c1dbdd64dc29761832a8280d303593e1e42b0c444ce0925fb4c1b8571"
+    },
+    {
+      "sample_count": 600000,
+      "format": "uniform_8bit_zero_atom",
+      "wire_bytes": 236031,
+      "wire_bits_per_full_vector_coordinate": 0.16887036805506742,
+      "raw_label_wmape_percent": 5.496242523193359,
+      "normalized_saturation_fraction": 3.833333175862208e-05,
+      "sample_fraction": 0.05365938204782446,
+      "metadata_factor_rows": 61,
+      "wire_sha256": "64e292a75984f4e65a33e05fc2b7de17c2b91940b99a4daea6c79137c6c96e06"
+    }
+  ]
+}

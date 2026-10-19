@@ -1,0 +1,254 @@
+{
+  "weights": [
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s_local_grid5_20261008/cases/S_e28_l080_t020_n3600000_b7500_seed43/target/complete.json",
+      "seed": 43,
+      "sample_hash": "d286c98d8509b7fa495425fe6effa596b8d6dbdfecfa55a83110aff7f2e7ce15",
+      "joint_hash": "92d15c76d2c84740a22d3d916c5ff0d0cbc7a2a9e966fe14aee5c56ad688b081"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s_local_grid5_20261008/cases/S_e28_l080_t020_n3600000_b7500_seed44/target/complete.json",
+      "seed": 44,
+      "sample_hash": "29dabb2c9ff0663551dedd23b1b6531a6ce363af9637d8f0a1197e87f80fe616",
+      "joint_hash": "4cfbce01ad487444db7a310ed38b505f8cfcf4761869a8db7a6a11a2dbef8723"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s_local_grid5_20261008/cases/S_e28_l080_t020_n3600000_b7500_seed45/target/complete.json",
+      "seed": 45,
+      "sample_hash": "625c9c1b3e12764802da24f9392d00535f62f47b8800af58be350bf0b782d739",
+      "joint_hash": "50699c86828d0511a41c9aaaea27dc409edbc54926b4ed72d9da7aa0c6b281e3"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s_local_grid5_20261008/cases/S_e28_l080_t020_n3600000_b7500_seed46/target/complete.json",
+      "seed": 46,
+      "sample_hash": "34c181518b48f050970ec81c0e8b90e17321a3fad0f1533a2972f8ae4c9d3fc4",
+      "joint_hash": "ab47a6bbc39edb47801de350d18acc02b701c757e8c158098eadd3dbcdd497f7"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s_local_grid5_20261008/cases/S_e28_l080_t020_n3600000_b7500_seed47/target/complete.json",
+      "seed": 47,
+      "sample_hash": "d28ff4309e3e28fdd46e5768dda95d43f951280b23569defeb0614fe67ee7a94",
+      "joint_hash": "db2cbf07e0524c25e8b0ff7a0165ce4cc959c5fd07d679462bcd0db3cbb0bd90"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s_local_grid5_20261008/cases/S_e28_l080_t030_n3600000_b7500_seed43/target/complete.json",
+      "seed": 43,
+      "sample_hash": "d286c98d8509b7fa495425fe6effa596b8d6dbdfecfa55a83110aff7f2e7ce15",
+      "joint_hash": "ed29db0cb7a502f7c47b9256265a0fa2cc7410a89f1505775faabe5b1dd81638"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s_local_grid5_20261008/cases/S_e28_l080_t030_n3600000_b7500_seed44/target/complete.json",
+      "seed": 44,
+      "sample_hash": "29dabb2c9ff0663551dedd23b1b6531a6ce363af9637d8f0a1197e87f80fe616",
+      "joint_hash": "d0e61e1e7a1e042a968f9ebdeb6349b4ef2927b0f23de1b058b197ee6d5ce674"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s_local_grid5_20261008/cases/S_e28_l080_t030_n3600000_b7500_seed45/target/complete.json",
+      "seed": 45,
+      "sample_hash": "625c9c1b3e12764802da24f9392d00535f62f47b8800af58be350bf0b782d739",
+      "joint_hash": "5f87a0af9b59890dd2e9e03de53cf0a611a7b17f82fd2fcd781988f6d64cc867"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s_local_grid5_20261008/cases/S_e28_l080_t030_n3600000_b7500_seed46/target/complete.json",
+      "seed": 46,
+      "sample_hash": "34c181518b48f050970ec81c0e8b90e17321a3fad0f1533a2972f8ae4c9d3fc4",
+      "joint_hash": "3b5d1e2965de223ec03fb9a56392e0b8229aecc54b0fda7e69c1350a796ac1a4"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s_local_grid5_20261008/cases/S_e28_l080_t030_n3600000_b7500_seed47/target/complete.json",
+      "seed": 47,
+      "sample_hash": "d28ff4309e3e28fdd46e5768dda95d43f951280b23569defeb0614fe67ee7a94",
+      "joint_hash": "89d3fd97b1e8cf067b24450a56c80d9bd90d352823b08c0c525c2e30ef29bd63"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed48/target/complete.json",
+      "seed": 48,
+      "sample_hash": "c98d9bfbd5ad7a06f8592836fe6dfa1f9049c836ba672162dac599c9992dd9cb",
+      "joint_hash": "0ada5db0f7ce505e9600ca8e70c638fa011f5371464c5bdd8053ec0c54de348d"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed49/target/complete.json",
+      "seed": 49,
+      "sample_hash": "5a11cf9ea699b485a4a4fea933adbf7e6c9df6977d425c2a417724f5e2cfad3e",
+      "joint_hash": "09fa32982f4af6dba6a24aa479785843708487b9f5d3a7925eec2754ca091218"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed50/target/complete.json",
+      "seed": 50,
+      "sample_hash": "50e21ed0e7134708c12e7bd058df756a66fee6fcd0b6b280c8ad18c8e2a9e86a",
+      "joint_hash": "01a1aff90d7854d796f66428a760ed3ddfe33601caff8ee714d9947c69f6904b"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed51/target/complete.json",
+      "seed": 51,
+      "sample_hash": "0c735f9c63ccd88cdd0481638775e349614434d9d5152161a8d823cd5ab29269",
+      "joint_hash": "5064e1ffe3948191fc78ec18cad40a42b591851f9c635dd938e3be068482cc73"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed52/target/complete.json",
+      "seed": 52,
+      "sample_hash": "5e3e714d0ec5e66995ff9c970adeb0a8af1508143f51724befb15287eee4790d",
+      "joint_hash": "f79e03b23e3863f2c846abf9b109aceb46af33a8b1ac949441d43d97f44c45cc"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed53/target/complete.json",
+      "seed": 53,
+      "sample_hash": "6c4742aa9853a237b09b51518d1f526af104de0b80ee602416bb05cd72480cf6",
+      "joint_hash": "6023422a7b0b298190ba662b299c69ac89375e213cdddab09cb7f5d57334ddae"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed54/target/complete.json",
+      "seed": 54,
+      "sample_hash": "9f0cd9db497ed5184868151f12cb4d9e768b22366f5174a79167c72a58d597c7",
+      "joint_hash": "124c91e8cb04857e9419a23659a5d1b8b2e4e0795f8d69afb48a491e2907215a"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed55/target/complete.json",
+      "seed": 55,
+      "sample_hash": "21f24bfcc098759540d012a698823b403090dbda7d2d79e63d37425851c75e63",
+      "joint_hash": "750365cb862f05ba557f3a32f89c42314602242de5aaedbb7bdc6b71561590b2"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed56/target/complete.json",
+      "seed": 56,
+      "sample_hash": "e5bce2b2f61a35ffb04826447070baf2e6349b48ad9145702d2cfac407211e97",
+      "joint_hash": "48f949002f9e9f48e75bef020683ad8677b8a113beac1e87212ebee0eb3bfd14"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed57/target/complete.json",
+      "seed": 57,
+      "sample_hash": "33a7682cd9e7cd35acbb8e43ba23cc22eb016ba6a20618aac9573093cd6e8276",
+      "joint_hash": "d0b9f70ca07acd98012550d56ae70e240a1ef5c1e0db2665c83f46db45ec7bab"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed58/target/complete.json",
+      "seed": 58,
+      "sample_hash": "b128b474e03d6544bcbb1502a76b69c8ba7b946d65187d4b23d884cead478ba9",
+      "joint_hash": "70f5fab02cfcfc2f632d368c0e9ef4c306854f051fc45e5a8aba56b680dd3bbb"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed59/target/complete.json",
+      "seed": 59,
+      "sample_hash": "08c72e0e230a3aedc91aadf77abe11728de8c2e2a60366c5700062033281abc4",
+      "joint_hash": "0b21c7e5b7eab8ae95e7d17f091ede4f5c9076bb8be3dcdcf7c7a833c002614f"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed60/target/complete.json",
+      "seed": 60,
+      "sample_hash": "7c779bf892874edaedc3ba3c713608bb9e7ac42e6aad681d50ff7be4eebe1396",
+      "joint_hash": "b3b297eb4f4ed435da0b0484ccf1c8c203a503160ad71b86d1455535432dd8a3"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed61/target/complete.json",
+      "seed": 61,
+      "sample_hash": "cb2c1cd299373824cad4018348a237f339d78f7d2b9787c12cd48f16743ac1b4",
+      "joint_hash": "4a4ff3d0163f8d6d507ca8a7d2b872fdf77ca218d1b526ab4616b50efea7ef2b"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t020_n3600000_b7500_seed62/target/complete.json",
+      "seed": 62,
+      "sample_hash": "d33a6a62d9937d973d507f8cf25fe4bd09d730c0e054e6dc735b0a36c79567b7",
+      "joint_hash": "79e38397651721dfda23eb9535e45f722a4fe9c7a601d583eb7ce4553cf62cb0"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed48/target/complete.json",
+      "seed": 48,
+      "sample_hash": "c98d9bfbd5ad7a06f8592836fe6dfa1f9049c836ba672162dac599c9992dd9cb",
+      "joint_hash": "bbda3b2f611d12914a619efe1ae1cd88f6f4fef9913e3012924addd634586f47"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed49/target/complete.json",
+      "seed": 49,
+      "sample_hash": "5a11cf9ea699b485a4a4fea933adbf7e6c9df6977d425c2a417724f5e2cfad3e",
+      "joint_hash": "2004ea3a66fcdaeaf8d545921e665987020254dea5e892135cea29ff311a568e"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed50/target/complete.json",
+      "seed": 50,
+      "sample_hash": "50e21ed0e7134708c12e7bd058df756a66fee6fcd0b6b280c8ad18c8e2a9e86a",
+      "joint_hash": "9ef59ff783394e2c2a120daffb3f5c598fa056897da7e50f3fc491938dde27ff"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed51/target/complete.json",
+      "seed": 51,
+      "sample_hash": "0c735f9c63ccd88cdd0481638775e349614434d9d5152161a8d823cd5ab29269",
+      "joint_hash": "feb82e15f9c21e44c209ead2cefd7726940c564a4a0648a5cf42f3fb727bab1a"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed52/target/complete.json",
+      "seed": 52,
+      "sample_hash": "5e3e714d0ec5e66995ff9c970adeb0a8af1508143f51724befb15287eee4790d",
+      "joint_hash": "f54a378540145cdf782c129510739188d5d809c685f3e9e9d43643352fa40476"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed53/target/complete.json",
+      "seed": 53,
+      "sample_hash": "6c4742aa9853a237b09b51518d1f526af104de0b80ee602416bb05cd72480cf6",
+      "joint_hash": "a2917b0fd0f5cbbf3e0c18fd998a1217e565d5db50e2014d06f66b53d20d8743"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed54/target/complete.json",
+      "seed": 54,
+      "sample_hash": "9f0cd9db497ed5184868151f12cb4d9e768b22366f5174a79167c72a58d597c7",
+      "joint_hash": "597c193c1611c91f64af5062907094da56610f3f341715d75c3578e9e3d3a20c"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed55/target/complete.json",
+      "seed": 55,
+      "sample_hash": "21f24bfcc098759540d012a698823b403090dbda7d2d79e63d37425851c75e63",
+      "joint_hash": "1e746e76a10b7f0bc47b73bb2ffef1d4c2d0875575a256989d6e3fbbb3fd7b49"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed56/target/complete.json",
+      "seed": 56,
+      "sample_hash": "e5bce2b2f61a35ffb04826447070baf2e6349b48ad9145702d2cfac407211e97",
+      "joint_hash": "6cfdc83d1dc7d2b00d3c1778d557354f7b09fb97e8477f34f6bfa3d0a591d097"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed57/target/complete.json",
+      "seed": 57,
+      "sample_hash": "33a7682cd9e7cd35acbb8e43ba23cc22eb016ba6a20618aac9573093cd6e8276",
+      "joint_hash": "ade42015d0b29be688270bff13098861d66c46ab4362a9d573c23619191b3bab"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed58/target/complete.json",
+      "seed": 58,
+      "sample_hash": "b128b474e03d6544bcbb1502a76b69c8ba7b946d65187d4b23d884cead478ba9",
+      "joint_hash": "ce1f1611595f11be67ff63b956af4a641d4c4cc606cfe085647d1665d2bbe772"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed59/target/complete.json",
+      "seed": 59,
+      "sample_hash": "08c72e0e230a3aedc91aadf77abe11728de8c2e2a60366c5700062033281abc4",
+      "joint_hash": "a9c5f41f1a28a96eebb0528012397bc5771ea6058b10a96285713a98b2523d1f"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed60/target/complete.json",
+      "seed": 60,
+      "sample_hash": "7c779bf892874edaedc3ba3c713608bb9e7ac42e6aad681d50ff7be4eebe1396",
+      "joint_hash": "0f566ff210061193b0576f8f2fa89a0d54b5ea2710aed6e504b04ad5075c8c21"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed61/target/complete.json",
+      "seed": 61,
+      "sample_hash": "cb2c1cd299373824cad4018348a237f339d78f7d2b9787c12cd48f16743ac1b4",
+      "joint_hash": "2ce1e812a267d8241e5cb321903a2b2b64428ba584c90f5ccc808f691d4f5fc7"
+    },
+    {
+      "path": "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/cases/S_e28_l080_t030_n3600000_b7500_seed62/target/complete.json",
+      "seed": 62,
+      "sample_hash": "d33a6a62d9937d973d507f8cf25fe4bd09d730c0e054e6dc735b0a36c79567b7",
+      "joint_hash": "1aeb9b16b9861ba4b625f8faea220b655d8203710c8839c00ad65b7133c835bd"
+    }
+  ],
+  "fl_sources": {
+    "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s_local_grid5_20261008/shards/part3/sources.tar.gz": "0a5c16aebbe8b6a694d193427a8aa1e97c12fe6afd31acd54cdfcb6fde4c19d1",
+    "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s_local_grid5_20261008/shards/part1/sources.tar.gz": "0a5c16aebbe8b6a694d193427a8aa1e97c12fe6afd31acd54cdfcb6fde4c19d1",
+    "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s_local_grid5_20261008/shards/part2/sources.tar.gz": "0a5c16aebbe8b6a694d193427a8aa1e97c12fe6afd31acd54cdfcb6fde4c19d1",
+    "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/shards/part1/sources.tar.gz": "0a5c16aebbe8b6a694d193427a8aa1e97c12fe6afd31acd54cdfcb6fde4c19d1",
+    "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/shards/part2/sources.tar.gz": "0a5c16aebbe8b6a694d193427a8aa1e97c12fe6afd31acd54cdfcb6fde4c19d1",
+    "/home/hojjat/Hossein_folder/Projects/FL_WZ_Quant/_/experiments/s04_s08_twenty_seed_20261009/shards/part3/sources.tar.gz": "0a5c16aebbe8b6a694d193427a8aa1e97c12fe6afd31acd54cdfcb6fde4c19d1"
+  },
+  "paired_sample_pools_exact": true,
+  "quantizers_unchanged_in_prior_fit": true
+}
