@@ -1,0 +1,13 @@
+{
+  "name": "s-codec-s-variants-replacement-warm-svhn-20261020",
+  "output_root": "../../../_/data/s_codec/s_variants_replacement_warm_svhn_20261020",
+  "setup_root": "../../../_/data/s_codec/setup_svhn_20261019",
+  "setup_plan": "setup_svhn_20261019.json",
+  "fit_device": "cuda:0",
+  "seeds": [43, 44, 45, 46],
+  "client_ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "codecs": {
+    "S_quantized": "SR|bins_per_plane=2|num_planes=3|rans_lanes=2048|sample_extra_planes=1|warm_training",
+    "S_sample_only": "SOR|bins_per_plane=2|num_planes=3|rans_lanes=2048|warm_training"
+  }
+}
