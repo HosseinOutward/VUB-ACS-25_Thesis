@@ -20,7 +20,7 @@ from FL_code.cancer_protocol.bin_coder.rans_coder import HEADER, ConditionalPrio
 from FL_code.cancer_protocol.bin_coder.rans_mixin import RansRoundMixin
 from FL_code.cancer_protocol.history import HistoryVector
 from FL_code.cancer_protocol.prior_code import INFERENCE_BATCH, PriorCalculator
-from FL_code.cancer_protocol.round_codecs import CancerRecord, Oracle_RoundCodec, _WZRoundCodec, compressed_size
+from FL_code.cancer_protocol.round_codecs import CancerRecord, Oracle_RoundCodec, PriorEvaluation, _WZRoundCodec, compressed_size
 from FL_code.cancer_protocol.brent_wz_models import CustomRNN, EncoderDecoderLayeredRNN
 from FL_code.cancer_protocol.wz_quantizer import DedupedWZQuantizerCancer, PreprocessMetadata, WZcfgQuant, SideInfoMatrix, _SideInfoRows, _sample_mean, select_si_rows
 
@@ -715,7 +715,7 @@ class _SampleQuantizer(DedupedWZQuantizerCancer):
 
 
 class _SampledOracleQuantizer(_SampleQuantizer):
-    """SO's raw-label training pool, retaining full-vector inference and normalization."""
+    """SO's raw-label training pool with full-target normalization."""
 
     training_sample_size: int
     training_sample_seed: int | None = None
@@ -744,6 +744,10 @@ class _SampleFitRoundCodec(Oracle_RoundCodec):
     _sample_payload: bytes | None
     _sample_fields: dict[str, Any]
     _sample_acquisition_bits: torch.Tensor | None
+    _ordinary_mask: torch.Tensor | None
+    uses_rans: ClassVar[bool] = False
+    _fine_tune_native_prior: ClassVar[bool] = False
+    _oracle_full_si_prior_model: EncoderDecoderLayeredRNN | None = None
 
     def options_to_config(
         self, sample_size: int = 3_600_000, sample_fit_epochs: int | None = 28,
@@ -759,6 +763,7 @@ class _SampleFitRoundCodec(Oracle_RoundCodec):
         self._sample_payload = None
         self._sample_fields = {}
         self._sample_acquisition_bits = None
+        self._ordinary_mask = None
         super().options_to_config(**options)
 
     @classmethod
@@ -775,6 +780,27 @@ class _SampleFitRoundCodec(Oracle_RoundCodec):
             setattr(self.quantizer, field, getattr(self.sampling, option))
         self.quantizer.fit_mode = getattr(self.sampling, "sample_fit_mode", "reencode_teacher")
         self.quantizer.fit_final_distortion = getattr(self.sampling, "sample_final_distortion", "mse")
+
+    def fit_additional_priors(
+        self, bins: torch.Tensor, soft_codes: torch.Tensor, metadata: PreprocessMetadata, record: CancerRecord,
+    ) -> None:
+        """Fit an independent oracle full-SI prior without changing the sample-trained machine."""
+        super().fit_additional_priors(bins, soft_codes, metadata, record)
+        if self.round_name_full != "F":
+            self._oracle_full_si_prior_model = self.quantizer.coding_model.copy_for_prior_retraining()
+        assert self._oracle_full_si_prior_model is not None, "Frozen sampled coding requires its trained oracle full-SI prior."
+        if self.round_name_full != "F" or self.refit_priors_on_frozen:
+            PriorCalculator.fit_prior_model(
+                bins.long(), soft_codes, self.quantizer.side_info_tensor(metadata),
+                self.c_cfg.model_copy(update={"marginal_loss": False}),
+                self._oracle_full_si_prior_model, (None,), self.c_cfg.prior_train_repeats,
+            )
+
+    def prior_evaluations(self, metadata: PreprocessMetadata) -> dict[Access, PriorEvaluation]:
+        """Use the independent oracle prior for full-SI transport and oracle rate records."""
+        assert self._oracle_full_si_prior_model is not None
+        return {Access.SERVER_ONLY: PriorEvaluation(
+            self._oracle_full_si_prior_model, self.quantizer.side_info_tensor(metadata))}
 
     def _sample_payload_rate(self, vector_size: int) -> float:
         """Return the actual serialized acquisition packet rate over the complete vector."""
@@ -817,6 +843,22 @@ class _SampleFitRoundCodec(Oracle_RoundCodec):
     def get_encod_payload(self, delta_vec: torch.Tensor, record: SampledRecord) -> dict[str, Any]:
         """Attach the child-produced acquisition packet and account for it once."""
         payload = super().get_encod_payload(delta_vec, record)
+        if self._sample_payload is not None:
+            bins, metadata = payload["payload_content"]
+            indices = self.quantizer.sample_indices
+            assert indices is not None and self._ordinary_mask is not None
+            assert record.oracle_full_si_prior_stage_rates is not None
+            rates = [0.0] * self.c_cfg.num_planes
+            if self._ordinary_mask.any():
+                oracle = self.prior_evaluations(metadata)[Access.SERVER_ONLY]
+                prior = PriorCalculator.compute_prior_from_network(
+                    oracle.model, bins[:, indices], select_si_rows(oracle.side_information, indices))
+                removed = PriorCalculator.compute_code_lengths(prior, bins[:, indices], self.c_cfg.num_planes).sum(dim=1)
+                rates = [rate - float(bits) / delta_vec.numel()
+                         for rate, bits in zip(record.oracle_full_si_prior_stage_rates, removed, strict=True)]
+            rates[0] += self._sample_payload_rate(delta_vec.numel())
+            record.oracle_full_si_prior_rate = sum(rates)
+            record.oracle_full_si_prior_stage_rates = rates
         self._account_sample_priors(delta_vec, payload, record)
         fields = self._sample_fields or self._empty_sample_fields()
         if self._sample_payload is not None:
@@ -828,16 +870,91 @@ class _SampleFitRoundCodec(Oracle_RoundCodec):
         )
         return payload
 
+    def collect_element_rates(self, code_lengths: torch.Tensor, bins: torch.Tensor, record: CancerRecord) -> None:
+        """Save the separate oracle prior beside the native sample-trained model artifacts."""
+        super().collect_element_rates(code_lengths, bins, record)
+        if record.element_metrics is not None:
+            assert record.element_metrics.models is not None and self._oracle_full_si_prior_model is not None
+            record.element_metrics.models["oracle_full_si_prior_model"] = self._oracle_full_si_prior_model.state_dict()
+
+    def decode(self, payload: bytes, record: SampledRecord) -> torch.Tensor:
+        """Restore ordinary positions before inserting the already received sample values."""
+        bins, metadata = decompress_data_list(payload)["payload_content"]
+        if self._ordinary_mask is not None:
+            restored = torch.zeros((bins.shape[0], self.quantizer.vector_size), dtype=bins.dtype)
+            restored[:, self._ordinary_mask] = bins
+            bins = restored
+        return self.decoded_reconstruction(bins, metadata, record)
+
     def release_round_resources(self) -> None:
         """Release the concrete codec's common sample packet and diagnostic state."""
         super().release_round_resources()
         self._sample_payload = None
         self._sample_fields.clear()
         self._sample_acquisition_bits = None
+        self.quantizer.sample_indices = None
+        self.quantizer.sample_reconstruction = None
+        self._ordinary_mask = None
+
+
+class _SampleReplacementRansMixin(RansRoundMixin):
+    """Transmit only unsampled coordinates and charge the acquisition packet once over N."""
+
+    uses_rans: ClassVar[bool] = True
+
+    def _rans_prior(self, metadata: PreprocessMetadata, access: Access | None = None) -> ConditionalPrior:
+        """Evaluate the transport prior on full SI/context, then return transmitted rows."""
+        if self._ordinary_mask is None:
+            return super()._rans_prior(metadata, access)
+        evaluation = self.prior_evaluations(metadata)[access or self.transport_prior_access]
+        assert self.quantizer.vector_size is not None
+
+        def prior(decoded: torch.Tensor, stage: int) -> torch.Tensor:
+            context = torch.zeros(
+                (self.quantizer.num_planes, self.quantizer.vector_size), dtype=decoded.dtype)
+            context[:decoded.shape[0], self._ordinary_mask] = decoded.cpu()
+            probabilities = self.quantizer.prior_calculator.compute_prior_from_network(
+                evaluation.model, context, evaluation.side_information)[stage]
+            return probabilities[self._ordinary_mask]
+
+        return prior
+
+    def encode_staged_indices(self, bins: torch.Tensor, metadata: PreprocessMetadata) -> bytes:
+        """Transmit the new prefix and charge the complete acquisition packet once over N."""
+        if self._ordinary_mask is None:
+            payload = super().encode_staged_indices(bins, metadata)
+            sample_rate = self._sample_payload_rate(bins.shape[1])
+            if sample_rate:
+                for access, (rate, stages, overhead) in self._rans_metrics.items():
+                    stages = list(stages)
+                    stages[0] += sample_rate
+                    self._rans_metrics[access] = (rate + sample_rate, stages, overhead)
+            return payload
+        ordinary = bins[:, self._ordinary_mask]
+        if ordinary.shape[1]:
+            payload = super().encode_staged_indices(ordinary, metadata)
+        else:
+            payload = b""
+            self._rans_metrics = {self.transport_prior_access: (0.0, [0.0] * bins.shape[0], 0.0)}
+        size, count = bins.shape[1], ordinary.shape[1]
+        for access, (_, rates, overhead) in self._rans_metrics.items():
+            weighted = [rate * count / size for rate in rates]
+            weighted[0] += self._sample_payload_rate(size)
+            self._rans_metrics[access] = (sum(weighted), weighted, overhead * count / size)
+        return payload
+
+    def decode_staged_indices(self, payload: bytes, metadata: PreprocessMetadata) -> torch.Tensor:
+        """Expand recovered ordinary symbols; sample reconstructions replace the unused positions."""
+        if self._ordinary_mask is None:
+            return super().decode_staged_indices(payload, metadata)
+        bins = torch.zeros((self.quantizer.num_planes, self.quantizer.vector_size), dtype=torch.long)
+        if self._ordinary_mask.any():
+            bins[:, self._ordinary_mask] = super().decode_staged_indices(payload, metadata)
+        return bins
 
 
 class SampledOracleRoundCodec(_SampleFitRoundCodec):
-    """Oracle control: SO fits a transmitted raw sample but retains full-vector inference."""
+    """SO fits a transmitted raw sample and encodes only the remaining coordinates."""
 
     round_name: ClassVar[str] = "SO"
     quantizer_class: ClassVar[type[_SampledOracleQuantizer]] = _SampledOracleQuantizer
@@ -845,13 +962,13 @@ class SampledOracleRoundCodec(_SampleFitRoundCodec):
 
     @classmethod
     def codec_provenance(cls, **options: Any) -> dict[str, Any]:
-        """Declare the paid raw-label acquisition used only to fit SO's full-vector model."""
+        """Declare raw-label acquisition used for fitting and sampled-coordinate reconstruction."""
         sampling = SampleTrainingConfig(**{key: value for key, value in options.items() if key in SampleTrainingConfig.model_fields})
         return super().codec_provenance(**{key: value for key, value in options.items() if key not in SampleTrainingConfig.model_fields}) | dict(
             sampling=sampling.model_dump(), sample_training_target="raw_sample_oracle",
             sample_availability="transmitted_raw_current_target_sample", sample_acquisition="raw_float32_packet",
-            sample_rate_accounting="raw_sample_packet_plus_full_vector_new_model_symbols",
-            sample_replacement=False)
+            sample_rate_accounting="raw_sample_packet_plus_new_unsampled_symbols; acquisition_at_stage_0",
+            sample_replacement=True)
 
     def pre_encode_training_steps(self, delta_vec: torch.Tensor) -> None:
         """Fit on sampled raw labels and retain the exact acquisition packet for transmission."""
@@ -869,6 +986,11 @@ class SampledOracleRoundCodec(_SampleFitRoundCodec):
         symbols = compress_data_list(values)
         packet = SamplePayload(delta_vec.numel(), indices.numel(), seed, symbols, metadata, "raw")
         self._sample_payload = compress_data_list(packet)
+        received = decompress_data_list(self._sample_payload)
+        self.quantizer.sample_indices = received.indices()
+        self.quantizer.sample_reconstruction = decompress_data_list(received.symbols)
+        self._ordinary_mask = torch.ones(delta_vec.numel(), dtype=torch.bool)
+        self._ordinary_mask[self.quantizer.sample_indices] = False
         self._sample_fields = dict(
             sample_count=indices.numel(), sample_format="raw", sample_wmape=0.0,
             sample_prior_rate=32.0 * indices.numel() / delta_vec.numel(),
@@ -883,28 +1005,43 @@ class SampledOracleRoundCodec(_SampleFitRoundCodec):
     def _account_sample_priors(
         self, delta_vec: torch.Tensor, payload: dict[str, Any], record: SampledRecord,
     ) -> None:
-        """Add SO's raw acquisition cost to each analytical full-vector rate source."""
+        """Charge the raw sample once and retain symbol rates only for unsampled positions."""
         if self._sample_payload is None:
             return
+        bins, metadata = payload["payload_content"]
+        indices = self.quantizer.sample_indices
+        assert indices is not None and self._ordinary_mask is not None
+        assert self._quantizer_prior_model is not None
+        side_info = self.quantizer.side_info_tensor(metadata)
+        prior = PriorCalculator.compute_prior_from_network(self._quantizer_prior_model, bins, side_info)
+        lengths = PriorCalculator.compute_code_lengths(prior, bins, self.c_cfg.num_planes)
+        normal = lengths.mean(dim=1).tolist()
+        replaced = (lengths[:, indices].sum(dim=1) / delta_vec.numel()).tolist()
+        retrained = self._retrained_sample_prior_rates(payload, indices, delta_vec.numel())
         rate = float(self._sample_fields["sample_prior_rate"])
-        assert record.quantizer_prior_stage_rates is not None
-        stages = list(record.quantizer_prior_stage_rates)
+        stages = (lengths[:, self._ordinary_mask].sum(dim=1) / delta_vec.numel()).tolist()
         stages[0] += rate
         record.quantizer_prior_stage_rates = stages
         record.quantizer_prior_rate = sum(stages)
-        assert record.server_si_prior_rate is not None and record.marginal_rate is not None
-        record.server_si_prior_rate += rate
-        record.marginal_rate += rate
-        assert self.quantizer.training_sample_indices is not None
+        assert record.server_si_prior_rate is not None
+        record.server_si_prior_rate += rate - sum(retrained)
+        ordinary_bins = bins[:, self._ordinary_mask]
+        record.marginal_rate = rate
+        if ordinary_bins.shape[1]:
+            marginal = PriorCalculator.compute_marginal_prior(
+                ordinary_bins, self.c_cfg.bins_per_plane, self.c_cfg.num_planes)
+            record.marginal_rate += float(PriorCalculator.compute_code_lengths(
+                marginal, ordinary_bins, self.c_cfg.num_planes).sum() / delta_vec.numel())
         artifact = record.element_metrics
         if artifact is not None and artifact.include_arrays:
             self._update_element_prior_bits(
-                record, self.quantizer.training_sample_indices,
-                torch.full((self.quantizer.training_sample_indices.numel(),), 32.0),
-                replace_sampled=False,
+                record, indices, torch.full((indices.numel(),), 32.0), replace_sampled=True,
             )
-        record.update_record_fields(retrained_sample_prior_stage_rates=self._retrained_sample_prior_rates(
-            payload, self.quantizer.training_sample_indices, delta_vec.numel()))
+        record.update_record_fields(
+            normal_quantizer_prior_stage_rates=normal, replaced_sample_prior_stage_rates=replaced,
+            retrained_sample_prior_stage_rates=retrained)
+        if not self.uses_rans:
+            payload["payload_content"] = (ordinary_bins, metadata)
 
     def release_round_resources(self) -> None:
         """Drop training coordinates after the round; frozen rounds reuse only fitted weights."""
@@ -913,22 +1050,11 @@ class SampledOracleRoundCodec(_SampleFitRoundCodec):
         self.quantizer.training_sample_indices = None
 
 
-class SampledOracleRansRoundCodec(RansRoundMixin, SampledOracleRoundCodec):
-    """Oracle control: SOR uses rANS for ordinary symbols and charges its raw sample packet."""
+class SampledOracleRansRoundCodec(_SampleReplacementRansMixin, SampledOracleRoundCodec):
+    """SOR transmits a raw sample and rANS symbols only for unsampled coordinates."""
 
     round_name: ClassVar[str] = "SOR"
     transport_prior_access: ClassVar[Access] = Access.SERVER_ONLY
-
-    def encode_staged_indices(self, bins: torch.Tensor, metadata: PreprocessMetadata) -> bytes:
-        """Include the complete raw acquisition packet in every measured rANS total."""
-        payload = super().encode_staged_indices(bins, metadata)
-        sample_rate = self._sample_payload_rate(bins.shape[1])
-        if sample_rate:
-            for access, (rate, stages, overhead) in self._rans_metrics.items():
-                stages = list(stages)
-                stages[0] += sample_rate
-                self._rans_metrics[access] = (rate + sample_rate, stages, overhead)
-        return payload
 
 
 class SampledRoundCodec(_SampleFitRoundCodec):
@@ -943,7 +1069,6 @@ class SampledRoundCodec(_SampleFitRoundCodec):
     normal_planes: int
     _previous_state: dict[str, torch.Tensor] | None
     _previous_planes: int | None
-    _ordinary_mask: torch.Tensor | None
     _sample_rates: list[float]
     _sample_marginal_rate: float
 
@@ -985,7 +1110,6 @@ class SampledRoundCodec(_SampleFitRoundCodec):
         self.normal_planes = self.c_cfg.num_planes
         self._previous_state = None
         self._previous_planes = None
-        self._ordinary_mask = None
         self._sample_rates = []
         self._sample_marginal_rate = 0.0
 
@@ -1355,26 +1479,14 @@ class SampledRoundCodec(_SampleFitRoundCodec):
             )
         return payload
 
-    def decode(self, payload: bytes, record: SampledRecord) -> torch.Tensor:
-        """Decode ordinary positions and let the quantizer restore the previously received sample."""
-        bins, metadata = decompress_data_list(payload)["payload_content"]
-        if self._ordinary_mask is not None:
-            restored = torch.zeros((self.normal_planes, self.quantizer.vector_size), dtype=bins.dtype)
-            restored[:, self._ordinary_mask] = bins
-            bins = restored
-        return self.decoded_reconstruction(bins, metadata, record)
-
     def release_round_resources(self) -> None:
         """Drop the acquired sample at this round boundary; F reuses only the deployed machine."""
         super().release_round_resources()
-        self.quantizer.sample_indices = None
-        self.quantizer.sample_reconstruction = None
-        self._ordinary_mask = None
         self._sample_rates.clear()
         self._sample_marginal_rate = 0.0
 
 
-class SampledRansRoundCodec(RansRoundMixin, SampledRoundCodec):
+class SampledRansRoundCodec(_SampleReplacementRansMixin, SampledRoundCodec):
     """Practical sampled codec with conditional rANS: acquisition uses the preceding deployed model and ordinary symbols use the newly fitted model."""
 
     round_name: ClassVar[str] = "SR"
@@ -1415,56 +1527,6 @@ class SampledRansRoundCodec(RansRoundMixin, SampledRoundCodec):
         """Recover sample symbols using the preceding machine before it is retired."""
         assert isinstance(symbols, bytes)
         return decode(symbols, self._pilot_prior(pilot, metadata))
-
-    def _rans_prior(self, metadata: PreprocessMetadata, access: Access | None = None) -> ConditionalPrior:
-        """Evaluate the transport prior on full SI/context, then return transmitted rows."""
-        if self._ordinary_mask is None:
-            return super()._rans_prior(metadata, access)
-        evaluation = self.prior_evaluations(metadata)[access or self.transport_prior_access]
-        assert self.quantizer.vector_size is not None
-
-        def prior(decoded: torch.Tensor, stage: int) -> torch.Tensor:
-            context = torch.zeros(
-                (self.quantizer.num_planes, self.quantizer.vector_size), dtype=decoded.dtype)
-            context[:decoded.shape[0], self._ordinary_mask] = decoded.cpu()
-            probabilities = self.quantizer.prior_calculator.compute_prior_from_network(
-                evaluation.model, context, evaluation.side_information)[stage]
-            return probabilities[self._ordinary_mask]
-
-        return prior
-
-    def encode_staged_indices(self, bins: torch.Tensor, metadata: PreprocessMetadata) -> bytes:
-        """Transmit the new prefix and charge the complete acquisition packet once over N."""
-        if self._ordinary_mask is None:
-            payload = super().encode_staged_indices(bins, metadata)
-            sample_rate = self._sample_payload_rate(bins.shape[1])
-            if sample_rate:
-                for access, (rate, stages, overhead) in self._rans_metrics.items():
-                    stages = list(stages)
-                    stages[0] += sample_rate
-                    self._rans_metrics[access] = (rate + sample_rate, stages, overhead)
-            return payload
-        ordinary = bins[:, self._ordinary_mask]
-        if ordinary.shape[1]:
-            payload = super().encode_staged_indices(ordinary, metadata)
-        else:
-            payload = b""
-            self._rans_metrics = {self.transport_prior_access: (0.0, [0.0] * self.normal_planes, 0.0)}
-        size, count = bins.shape[1], ordinary.shape[1]
-        for access, (_, rates, overhead) in self._rans_metrics.items():
-            weighted = [rate * count / size for rate in rates]
-            weighted[0] += self._sample_payload_rate(size)
-            self._rans_metrics[access] = (sum(weighted), weighted, overhead * count / size)
-        return payload
-
-    def decode_staged_indices(self, payload: bytes, metadata: PreprocessMetadata) -> torch.Tensor:
-        """Expand recovered ordinary symbols; sample reconstructions replace the unused positions."""
-        if self._ordinary_mask is None:
-            return super().decode_staged_indices(payload, metadata)
-        bins = torch.zeros((self.normal_planes, self.quantizer.vector_size), dtype=torch.long)
-        if self._ordinary_mask.any():
-            bins[:, self._ordinary_mask] = super().decode_staged_indices(payload, metadata)
-        return bins
 
     def get_encod_payload(self, delta_vec: torch.Tensor, record: SampledRecord) -> dict[str, Any]:
         """Expose the inner sample rANS refinement and header costs separately."""

@@ -12,7 +12,7 @@ from FL_code.cancer_protocol.history import CompressedReconstructionHistory
 from FL_code.cancer_protocol.round_codecs import ServerSIPriorMixin, _WZRoundCodec
 
 
-@pytest.mark.parametrize("token", ["OR", "TR"])
+@pytest.mark.parametrize("token", ["OR", "Ttemporalrans"])
 def test_frozen_round_refreshes_released_side_information(token: str) -> None:
     """Releasing old snapshots keeps trained weights and restores current native/server SI."""
     protocol = create_protocol("wz_cancer", (slice(0, 4),))

@@ -29,7 +29,7 @@ from temp_nsplit import nsplit_quantize
 # Bump whenever this module's execution semantics change in a way that could produce different
 # records for an unchanged plan/trace, so a completed case cannot be silently reused as if it
 # still matched.
-_EXPERIMENT_SEMANTICS_VERSION = 11
+_EXPERIMENT_SEMANTICS_VERSION = 12
 _CODEC_SEED_POLICY = "content_hash(seed,start_round,round_id,client_id)[:8]/v2"
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 

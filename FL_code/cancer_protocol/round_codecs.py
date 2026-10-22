@@ -18,6 +18,7 @@ from FL_code.FL_core.codec import (
 from FL_code.FL_core.utils import compress_data_list, decompress_data_list
 
 from .brent_wz_models import EncoderDecoderLayeredRNN
+from .bin_coder.rans_mixin import RansRoundMixin
 from .history import HistoryVector, ReconstructionHistory
 from .prior_code import PriorCalculator, PriorTrainingResult
 from .wz_quantizer import (
@@ -91,6 +92,8 @@ class CancerRecord(CompressionRecord):
     quantizer_prior_stage_rates: list[float] | None = None
     temporal_si_prior_rate: float | None = None
     server_si_prior_rate: float | None = None
+    oracle_full_si_prior_rate: float | None = None
+    oracle_full_si_prior_stage_rates: list[float] | None = None
     marginal_rate: float | None = None
     stage_mses: list[float] | None = None
     stage_wmapes: list[float] | None = None
@@ -104,9 +107,9 @@ class CancerRecord(CompressionRecord):
     temporal_si_rans_rate: float | None = None
     temporal_si_rans_stage_rates: list[float] | None = None
     temporal_si_rans_overhead_rate: float | None = None
-    server_si_rans_rate: float | None = None
-    server_si_rans_stage_rates: list[float] | None = None
-    server_si_rans_overhead_rate: float | None = None
+    oracle_full_si_rans_rate: float | None = None
+    oracle_full_si_rans_stage_rates: list[float] | None = None
+    oracle_full_si_rans_overhead_rate: float | None = None
     symbol_error_rate: float | None = None
     warm_parent_slots: list[int] | None = None
     warm_deployed_slot: int | None = None
@@ -154,7 +157,7 @@ def compressed_size(obj: Any) -> float:
 
 @dataclass(frozen=True)
 class ServerSIPriorTrainingPlan:
-    """Protocol-selected initial lineages for a T codec's full-server-SI prior."""
+    """Protocol-selected initial lineages for T's oracle full-server-SI prior."""
 
     initial_states: tuple[Mapping[str, torch.Tensor] | None, ...]
     parent_slots: tuple[int, ...]
@@ -242,6 +245,8 @@ class _WZRoundCodec(BaseRoundCodec):
         """
         return {
             "quantizer_si_access": cls.history_access.value,
+            "oracle_full_si_prior_training": "complete_current_symbols_with_full_server_si",
+            "native_prior_finetuning": cls._fine_tune_native_prior,
             "sw_oracle_search": False,
             "prior_weights_transmitted": cls.transmit_prior_parameters,
             "rate_fields_available": {
@@ -249,6 +254,8 @@ class _WZRoundCodec(BaseRoundCodec):
                 "quantizer_prior_stage_rates": True,
                 "temporal_si_prior_rate": cls.history_access is Access.TEMPORAL_TOO,
                 "server_si_prior_rate": True,
+                "oracle_full_si_prior_rate": True,
+                "oracle_full_si_prior_stage_rates": True,
                 "marginal_rate": True,
                 "coder_rate": False,
                 "coder_stage_rates": False,
@@ -372,6 +379,15 @@ class _WZRoundCodec(BaseRoundCodec):
         ] = native_prior_rate
         record.update_record_fields(**updates)
         self.fit_additional_priors(bins, soft_codes, metadata, record)
+        oracle = self.prior_evaluations(metadata)[Access.SERVER_ONLY]
+        oracle_prior = (
+            native_prior if oracle.model is self.quantizer.coding_model
+            else PriorCalculator.compute_prior_from_network(oracle.model, bins, oracle.side_information))
+        oracle_rates = list(PriorCalculator.compute_plane_rates(oracle_prior, bins, self.c_cfg.num_planes))
+        record.update_record_fields(
+            oracle_full_si_prior_rate=sum(oracle_rates), oracle_full_si_prior_stage_rates=oracle_rates)
+        if self.history_access is Access.TEMPORAL_TOO:
+            record.server_si_prior_rate = sum(oracle_rates)
 
         marginal_prior = PriorCalculator.compute_marginal_prior(
             bins, self.c_cfg.bins_per_plane, self.c_cfg.num_planes)
@@ -466,7 +482,7 @@ class _WZRoundCodec(BaseRoundCodec):
 
 
 class ServerSIPriorMixin:
-    """Add a protocol-initialized prior conditioned on full server-visible history."""
+    """Fit T's oracle prior on all current symbols and full server-visible history."""
 
     _server_si_prior_side_information: list[HistoryVector]
     _server_si_prior_training_plan: ServerSIPriorTrainingPlan | None = None
@@ -530,13 +546,7 @@ class ServerSIPriorMixin:
             assert self._server_si_prior_model is not None, (
                 "A frozen T round requires the server-SI prior fitted by its training round.")
             parent_fields = {}
-        prior = self.quantizer.prior_calculator.compute_prior_from_network(
-            self._server_si_prior_model, bins, side_info)
-        record.update_record_fields(
-            server_si_prior_rate=PriorCalculator.compute_rate_from_prior_tensor(
-                prior, bins, self.c_cfg.num_planes),
-            **parent_fields,
-        )
+        record.update_record_fields(**parent_fields)
 
     def prior_evaluations(self, metadata: PreprocessMetadata) -> dict[Access, PriorEvaluation]:
         """Add the full-server-SI prior to the codec's native prior evaluation."""
@@ -557,7 +567,7 @@ class ServerSIPriorMixin:
         if record.element_metrics is not None:
             assert record.element_metrics.models is not None
             assert self._server_si_prior_model is not None
-            record.element_metrics.models["server_si_prior_model"] = (
+            record.element_metrics.models["oracle_full_si_prior_model"] = (
                 self._server_si_prior_model.state_dict())
 
 
@@ -649,8 +659,8 @@ class _CurrentTargetWZRoundCodec(_WZRoundCodec):
         return payload
 
 
-class T_RoundCodec(ServerSIPriorMixin, _CurrentTargetWZRoundCodec):
-    """Train on the raw target with temporal SI and also fit a server-SI reference prior."""
+class T_RoundCodec(RansRoundMixin, ServerSIPriorMixin, _CurrentTargetWZRoundCodec):
+    """Train with temporal SI and simulate rANS with the oracle full-server-SI prior."""
 
     round_name: ClassVar[str] = "T"
     history_access: ClassVar[Access] = Access.TEMPORAL_TOO

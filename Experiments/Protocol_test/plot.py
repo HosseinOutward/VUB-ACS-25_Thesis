@@ -54,7 +54,7 @@ _EXPERIMENT_LINESTYLES = ("-", "--", "-.", ":", (0, (5, 1, 1, 1)), (0, (1, 1)))
 _CODEC_HUES = ("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#4a3aa7", "#e34948")
 # These names are used across protocol studies. Keep their hues independent of which subset a
 # figure happens to contain; unknown research codecs use the legacy sorted-palette fallback below.
-_CODEC_COLOR_LEXICON = dict(zip(("O", "OR", "T", "TR"), _CODEC_HUES[:4], strict=True))
+_CODEC_COLOR_LEXICON = dict(zip(("O", "OR", "T", "Ttemporalrans"), _CODEC_HUES[:4], strict=True))
 # Sparse starts are ordinal shades of their codec's hue, placed by target contrast against the white
 # figure surface: the lightest still clears the 2:1 floor, the darkest stays readable ink.
 _SHADE_CONTRAST_RANGE = (2.3, 7.5)

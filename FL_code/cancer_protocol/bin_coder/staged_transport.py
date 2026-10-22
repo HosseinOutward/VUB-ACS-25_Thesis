@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 from math import isclose
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import torch
 
 from FL_code.FL_core.codec import Access
 from FL_code.FL_core.utils import decompress_data_list
 
-from ..round_codecs import CancerRecord
 from ..wz_quantizer import PreprocessMetadata
+
+if TYPE_CHECKING:
+    from ..round_codecs import CancerRecord
 
 
 class StagedIndexTransportMixin:

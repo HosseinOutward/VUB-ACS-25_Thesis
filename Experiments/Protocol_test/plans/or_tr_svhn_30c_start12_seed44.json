@@ -1,6 +1,6 @@
 {
   "name": "or_tr_svhn_30c_start12_seed44",
-  "description": "Independent start12 replacement: regenerate the FL trajectory/server model and gradients at seed 44, then train OR and TR quantizers on the shared new trace.",
+  "description": "Independent start12 replacement: regenerate the FL trajectory/server model and gradients at seed 44, then train OR and Ttemporalrans quantizers on the shared new trace.",
   "fl_config": "svhn_30c_fl_config_seed44.json",
   "trace_device": "cuda:0",
   "dataset_revision": "torchvision-svhn-train_32x32.mat-md5:e26dedcc434d2e4c54c9b2d4a06d8373",
@@ -19,14 +19,14 @@
     },
     {
       "case_id": "start12",
-      "codec_id": "TR",
+      "codec_id": "Ttemporalrans",
       "start_round": 12,
-      "round_codecs": "TR|bins_per_plane=2|num_planes=3|rans_lanes=2048 F*9"
+      "round_codecs": "Ttemporalrans|bins_per_plane=2|num_planes=3|rans_lanes=2048 F*9"
     }
   ],
   "comparisons": [
     [
-      "TR",
+      "Ttemporalrans",
       "OR"
     ]
   ]

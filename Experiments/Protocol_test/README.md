@@ -5,14 +5,30 @@ This directory contains the generic sparse replay runner, plan/record contracts,
 ## Prior and coder columns
 
 `quantizer_prior_rate` and `quantizer_prior_stage_rates` measure the prior produced by joint
-quantizer training, before fixed-symbol fine-tuning. Prior weights are never part of the payload:
-the prior stands in for the conditional entropy coder and is treated as decoder-available. The
-fine-tuned model is identified by its SI:
-`temporal_si_prior_rate` or `server_si_prior_rate`, both scalar averages. `marginal_rate` is also a
-scalar average. Rounds with rANS retain the selected transport in `coder_rate` and
-`coder_stage_rates`; SI-specific comparisons are recorded separately as `temporal_si_rans_*` and
-`server_si_rans_*`. O/OR use server SI natively, while T/TR use temporal SI natively; T/TR may also
-report the separately trained server-SI comparison.
+quantizer training, before fixed-symbol fine-tuning. Native priors are identified by
+`temporal_si_prior_rate` or `server_si_prior_rate`. S/SO retain their sample-trained native
+priors and fit a separate oracle prior on the complete current symbols with full server SI.
+O's native full-target fit and T's separate full-SI fit already provide oracle priors.
+`oracle_full_si_prior_rate` and `oracle_full_si_prior_stage_rates` record that oracle prior's
+total and incremental stage rates. Frozen rounds reuse trained weights with refreshed SI,
+unless prior refitting is explicitly enabled.
+
+All ordinary rANS transports use the oracle full-SI prior. Their records are
+`oracle_full_si_rans_rate`, `oracle_full_si_rans_stage_rates`, and
+`oracle_full_si_rans_overhead_rate`. This simulates best-case conditional transport for the
+given learned prior: encoder SI and the target-dependent prior weights are granted. It does
+not demonstrate a causal Slepian-Wolf implementation or an optimal prior.
+`T` keeps its name and now transports using oracle full-SI rANS. The former `TR` is renamed
+`Ttemporalrans`; it alone transports using T's native temporal prior and records
+`temporal_si_rans_*`, alongside the oracle comparison. There is no `TR` alias.
+`coder_rate` and `coder_stage_rates` always describe the selected transport, including
+non-rANS transports. `marginal_rate` remains a scalar average.
+
+Sample acquisition continues to use the preceding deployed model (or its decoder-history
+bootstrap); the independent oracle fit applies to the subsequent ordinary symbol stream.
+Sample packets are charged once at stage zero in oracle prior and rANS rates, with sampled
+coordinates replaced by the acquired values. Existing result files and archived reports retain
+their original schema; the new schema requires fresh named outputs.
 
 ## Flow
 
@@ -25,7 +41,7 @@ report the separately trained server-SI comparison.
    every client of the trace is measured, and its decoded reconstruction advances decoder-visible
    history in normal server order. A case's `round_codecs` is one line of space-separated tokens,
    where `token*n` repeats a token a positive integer `n` times, e.g.
-   `"TR|bins_per_plane=2|num_planes=3 F*9"`. Records land under
+   `"Ttemporalrans|bins_per_plane=2|num_planes=3 F*9"`. Records land under
    `<output_root>/cases/<codec_id>/<case_id>/`. Before each measured client-round the global RNG is
    reseeded from the plan seed, start round, round, and client, so fits are reproducible yet
    differ across clients and rounds.
@@ -63,7 +79,7 @@ directories and views as one experiment's `analysis/`, plus the pooled `stage_po
 every experiment on one axis. Coverage, timing and gap tables stay with the experiment that owns
 them. Codec is the line hue, sparse start an ordinal shade of that hue (also written at each curve
 end), experiment the dash pattern, and rate source the marker; `initial_si` is named in the legend
-only. O, OR, T, and TR use a stable color lexicon; other codec names use the remaining palette in
+only. O, OR, T, and Ttemporalrans use a stable color lexicon; other codec names use the remaining palette in
 sorted order.
 
 ```bash
@@ -88,8 +104,8 @@ systemd-run --user --collect --unit=fl-wz-global-plot --service-type=exec \
   and `plans/tr_svhn_30c_f9_warm.json` use those placements with the warm-pool protocol. Within each trained round, the first five workers build the shared cold pool
   and the remaining workers use warm starts; worker curves remain intentionally aggregated.
 - `plans/or_tr_svhn_30c_start12_seed44.json` (+ `plans/svhn_30c_fl_config_seed44.json`) regenerates
-  an independent seed-44 FL trajectory and compares OR with TR at start 12.
-- `plans/or_tr_svhn_30c_f9_warm_seed44_20261004.json` repeats paired warm-pool OR/TR on an independent
+  an independent seed-44 FL trajectory and compares OR with Ttemporalrans at start 12.
+- `plans/or_tr_svhn_30c_f9_warm_seed44_20261004.json` repeats paired warm-pool OR/Ttemporalrans on an independent
   seed-44 trajectory at starts 5, 12, and 20. It measures 1,800 client-rounds with current
   defaults and the prior-versus-marginal acceptance gate, without frozen-prior refitting.
   Trace generation stays on `cuda:0`; quantizer fitting uses GPU 1, one case at a time.
@@ -99,7 +115,7 @@ These plans train real 30-client quantizers and are not smoke tests.
 
 ## Running and reporting a new experiment
 
-Copy an ordinary OR/TR plan to a new named plan and set a fresh `output_root` under `Runs_exp/`;
+Copy an ordinary OR/Ttemporalrans plan to a new named plan and set a fresh `output_root` under `Runs_exp/`;
 do not overwrite historical output or change `trace_device` for a same-trace comparison.
 Keep one trained round + `F*9`, all clients, and the same seed/placements for paired methods.
 Launch long runs through the detached supervisor, keep its live plotter enabled, and bound workers by measured host RAM:
@@ -120,20 +136,21 @@ with ordinary O protocols first, then experimental O variants, then T variants. 
 `rd_curve_gap(row, column)["rate_gap_percent"]`: negative favors the row. Recompute both
 directions (percentage denominators differ); use `—` for unavailable comparisons, never zero.
 Publish matrices both with all clients and with symmetric client exclusions, listing the flags
-and retained population for each pair. Full-SI rANS is primary; native transport is separate.
+and retained population for each pair. Oracle full-SI rANS is primary; selected transport is separate.
 
 Alongside the matrix, give cumulative RD points using this text-table schema:
 
-| Method | Start/window | Phase | Stage | Marginal | Joint prior, pre-fit | Temporal prior | Full-SI prior | Native rANS | Temporal rANS | Full-SI rANS | WMAPE dB (raw %) |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| … | … | Overall: trained+9 frozen | … | … | … | … | … | … | … | … | … |
+| Method | Start/window | Phase | Stage | Marginal | Joint prior, pre-fit | Temporal prior | Native full-SI prior | Oracle full-SI prior | Selected transport | Temporal rANS | Oracle full-SI rANS | WMAPE dB (raw %) |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| … | … | Overall: trained+9 frozen | … | … | … | … | … | … | … | … | … | … |
 
 All rates are bits/float. Sources are `marginal_rate`, `quantizer_prior_stage_rates`,
-`temporal_si_prior_rate`, `server_si_prior_rate`, `coder_stage_rates`,
-`temporal_si_rans_stage_rates`, and `server_si_rans_stage_rates`. Sum stage-rate arrays through
-the displayed stage, then average observations. Standard marginal and fine-tuned prior fields
+`temporal_si_prior_rate`, `server_si_prior_rate`, `oracle_full_si_prior_stage_rates`, `coder_stage_rates`,
+`temporal_si_rans_stage_rates`, and `oracle_full_si_rans_stage_rates`. Sum stage-rate arrays through
+the displayed stage, then average observations. Marginal and native fine-tuned prior fields
 are scalar TOTALS: show them only at the final stage, with `—` at earlier stages unless an
-experiment explicitly measured their breakdown. Missing SI measurements stay `—`.
+experiment explicitly measured their breakdown. Oracle full-SI prior stage rates are measured
+explicitly; their sum is `oracle_full_si_prior_rate`. Missing SI measurements stay `—`.
 Pre-fit means the preserved joint prior, not a rate before any quantizer training. In F rows,
 prior rates evaluate the trained/fine-tuned weights on CURRENT target symbols and SI; they do
 not imply another fine-tuning pass. Report trained-only and frozen-only tables as separately

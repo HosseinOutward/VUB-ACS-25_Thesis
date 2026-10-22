@@ -2,23 +2,26 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import torch
 
 from FL_code.FL_core.codec import Access
 
-from ..round_codecs import CancerRecord
 from ..wz_quantizer import PreprocessMetadata
 from .rans_coder import HEADER, RansConfig, decode, encode
 from .staged_transport import StagedIndexTransportMixin
 
+if TYPE_CHECKING:
+    from ..round_codecs import CancerRecord
+
 
 class RansRoundMixin(StagedIndexTransportMixin):
-    """Replace staged indices with rANS coded against the codec's decoder-visible SI prior.
+    """Simulate conditional coding with an oracle full-SI prior shared by both endpoints.
 
-    T/TR additionally report a server-SI rANS rate; the T decoder lacks that SI, so it is a
-    comparison figure only and never the transported payload.
+    Ttemporalrans is the explicit exception: its transported stream uses T's native temporal
+    prior. Oracle full-SI rANS grants encoder SI and target-dependent prior fitting; its rate
+    is a best-case transport measurement under those assumptions.
 
     ``rans_config=`` sets the lanes when the mixin is built without a round token (bypassing
     ``options_to_config`` entirely). Whenever a round token is
@@ -29,6 +32,7 @@ class RansRoundMixin(StagedIndexTransportMixin):
     """
 
     rans_config: RansConfig
+    transport_prior_access: ClassVar[Access] = Access.SERVER_ONLY
 
     def __init__(self, *args: Any, rans_config: RansConfig | None = None, **kwargs: Any) -> None:
         self.rans_config = rans_config or RansConfig()
@@ -52,17 +56,26 @@ class RansRoundMixin(StagedIndexTransportMixin):
         """Report the resolved rANS transport settings alongside the base quantizer facts."""
         facts = super().codec_provenance(**options)
         facts["transport"] = "rans"
+        facts["rans_prior_policy"] = (
+            "native_temporal" if cls.transport_prior_access is Access.TEMPORAL_TOO
+            else "oracle_full_si")
+        facts["oracle_full_si_rans_assumptions"] = {
+            "prior_fit": "complete_current_symbols_and_full_server_si",
+            "encoder_full_si": True,
+            "prior_weights_shared_without_transmission": True,
+            "frozen_rounds": "reuse_trained_prior_unless_explicit_refit",
+        }
         facts["resolved_transport_settings"] = {
             "rans_lanes": RansConfig().lanes if rans_lanes is None else rans_lanes,
             "rans_precision": RansConfig().precision,
         }
         facts["rate_fields_available"] = facts["rate_fields_available"] | {
-            "temporal_si_rans_rate": cls.history_access is Access.TEMPORAL_TOO,
-            "temporal_si_rans_stage_rates": cls.history_access is Access.TEMPORAL_TOO,
-            "temporal_si_rans_overhead_rate": cls.history_access is Access.TEMPORAL_TOO,
-            "server_si_rans_rate": True,
-            "server_si_rans_stage_rates": True,
-            "server_si_rans_overhead_rate": True,
+            "temporal_si_rans_rate": cls.transport_prior_access is Access.TEMPORAL_TOO,
+            "temporal_si_rans_stage_rates": cls.transport_prior_access is Access.TEMPORAL_TOO,
+            "temporal_si_rans_overhead_rate": cls.transport_prior_access is Access.TEMPORAL_TOO,
+            "oracle_full_si_rans_rate": True,
+            "oracle_full_si_rans_stage_rates": True,
+            "oracle_full_si_rans_overhead_rate": True,
         }
         return facts
 
@@ -87,7 +100,7 @@ class RansRoundMixin(StagedIndexTransportMixin):
         """Encode every available SI-specific report and return the declared transport payload."""
         self._rans_payloads = {
             access: encode(bins, self._rans_prior(metadata, access), self.rans_config)
-            for access in self.prior_evaluations(metadata)
+            for access in {Access.SERVER_ONLY, self.transport_prior_access}
         }
         self._rans_metrics = {
             access: self._rans_rate_fields(bins, metadata, payload, access)
@@ -137,13 +150,12 @@ class RansRoundMixin(StagedIndexTransportMixin):
         payload = super().get_encod_payload(delta_vec, record)
         updates: dict[str, Any] = {}
         for access, (rate, stage_rates, overhead_rate) in self._rans_metrics.items():
-            prefix = "temporal_si" if access is Access.TEMPORAL_TOO else "server_si"
+            prefix = "temporal_si" if access is Access.TEMPORAL_TOO else "oracle_full_si"
             updates |= {
                 f"{prefix}_rans_rate": rate,
                 f"{prefix}_rans_stage_rates": stage_rates,
                 f"{prefix}_rans_overhead_rate": overhead_rate,
             }
-        # Server-SI rANS on T/TR is an oracle comparison: the temporal encoder lacks this SI.
         record.update_record_fields(**updates)
         return payload
 

@@ -1,6 +1,6 @@
 {
   "name": "tr_svhn_30c_f9",
-  "description": "TR only: 3 planes at 1 bit, 30 clients, starts 5, 12 and 20, one trained round then nine frozen rounds. Kept apart from the other codec so either can be re-run alone.",
+  "description": "Ttemporalrans only: 3 planes at 1 bit, 30 clients, starts 5, 12 and 20, one trained round then nine frozen rounds. Kept apart from the other codec so either can be re-run alone.",
   "fl_config": "svhn_30c_fl_config.json",
   "trace_device": "cuda:0",
   "dataset_revision": "torchvision-svhn-train_32x32.mat-md5:e26dedcc434d2e4c54c9b2d4a06d8373",
@@ -13,21 +13,21 @@
   "cases": [
     {
       "case_id": "start5",
-      "codec_id": "TR",
+      "codec_id": "Ttemporalrans",
       "start_round": 5,
-      "round_codecs": "TR|bins_per_plane=2|num_planes=3|rans_lanes=2048 F*9"
+      "round_codecs": "Ttemporalrans|bins_per_plane=2|num_planes=3|rans_lanes=2048 F*9"
     },
     {
       "case_id": "start12",
-      "codec_id": "TR",
+      "codec_id": "Ttemporalrans",
       "start_round": 12,
-      "round_codecs": "TR|bins_per_plane=2|num_planes=3|rans_lanes=2048 F*9"
+      "round_codecs": "Ttemporalrans|bins_per_plane=2|num_planes=3|rans_lanes=2048 F*9"
     },
     {
       "case_id": "start20",
-      "codec_id": "TR",
+      "codec_id": "Ttemporalrans",
       "start_round": 20,
-      "round_codecs": "TR|bins_per_plane=2|num_planes=3|rans_lanes=2048 F*9"
+      "round_codecs": "Ttemporalrans|bins_per_plane=2|num_planes=3|rans_lanes=2048 F*9"
     }
   ],
   "comparisons": []

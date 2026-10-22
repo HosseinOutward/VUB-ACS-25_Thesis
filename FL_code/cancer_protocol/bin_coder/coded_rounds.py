@@ -11,18 +11,18 @@ from .oracle_sw_mixin import OracleSWRoundMixin
 from .rans_mixin import RansRoundMixin
 
 
-class TRansRoundCodec(RansRoundMixin, T_RoundCodec):
-    """Temporal WZ quantization with temporal transport and both available rANS reports."""
+class TTemporalRansRoundCodec(T_RoundCodec):
+    """T's explicit native-temporal rANS exception to oracle full-SI transport."""
 
-    round_name: ClassVar[str] = "TR"
-    transport_prior_access = Access.TEMPORAL_TOO
+    round_name: ClassVar[str] = "Ttemporalrans"
+    transport_prior_access: ClassVar[Access] = Access.TEMPORAL_TOO
 
 
 class OracleRansRoundCodec(RansRoundMixin, Oracle_RoundCodec):
-    """Server-SI WZ quantization followed by server-SI rANS."""
+    """Oracle WZ quantization followed by oracle full-SI rANS."""
 
     round_name: ClassVar[str] = "OR"
-    transport_prior_access = Access.SERVER_ONLY
+    transport_prior_access: ClassVar[Access] = Access.SERVER_ONLY
 
 
 class OracleSWRoundCodec(OracleSWRoundMixin, Oracle_RoundCodec):
@@ -35,5 +35,5 @@ class OracleSWRoundCodec(OracleSWRoundMixin, Oracle_RoundCodec):
 __all__ = [
     "OracleRansRoundCodec",
     "OracleSWRoundCodec",
-    "TRansRoundCodec",
+    "TTemporalRansRoundCodec",
 ]
