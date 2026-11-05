@@ -55,6 +55,7 @@ def test_codec_checkpoint_preserves_frozen_symbols_and_priors(tmp_path: Path) ->
 def test_load_replays_all_clients_with_current_decoded_history(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Bootstrap uses all thirty frozen codecs and exposes preceding decoded rounds only."""
     from Experiments.S_codec import load
+    from Experiments.S_codec.encoder_history import RawEncoderHistory
 
     plan = SetupPlan(name="test", output_root=tmp_path, fl_config=tmp_path / "fl.json", dataset_revision="test", trace_device="cpu", fit_device="cpu")
     trace_identity = {"test": "raw-trajectory"}
@@ -78,7 +79,7 @@ def test_load_replays_all_clients_with_current_decoded_history(tmp_path: Path, m
 
         def stream(self, first: int, last: int, checkpoint: Any) -> Any:
             for round_id in range(first, last + 1):
-                yield round_id, tuple(torch.tensor([float(round_id)]) for _ in range(30))
+                yield round_id, tuple(torch.tensor([round_id + client * 100.0]) for client in range(30))
 
     class FakeCodec:
         """A frozen codec checking the ledger supplied by protocol reuse."""
@@ -94,7 +95,9 @@ def test_load_replays_all_clients_with_current_decoded_history(tmp_path: Path, m
         def create_r_record(self, round_id: int, client_id: int) -> CompressionRecord:
             calls.append((round_id, client_id))
             own = self.quantizer.side_info_list_used[client_id * 5:(client_id + 1) * 5]
-            assert own[-1].materialize().item() == (4.0 if round_id == 5 else round_id - 1 + 100.0)
+            assert own[-1].materialize().item() == (
+                4.0 if round_id == 5 else round_id - 1 + 100.0 + client_id * 100.0
+            )
             return CompressionRecord(round_id, client_id, "F")
 
         def pre_encode_training_steps(self, delta: torch.Tensor) -> None:
@@ -114,14 +117,22 @@ def test_load_replays_all_clients_with_current_decoded_history(tmp_path: Path, m
     monkeypatch.setattr(load, "initialize_model", lambda cfg, device: None)
     monkeypatch.setattr(load, "StateDictManager", lambda model: SimpleNamespace(get_slices=lambda: (slice(0, 1),)))
     monkeypatch.setattr(load, "load_codec", lambda path, slices: FakeCodec())
-    loaded = load.load_setup(tmp_path, "cpu")
+    raw_history = RawEncoderHistory(tmp_path, capacity=5, vector_size=1, client_ids=(0, 1))
+    loaded = load.load_setup(tmp_path, "cpu", raw_history=raw_history)
     assert calls == [(round_id, client) for round_id in range(5, 10) for client in range(30)]
     assert loaded.checkpoint.load()["round"] == 5
     assert "initial_history" not in loaded.checkpoint.load()
     for client in range(30):
         entries = loaded.protocol._recons_history.view(Access.TEMPORAL_TOO, client)[client]
         assert [entry.round_id for entry in entries] == list(range(5, 10))
-        assert [entry.value.materialize().item() for entry in entries] == list(range(105, 110))
+        assert [entry.value.materialize().item() for entry in entries] == [
+            round_id + client * 100.0 + 100.0 for round_id in range(5, 10)
+        ]
+    for client in (0, 1):
+        assert [value.item() for value in loaded.raw_history.latest(client, 5)] == [
+            round_id + client * 100.0 for round_id in range(5, 10)
+        ]
+    assert loaded.raw_history.client_ids == frozenset((0, 1))
 
 
 def test_baseline_plan_has_four_seeds_and_thirty_client_population() -> None:
@@ -163,7 +174,8 @@ def test_runner_trains_only_selected_clients_and_keeps_raw_trace_independent(tmp
 
     monkeypatch.setattr(run, "simulate_compression", simulate)
     setup = SimpleNamespace(trace=FakeTrace(), protocol=protocol, checkpoint=None,
-                            manager=SimpleNamespace(get_slices=lambda: (slice(0, 4),)), parents=protocol.last_trained_codec)
+                            manager=SimpleNamespace(get_slices=lambda: (slice(0, 4),)),
+                            parents=protocol.last_trained_codec, raw_history=None)
     identity = run._experiment_identity(plan, {"test": "raw-trajectory"}, {})
     run._run_case(plan, "O", 43, identity, setup)
     assert len(seen) == 300

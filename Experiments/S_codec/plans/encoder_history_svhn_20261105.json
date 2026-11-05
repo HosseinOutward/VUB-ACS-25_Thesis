@@ -1,0 +1,18 @@
+{
+  "name": "s-codec-encoder-history-svhn-20261105",
+  "output_root": "../../../_/data/s_codec/encoder_history_svhn_20261105",
+  "setup_root": "../../../_/data/s_codec/setup_svhn_20261019",
+  "t_setup_root": "../../../_/data/s_codec/setup_t_svhn_20261019",
+  "setup_plan": "setup_svhn_20261019.json",
+  "fit_device": "cuda:1",
+  "seeds": [43, 44, 45, 46],
+  "client_ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "codecs": {
+    "O": "OR|bins_per_plane=2|num_planes=3|rans_lanes=2048|warm_training",
+    "O_history": "OR|bins_per_plane=2|num_planes=3|rans_lanes=2048|warm_training|encoder_history=5",
+    "S": "SR|bins_per_plane=2|num_planes=3|rans_lanes=2048|sample_extra_planes=1|warm_training",
+    "S_history": "SR|bins_per_plane=2|num_planes=3|rans_lanes=2048|sample_extra_planes=1|warm_training|encoder_history=5",
+    "T": "T|bins_per_plane=2|num_planes=3|rans_lanes=2048|warm_training",
+    "T_history": "T|bins_per_plane=2|num_planes=3|rans_lanes=2048|warm_training|encoder_history=5"
+  }
+}

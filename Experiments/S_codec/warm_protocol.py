@@ -19,12 +19,14 @@ from FL_code.cancer_protocol.round_codecs import (
 )
 from FL_code.cancer_protocol.sampled_codec import SampledRoundCodec
 from FL_code.cancer_protocol.wz_quantizer import WZcfgQuant
+from Experiments.S_codec.encoder_history import RawEncoderHistory
 
 
 class _CheckpointProtocol(WZCancerProtocol):
     """Warm-start each measured token from its same-client O or separately trained T checkpoint."""
 
     parents: dict[int, _WZRoundCodec]
+    raw_history: RawEncoderHistory | None = None
 
     def quantizer_initial_states(
         self, codec: _WZRoundCodec, client_id: int, si_size: int
@@ -44,6 +46,11 @@ class _CheckpointProtocol(WZCancerProtocol):
             f"Client {client_id} checkpoint SI width {parent.quantizer.side_info_size} does not match {si_size}."
         )
         state = parent.quantizer.coding_model.state_dict()
+        encoder_weight = "encoder.input_layers.0.weight"
+        if codec.c_cfg.encoder_history and state[encoder_weight].shape[1] == 1:
+            state = dict(state)
+            state[encoder_weight] = torch.nn.functional.pad(
+                state[encoder_weight], (0, codec.c_cfg.encoder_history))
         # S adds its extra plane after this hook; preserving the fourth head is required for that build.
         if not isinstance(codec, SampledRoundCodec) and codec.c_cfg.num_planes < parent.c_cfg.num_planes:
             planes = codec.c_cfg.num_planes
@@ -61,13 +68,26 @@ class _CheckpointProtocol(WZCancerProtocol):
     def create_round_codec(self, round_id: int, client_id: int) -> BaseRoundCodec:
         """Build a round and replace T's default cold prior plan with its saved parent prior."""
         round_codec_class, _, _ = self._get_curr_round_codec_name(round_id)
-        if not issubclass(round_codec_class, _WZRoundCodec):
-            return super().create_round_codec(round_id, client_id)
+        trained_round = issubclass(round_codec_class, _WZRoundCodec)
         parent = self.parents.get(client_id)
-        assert isinstance(parent, _WZRoundCodec), f"Client {client_id} has no warm checkpoint."
+        if trained_round:
+            assert isinstance(parent, _WZRoundCodec), f"Client {client_id} has no warm checkpoint."
         codec = super().create_round_codec(round_id, client_id)
-        assert isinstance(codec, _WZRoundCodec)
-        if isinstance(codec, ServerSIPriorMixin):
+        if trained_round:
+            assert isinstance(codec, _WZRoundCodec)
+        if isinstance(codec, _WZRoundCodec) and codec.c_cfg.encoder_history:
+            own_entries = self._recons_history.view(codec.history_access, client_id)[client_id]
+            own_history = own_entries[-codec.c_cfg.encoder_history:]
+            if isinstance(codec, T_RoundCodec):
+                codec.quantizer.encoder_history_values = tuple(entry.value.materialize() for entry in own_history)
+            else:
+                assert self.raw_history is not None, (
+                    f"{codec.round_name} requires a per-case raw encoder history store.")
+                codec.quantizer.encoder_history_values = self.raw_history.latest(
+                    client_id, codec.c_cfg.encoder_history)
+                if trained_round and isinstance(codec, SampledRoundCodec):
+                    codec.encoder_training_history_values = tuple(entry.value for entry in own_history)
+        if trained_round and isinstance(codec, ServerSIPriorMixin):
             prior_model = getattr(parent, "_server_si_prior_model", None)
             assert isinstance(parent, T_RoundCodec) and prior_model is not None, (
                 f"Client {client_id} T checkpoint has no trained server-SI prior."

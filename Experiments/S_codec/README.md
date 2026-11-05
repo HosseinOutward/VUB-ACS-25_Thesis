@@ -152,3 +152,31 @@ The eight method/seed windows run one at a time alongside the final T baseline c
   Experiments/S_codec/plans/s_variants_replacement_warm_svhn_20261020.json \
   --worker-module Experiments.S_codec.run --plan-module Experiments.S_codec.config
 ```
+
+## Encoder history comparison (November 5, 2026)
+
+`plans/encoder_history_svhn_20261105.json` is one matched six-method RunPlan: O, O with
+five encoder-history vectors, S, S with five encoder-history vectors, T, and T with five
+encoder-history vectors. It uses seeds 43–46, measured clients 0–9, the October 19 O and T
+setup roots, and `cuda:1` for fitting. Cases run serially in one detached supervisor job:
+
+```bash
+.venv/bin/python -m Experiments.Protocol_test.detached_replay launch \
+  Experiments/S_codec/plans/encoder_history_svhn_20261105.json \
+  --worker-module Experiments.S_codec.run --plan-module Experiments.S_codec.config
+```
+
+Each history-enabled case creates a temporary disk-backed float32 ring for only its ten measured
+clients for O and S. It is seeded from each client's own raw trace updates at rounds 5–9 during the
+existing bootstrap replay. Every method uses K=5 same-client, strictly prior vectors. O uses raw
+history for encoder training and inference. S trains its encoder on reconstructed own-client
+history already held at the server, then uses raw own-client history for inference. T uses
+reconstructed own-client history for both training and inference. The reconstructed history is
+selected from the decoder ledger through each codec's history access policy; no other client's
+ledger rows are used. History features are local encoder inputs, not transmitted payloads or paid
+sample features. After measured encoding, O and S replace the oldest raw-ring entry with the current
+raw vector after mapped feature references are cleared. Warm-start projection keeps the parent's
+scalar encoder column and initializes added history columns to zero.
+
+S history inputs currently support `reencode_teacher` with MSE acquisition/fitting and no
+refiner; unsupported combinations fail explicitly.

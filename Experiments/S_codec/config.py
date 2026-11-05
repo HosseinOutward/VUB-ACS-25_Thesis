@@ -48,8 +48,8 @@ class RunPlan(BaseModel):
         assert len(self.client_ids) == len(set(self.client_ids)) == 10
         assert tuple(sorted(self.client_ids)) == self.client_ids and all(0 <= client < 30 for client in self.client_ids)
         assert self.codecs and all(name not in {"", ".", ".."} and Path(name).name == name for name in self.codecs)
-        if "T" in self.codecs:
-            assert set(self.codecs) == {"T"} and self.t_setup_root is not None, "T uses its separate checkpoint flow and plan."
+        if any(token.split("|", maxsplit=1)[0] == "T" for token in self.codecs.values()):
+            assert self.t_setup_root is not None, "T codecs require their separate checkpoint setup."
         return self
 
     @property

@@ -26,10 +26,11 @@ def _model(si_size: int, planes: int = 4) -> EncoderDecoderLayeredRNN:
     return model
 
 
-def _codec(codec_class: type[_WZRoundCodec], *, planes: int, warm: bool = False) -> _WZRoundCodec:
+def _codec(codec_class: type[_WZRoundCodec], *, planes: int, warm: bool = False, encoder_history: int = 0) -> _WZRoundCodec:
     return codec_class({
         "bins_per_plane": 2, "num_planes": planes, "hidden_dim": 4, "layers": 1,
         "warm_training": warm, "shared_heads": False, "sd_slices": None,
+        "encoder_history": encoder_history,
     }, "test")
 
 
@@ -78,6 +79,19 @@ def test_sampled_codec_retains_four_plane_parent_state() -> None:
     assert len(state) == len(model.state_dict())
     assert all(torch.equal(state[name], tensor.cpu()) for name, tensor in model.state_dict().items())
     assert codec.warm_parent_slots == (3,)
+
+
+def test_history_warm_start_zero_pads_only_added_encoder_columns() -> None:
+    protocol = _CheckpointProtocol()
+    parent, model = _parent(Oracle_RoundCodec, si_size=5, value=0.4)
+    protocol.parents = {3: parent}
+    codec = _codec(Oracle_RoundCodec, planes=4, warm=True, encoder_history=5)
+
+    (state,) = protocol.quantizer_initial_states(codec, 3, 5)
+
+    weight_name = "encoder.input_layers.0.weight"
+    assert torch.equal(state[weight_name][:, :1], model.state_dict()[weight_name].cpu())
+    assert torch.count_nonzero(state[weight_name][:, 1:]) == 0
 
 
 def test_t_round_reuses_its_saved_full_server_si_prior_without_cold_fallback() -> None:
