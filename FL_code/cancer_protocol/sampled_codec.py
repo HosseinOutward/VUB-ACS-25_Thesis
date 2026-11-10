@@ -1069,6 +1069,7 @@ class SampledRoundCodec(_SampleFitRoundCodec):
     normal_planes: int
     _previous_state: dict[str, torch.Tensor] | None
     _previous_planes: int | None
+    _previous_hidden_dim: int | None
     _sample_rates: list[float]
     _sample_marginal_rate: float
     encoder_training_history_values: tuple[HistoryVector, ...]
@@ -1117,6 +1118,7 @@ class SampledRoundCodec(_SampleFitRoundCodec):
         self.normal_planes = self.c_cfg.num_planes
         self._previous_state = None
         self._previous_planes = None
+        self._previous_hidden_dim = None
         self._sample_rates = []
         self._sample_marginal_rate = 0.0
         self.encoder_training_history_values = ()
@@ -1211,6 +1213,7 @@ class SampledRoundCodec(_SampleFitRoundCodec):
         self._previous_state = {
             name: value.detach().cpu().clone() for name, value in previous.quantizer.coding_model.state_dict().items()}
         self._previous_planes = available
+        self._previous_hidden_dim = self._previous_state["encoder.input_layers.0.weight"].shape[0]
 
     def create_r_record(self, round_id: int, client_id: int) -> SampledRecord:
         """Report the ordinary stage count even though the machine retains refinement weights."""
@@ -1260,12 +1263,13 @@ class SampledRoundCodec(_SampleFitRoundCodec):
         previous_encoder_history = (
             self._previous_state["encoder.input_layers.0.weight"].shape[1] - 1
             if self._previous_state is not None else 0)
+        pilot_hidden_dim = self._previous_hidden_dim or full_config.hidden_dim
         assert 0 <= previous_encoder_history <= encoder_history_count, (
             f"S preceding encoder width implies {previous_encoder_history} history columns, "
             f"but only {encoder_history_count} are available.")
         pilot = self.quantizer_class(full_config.model_copy(update={
             "warm_training": False, "num_planes": self._previous_planes or full_config.num_planes,
-            "encoder_history": previous_encoder_history}), len(full_si),
+            "encoder_history": previous_encoder_history, "hidden_dim": pilot_hidden_dim}), len(full_si),
             refinement_planes=self.sampling.sample_extra_planes if self.sampling.sample_refiner else 0,
             residual_anchor=self.sampling.sample_refiner_residual_anchor)
         # Acquisition is held fixed across final-S fitting variants; only its distortion is tunable.
@@ -1280,13 +1284,15 @@ class SampledRoundCodec(_SampleFitRoundCodec):
         else:
             pilot.coding_model.load_state_dict(self._previous_state)
             pilot.c_cfg = full_config.model_copy(update={
-                "warm_training": False, "encoder_history": previous_encoder_history})
+                "warm_training": False, "encoder_history": previous_encoder_history,
+                "hidden_dim": pilot_hidden_dim})
             pilot.coding_model.num_planes = full_config.num_planes
             pilot.vector_size = delta_vec.numel()
             pilot.side_info_list_used = list(full_si)
         pilot.encoder_history_values = full_encoder_history[-previous_encoder_history:] if previous_encoder_history else ()
         self._previous_state = None
         self._previous_planes = None
+        self._previous_hidden_dim = None
 
         _, full_metadata = pilot.preprocess_x(delta_vec, skip_outliers=True)
         count = min(self.sampling.sample_size, delta_vec.numel())
@@ -1311,7 +1317,7 @@ class SampledRoundCodec(_SampleFitRoundCodec):
 
         pilot.c_cfg = full_config.model_copy(update={
             "norm_slices": sample_slices, "warm_training": False,
-            "encoder_history": previous_encoder_history})
+            "encoder_history": previous_encoder_history, "hidden_dim": pilot_hidden_dim})
         pilot.vector_size = count
         pilot.normalization_factors = factors
         pilot.side_info_list_used = sampled_history
@@ -1416,6 +1422,7 @@ class SampledRoundCodec(_SampleFitRoundCodec):
         self.quantizer.c_cfg = self.c_cfg
         self.quantizer.normalization_factors = factors
         self.quantizer.fit_planes = self.normal_planes if self.sampling.sample_training == "prefix" else None
+        self.quantizer.heldout_rd_num_planes = self.normal_planes
         self._configure_sample_fit()
         if self.sampling.sample_final_distortion == "raw_mae":
             assert received.format == "lwzq" and received_bins is not None

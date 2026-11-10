@@ -180,3 +180,25 @@ scalar encoder column and initializes added history columns to zero.
 
 S history inputs currently support `reencode_teacher` with MSE acquisition/fitting and no
 refiner; unsupported combinations fail explicitly.
+
+## Tailored width transfer comparison (November 10, 2026)
+
+`plans/tailored_transfer_svhn_20261110.json` compares the normal 128-wide, four-layer warm
+configuration with 256-wide O, S, and T fits, each with scalar and five-vector encoder-history
+variants. It reuses the October 19 O and T setup checkpoints and the same trace device, then runs
+seeds 43–46 and clients 0–9. Cases execute serially in seed-major order: all nine codec labels
+for one seed finish before the next seed begins. The new 256-wide S fit acquires its sample with
+the preceding deployed 128-wide model, then fits and deploys its own 256-wide model. This is the
+full protocol transfer of the sandbox 32-to-64 width idea; the measured plan uses 128-to-256.
+
+The tailored variants use 8,192 held-out RD samples every five epochs with rate weight 5.0;
+S checkpoint selection evaluates only its three ordinary deployed planes. The held-out native
+prior is a checkpoint-selection proxy, not the oracle transport rate. Quantizer and entropy
+accounting retain their existing decoder-available side-information ledgers and prior conventions:
+S's native prior remains sample-trained, while its full-SI rANS measurement uses the separate
+oracle prior. There is no coarse rate proxy in the protocol totals. The earlier
+`encoder_history_svhn_20261105` plan remains a separate six-method baseline archive. All three
+S variants use the same fixed sample-coordinate seed (43) for every client and fit seed, so width
+comparisons see the same coordinate grid. Fit seeds 43–46 still vary fitting randomness. The
+fresh normal S case is a matched control within this plan, not a numerically matched replay of
+older S outputs.

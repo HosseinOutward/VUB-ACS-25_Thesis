@@ -66,6 +66,7 @@ def _experiment_identity(
         "trace": trace_identity,
         "setup": setup_identity,
         "codec_seed_policy": _CODEC_SEED_POLICY,
+        "case_scheduling": "seed_major_then_codec_label_serial_subprocesses",
         "protocol_snapshots": snapshots,
         "assumptions": {
             "global_trajectory": "raw_updates_independent_of_quantization",
@@ -75,6 +76,7 @@ def _experiment_identity(
             "bootstrap_worker_feedback": "own_decoded_updates_granted_before_measurement_unaccounted_setup_cost",
             "unmeasured_clients": "original_four_plane_O_weights_frozen",
             "frozen_prior_refit": False,
+            "native_prior_heldout_proxy": "checkpoint_selection_only_not_oracle_transport_rate",
             "quantizer_initialization": "own_client_preceding_deployed_checkpoint",
             "t_initialization": "separate_T_setup_checkpoints_encoder_history_zero_column_pad",
             "encoder_history": "K_same_client_strictly_prior_O_raw_train_inference_S_reconstructed_train_raw_inference_T_reconstructed_train_inference_no_history_transmission",
@@ -86,7 +88,7 @@ def _experiment_identity(
                 "case_id": f"seed{seed}",
                 **_case_metadata(plan, label),
             }
-            for label in labels for seed in plan.seeds
+            for label, seed in plan.cases
         ],
         "comparisons": [list(pair) for pair in permutations(labels, 2)],
     }
@@ -260,20 +262,19 @@ def _run_case(
 def run_plan(plan: RunPlan, plan_path: Path) -> None:
     """Write the guarded manifest, then execute each codec/seed case sequentially."""
     identity = _prepare_output(plan, plan_path)
-    for label in plan.codecs:
-        for seed in plan.seeds:
-            case_dir = _case_dir(plan, label, seed)
-            completion = case_dir / "complete.json"
-            expected_identity = _complete_identity(identity, plan, label, seed)
-            if completion.exists():
-                records.read_completed_case(case_dir, expected_identity=expected_identity)
-                continue
-            assert not case_dir.exists(), (
-                f"Case has partial output and will not be implicitly recovered: {case_dir}."
-            )
-            subprocess.run((sys.executable, "-u", "-m", "Experiments.S_codec.run", str(plan_path.resolve()),
-                            "--case", label, "--seed", str(seed)), cwd=_REPO_ROOT, check=True)
+    for label, seed in plan.cases:
+        case_dir = _case_dir(plan, label, seed)
+        completion = case_dir / "complete.json"
+        expected_identity = _complete_identity(identity, plan, label, seed)
+        if completion.exists():
             records.read_completed_case(case_dir, expected_identity=expected_identity)
+            continue
+        assert not case_dir.exists(), (
+            f"Case has partial output and will not be implicitly recovered: {case_dir}."
+        )
+        subprocess.run((sys.executable, "-u", "-m", "Experiments.S_codec.run", str(plan_path.resolve()),
+                        "--case", label, "--seed", str(seed)), cwd=_REPO_ROOT, check=True)
+        records.read_completed_case(case_dir, expected_identity=expected_identity)
 
 
 def run_one_case(plan: RunPlan, label: str, seed: int) -> None:

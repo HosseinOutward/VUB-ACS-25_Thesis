@@ -55,7 +55,7 @@ class RunPlan(BaseModel):
     @property
     def cases(self) -> tuple[tuple[str, int], ...]:
         """Expose one measured window per method and seed to the detached supervisor."""
-        return tuple((codec, seed) for codec in self.codecs for seed in self.seeds)
+        return tuple((codec, seed) for seed in self.seeds for codec in self.codecs)
 
 
 def load_setup_plan(path: Path) -> SetupPlan:
