@@ -9,7 +9,7 @@ import torch
 from FL_code.FL_core.codec import Access
 
 from ..wz_quantizer import PreprocessMetadata
-from .rans_coder import HEADER, RansConfig, decode, encode
+from .rans_coder import ConditionalPrior, HEADER, RansConfig, decode, encode, stage_prior
 from .staged_transport import StagedIndexTransportMixin
 
 if TYPE_CHECKING:
@@ -98,14 +98,22 @@ class RansRoundMixin(StagedIndexTransportMixin):
 
     def encode_staged_indices(self, bins: torch.Tensor, metadata: PreprocessMetadata) -> bytes:
         """Encode every available SI-specific report and return the declared transport payload."""
-        self._rans_payloads = {
-            access: encode(bins, self._rans_prior(metadata, access), self.rans_config)
-            for access in {Access.SERVER_ONLY, self.transport_prior_access}
-        }
-        self._rans_metrics = {
-            access: self._rans_rate_fields(bins, metadata, payload, access)
-            for access, payload in self._rans_payloads.items()
-        }
+        self._rans_payloads = {}
+        self._rans_metrics = {}
+        for access in {Access.SERVER_ONLY, self.transport_prior_access}:
+            base_prior = self._rans_prior(metadata, access)
+            stage_pmfs = [
+                stage_prior(base_prior, bins.long(), stage).clone()
+                for stage in range(bins.shape[0])
+            ]
+
+            def prior(decoded_stages: torch.Tensor, stage: int) -> torch.Tensor:
+                return stage_pmfs[stage]
+
+            payload = encode(bins, prior, self.rans_config)
+            self._rans_payloads[access] = payload
+            self._rans_metrics[access] = self._rans_rate_fields(bins, payload, prior)
+            del stage_pmfs
         return self._rans_payloads[self.transport_prior_access]
 
     def decode_staged_indices(self, payload: bytes, metadata: PreprocessMetadata) -> torch.Tensor:
@@ -114,11 +122,10 @@ class RansRoundMixin(StagedIndexTransportMixin):
         return decode(payload, self._rans_prior(metadata, self.transport_prior_access))
 
     def _rans_rate_fields(
-        self, bins: torch.Tensor, metadata: PreprocessMetadata, payload: bytes, access: Access,
+        self, bins: torch.Tensor, payload: bytes, prior: ConditionalPrior,
     ) -> tuple[float, list[float], float]:
         """Return total, incremental-stage, and included-overhead rates for one SI source."""
         overhead_bits = 8 * (HEADER.size + 4 * self.rans_config.lanes)
-        prior = self._rans_prior(metadata, access)
         prefix_bits = [
             8 * len(encode(bins[:stage], prior, self.rans_config)) - overhead_bits
             for stage in range(1, bins.shape[0])

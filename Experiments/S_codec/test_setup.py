@@ -117,6 +117,7 @@ def test_load_replays_all_clients_with_current_decoded_history(tmp_path: Path, m
     monkeypatch.setattr(load, "initialize_model", lambda cfg, device: None)
     monkeypatch.setattr(load, "StateDictManager", lambda model: SimpleNamespace(get_slices=lambda: (slice(0, 1),)))
     monkeypatch.setattr(load, "load_codec", lambda path, slices: FakeCodec())
+    monkeypatch.setattr(load, "decode_frozen_o", lambda codec, delta: codec.decode(codec.encode(delta, CompressionRecord(0, 0, "F")), CompressionRecord(0, 0, "F")))
     raw_history = RawEncoderHistory(tmp_path, capacity=5, vector_size=1, client_ids=(0, 1))
     loaded = load.load_setup(tmp_path, "cpu", raw_history=raw_history)
     assert calls == [(round_id, client) for round_id in range(5, 10) for client in range(30)]
@@ -149,7 +150,32 @@ def test_runner_trains_only_selected_clients_and_keeps_raw_trace_independent(tmp
 
     plan = load_run_plan(Path(__file__).with_name("plans") / "o_warm_svhn_20261019.json").model_copy(update={"output_root": tmp_path})
     protocol = create_protocol("wz_cancer", (slice(0, 4),))
-    protocol.last_trained_codec = dict.fromkeys(range(30), object())
+    class FakeFrozenCodec:
+        """Minimal protocol-compatible O codec for unmeasured replay routing."""
+
+        history_access = Access.SERVER_ONLY
+        round_name_full = "F"
+        refit_priors_on_frozen = False
+        c_cfg = SimpleNamespace(encoder_history=0)
+
+        def __init__(self) -> None:
+            self.quantizer = SimpleNamespace(vector_size=4, side_info_list_used=[],
+                quantizer_prior_stage_rates=(1.0,), no_side_info=True, side_info_size=0)
+            self._send_quantizer_state = False
+
+        def refresh_side_information(self, side_information: Any) -> None:
+            self.quantizer.side_info_list_used = list(side_information)
+
+        def create_r_record(self, round_id: int, client_id: int) -> CompressionRecord:
+            return CompressionRecord(round_id, client_id, "F")
+
+        def pre_encode_training_steps(self, delta: torch.Tensor) -> None:
+            pass
+
+        def release_round_resources(self) -> None:
+            pass
+
+    protocol.last_trained_codec = {client: FakeFrozenCodec() for client in range(30)}
     seen: list[tuple[int, int, str]] = []
 
     class FakeTrace:
@@ -173,12 +199,13 @@ def test_runner_trains_only_selected_clients_and_keeps_raw_trace_independent(tmp
         return reconstruction
 
     monkeypatch.setattr(run, "simulate_compression", simulate)
+    monkeypatch.setattr(run, "decode_frozen_o", lambda codec, delta: delta + 10000)
     setup = SimpleNamespace(trace=FakeTrace(), protocol=protocol, checkpoint=None,
                             manager=SimpleNamespace(get_slices=lambda: (slice(0, 4),)),
                             parents=protocol.last_trained_codec, raw_history=None)
     identity = run._experiment_identity(plan, {"test": "raw-trajectory"}, {})
     run._run_case(plan, "O", 43, identity, setup)
-    assert len(seen) == 300
+    assert len(seen) == 100
     assert [(round_id, client) for round_id, client, token in seen if token != "F"] == [(10, client) for client in range(10)]
     measured = tmp_path / "cases/O/seed43/compression_records.csv"
     assert len(measured.read_text().splitlines()) == 101

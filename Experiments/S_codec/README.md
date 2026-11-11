@@ -202,3 +202,32 @@ S variants use the same fixed sample-coordinate seed (43) for every client and f
 comparisons see the same coordinate grid. Fit seeds 43–46 still vary fitting randomness. The
 fresh normal S case is a matched control within this plan, not a numerically matched replay of
 older S outputs.
+
+### Faster tailored transfer replay
+
+`plans/tailored_transfer_fast_svhn_20261111.json` retains all nine configurations, four
+codec seeds, ten measured clients, and one trained plus nine frozen rounds. It schedules
+the history configurations first within each method. The independent normal O/T cases
+may run as a pair; all other cases remain serial. Pair admission requires available host
+RAM of twice the configured 12,500 MiB worker allowance plus 2,048 MiB headroom. Previous
+normal O/T process-tree peaks were 11,827/10,524 MiB; history cases reached 14,824 MiB.
+The trace remains on its original device and each case keeps its own decoder histories.
+
+rANS now computes each exact masked-stage prior once per SI access and reuses those PMFs
+for the actual full and cumulative-prefix encodings. The decoder still derives its own
+priors from decoded prefixes. Future symbols must remain masked because deduplicated
+prior evaluation groups by those symbols. Bootstrap and unmeasured frozen plain-O clients
+only reconstruct their symbols and advance history; their unused rate/distortion reports
+are omitted. Every measured client retains the complete original metrics and transport.
+
+Focused CUDA1 benchmarks (1M coordinates) measured 3.740 to 2.314 seconds for three-plane
+rANS encoding/rate accounting, with identical bytes, and 4.204 to 0.994 seconds for
+four-plane frozen plain-O reconstruction, with identical reconstructed tensors. Two
+concurrent rANS workers completed six encodes in 15.15 versus 23.69 seconds serially.
+These component timings are not an end-to-end speed guarantee. Equivalence tests cover
+masked deduplication, SI accesses, actual payload/stage rates, multi-client/multi-round
+compressed histories, and unchanged fitting/RNG behavior.
+
+The accelerated replay uses a fresh output and source identity. The preceding output
+is preserved separately; its completed records are not relabeled or imported. Launch
+through the usual detached supervisor with the live plotter enabled.

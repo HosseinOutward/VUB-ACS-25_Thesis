@@ -9,6 +9,7 @@ from itertools import permutations
 from pathlib import Path
 import subprocess
 import sys
+import time
 from tempfile import TemporaryDirectory
 from typing import Any
 
@@ -24,7 +25,7 @@ from FL_code.cancer_protocol.sampled_codec import SampledRoundCodec
 
 from .config import RunPlan, codec_seed, load_run_plan, source_fingerprint
 from .checkpoints import load_codec
-from .load import LoadedSetup, load_setup
+from .load import LoadedSetup, decode_frozen_o, load_setup
 from .encoder_history import RawEncoderHistory
 from .warm_protocol import _CheckpointProtocol
 
@@ -36,6 +37,35 @@ _WINDOW_ROUNDS = 10
 _NUM_CLIENTS = 30
 _INITIAL_SI = "decoded_O_F_history"
 _CODEC_SEED_POLICY = "codec_seed(seed,round_id,client_id)"
+_SERIAL_SCHEDULER_POLICY = "seed_major_then_codec_label_serial_subprocesses"
+_PARALLEL_SCHEDULER_POLICY = "paired_subprocesses_memavailable_gate_serial_fallback"
+
+
+def _scheduled_cases(plan: RunPlan) -> tuple[tuple[tuple[str, int], ...], ...]:
+    """Group configured codec pairs at their first encountered label and seed."""
+    groups = {label: group for group in plan.parallel_groups for label in group}
+    scheduled: list[tuple[tuple[str, int], ...]] = []
+    scheduled_labels: set[tuple[str, int]] = set()
+    for label, seed in plan.cases:
+        if (label, seed) in scheduled_labels:
+            continue
+        group = groups.get(label)
+        if group is None:
+            scheduled.append(((label, seed),))
+            scheduled_labels.add((label, seed))
+            continue
+        partner = next(member for member in group if member != label)
+        scheduled.append(((label, seed), (partner, seed)))
+        scheduled_labels.update(((label, seed), (partner, seed)))
+    return tuple(scheduled)
+
+
+def _available_memory_mib() -> int:
+    """Read Linux's current available memory for a conservative two-worker gate."""
+    for line in Path("/proc/meminfo").read_text().splitlines():
+        if line.startswith("MemAvailable:"):
+            return int(line.split()[1]) // 1024
+    raise RuntimeError("/proc/meminfo does not contain MemAvailable.")
 
 
 def _case_metadata(plan: RunPlan, label: str) -> dict[str, Any]:
@@ -66,7 +96,9 @@ def _experiment_identity(
         "trace": trace_identity,
         "setup": setup_identity,
         "codec_seed_policy": _CODEC_SEED_POLICY,
-        "case_scheduling": "seed_major_then_codec_label_serial_subprocesses",
+        "case_scheduling": _PARALLEL_SCHEDULER_POLICY if plan.parallel_groups else _SERIAL_SCHEDULER_POLICY,
+        "parallel_groups": [list(group) for group in plan.parallel_groups],
+        "parallel_worker_memory_mib": plan.parallel_worker_memory_mib,
         "protocol_snapshots": snapshots,
         "assumptions": {
             "global_trajectory": "raw_updates_independent_of_quantization",
@@ -75,6 +107,7 @@ def _experiment_identity(
             "bootstrap_history": "decoded_O_F_rounds_5_through_9",
             "bootstrap_worker_feedback": "own_decoded_updates_granted_before_measurement_unaccounted_setup_cost",
             "unmeasured_clients": "original_four_plane_O_weights_frozen",
+            "unmeasured_metrics": "omitted_reconstruction_only",
             "frozen_prior_refit": False,
             "native_prior_heldout_proxy": "checkpoint_selection_only_not_oracle_transport_rate",
             "quantizer_initialization": "own_client_preceding_deployed_checkpoint",
@@ -250,31 +283,83 @@ def _run_case(
             set_global_seed(codec_seed(seed, round_id, client_id))
             protocol = measured_protocol if client_id in measured_set else frozen_protocol
             save_dir = case_dir if client_id in measured_set else unmeasured_dir
-            _simulate_client(
-                protocol, delta, client_id, round_id, setup, save_dir,
-                measured=client_id in measured_set,
-            )
+            if client_id in measured_set:
+                _simulate_client(protocol, delta, client_id, round_id, setup, save_dir, measured=True)
+            else:
+                codec = protocol.create_round_codec(round_id, client_id)
+                record = codec.create_r_record(round_id, client_id)
+                codec.pre_encode_training_steps(delta)
+                reconstruction = decode_frozen_o(codec, delta)
+                protocol.after_decode(reconstruction.detach().cpu(), record, codec)
+                record.append_record_to_csv(save_dir)
+                codec.release_round_resources()
 
     records.validate_case_records(case_dir / "compression_records.csv", case_metadata)
     _write_json(completion, {"identity": expected_identity})
 
 
 def run_plan(plan: RunPlan, plan_path: Path) -> None:
-    """Write the guarded manifest, then execute each codec/seed case sequentially."""
+    """Write the guarded manifest, then execute serial cases and memory-gated pairs."""
     identity = _prepare_output(plan, plan_path)
-    for label, seed in plan.cases:
+
+    def validate_completion(label: str, seed: int) -> None:
+        case_dir = _case_dir(plan, label, seed)
+        expected_identity = _complete_identity(identity, plan, label, seed)
+        records.read_completed_case(case_dir, expected_identity=expected_identity)
+
+    def command(case: tuple[str, int]) -> tuple[str, ...]:
+        label, seed = case
+        return (sys.executable, "-u", "-m", "Experiments.S_codec.run", str(plan_path.resolve()),
+                "--case", label, "--seed", str(seed))
+
+    def pending(case: tuple[str, int]) -> bool:
+        label, seed = case
         case_dir = _case_dir(plan, label, seed)
         completion = case_dir / "complete.json"
-        expected_identity = _complete_identity(identity, plan, label, seed)
         if completion.exists():
-            records.read_completed_case(case_dir, expected_identity=expected_identity)
+            validate_completion(label, seed)
+            return False
+        assert not case_dir.exists(), f"Case has partial output and will not be implicitly recovered: {case_dir}."
+        return True
+
+    for group in _scheduled_cases(plan):
+        active = tuple(case for case in group if pending(case))
+        if not active:
             continue
-        assert not case_dir.exists(), (
-            f"Case has partial output and will not be implicitly recovered: {case_dir}."
-        )
-        subprocess.run((sys.executable, "-u", "-m", "Experiments.S_codec.run", str(plan_path.resolve()),
-                        "--case", label, "--seed", str(seed)), cwd=_REPO_ROOT, check=True)
-        records.read_completed_case(case_dir, expected_identity=expected_identity)
+        if len(active) == 1:
+            subprocess.run(command(active[0]), cwd=_REPO_ROOT, check=True)
+            validate_completion(*active[0])
+            continue
+        memory_needed = 2 * plan.parallel_worker_memory_mib + 2048
+        if _available_memory_mib() < memory_needed:
+            print(f"Memory gate: {len(active)} workers require {memory_needed} MiB available; "
+                  "running this pair serially.", flush=True)
+            for case in active:
+                subprocess.run(command(case), cwd=_REPO_ROOT, check=True)
+                validate_completion(*case)
+            continue
+        print(f"Memory gate passed: launching {active[0][0]}/{active[0][1]} and "
+              f"{active[1][0]}/{active[1][1]}.", flush=True)
+        processes: list[subprocess.Popen[bytes]] = []
+        try:
+            processes.extend(subprocess.Popen(command(case), cwd=_REPO_ROOT) for case in active)
+            statuses: list[int | None] = [None] * len(processes)
+            while any(status is None for status in statuses):
+                statuses = [process.poll() for process in processes]
+                if any(status not in (None, 0) for status in statuses):
+                    raise RuntimeError(f"Parallel case group failed with exit codes {statuses}: {active}.")
+                time.sleep(0.2)
+            for process in processes:
+                process.wait()
+            for label, seed in active:
+                validate_completion(label, seed)
+        except BaseException:
+            for process in processes:
+                if process.poll() is None:
+                    process.terminate()
+            for process in processes:
+                process.wait()
+            raise
 
 
 def run_one_case(plan: RunPlan, label: str, seed: int) -> None:
