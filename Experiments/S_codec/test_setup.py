@@ -84,6 +84,7 @@ def test_load_replays_all_clients_with_current_decoded_history(tmp_path: Path, m
         """A frozen codec checking the ledger supplied by protocol reuse."""
 
         history_access: Access = Access.SERVER_ONLY
+        c_cfg = SimpleNamespace(encoder_history=0)
 
         def __init__(self) -> None:
             self.quantizer = SimpleNamespace(vector_size=1, side_info_list_used=[], quantizer_prior_stage_rates=(1.0,), no_side_info=False, side_info_size=150)
@@ -123,6 +124,9 @@ def test_load_replays_all_clients_with_current_decoded_history(tmp_path: Path, m
         entries = loaded.protocol._recons_history.view(Access.TEMPORAL_TOO, client)[client]
         assert [entry.round_id for entry in entries] == list(range(5, 10))
         assert [entry.value.materialize().item() for entry in entries] == list(range(105, 110))
+        # The worker's raw ring holds the raw trace, never the reconstructions the decoder ledger holds.
+        assert loaded.protocol.raw_history.count(client) == 10
+        assert [vector.item() for vector in loaded.protocol.raw_history.latest(client, 5)] == [5.0, 6.0, 7.0, 8.0, 9.0]
 
 
 def test_baseline_plan_has_four_seeds_and_thirty_client_population() -> None:
@@ -143,6 +147,7 @@ def test_runner_trains_only_selected_clients_and_keeps_raw_trace_independent(tmp
         """Minimal protocol-compatible O codec for unmeasured replay routing."""
 
         history_access = Access.SERVER_ONLY
+        c_cfg = SimpleNamespace(encoder_history=0)
         round_name_full = "F"
         refit_priors_on_frozen = False
 
@@ -183,6 +188,7 @@ def test_runner_trains_only_selected_clients_and_keeps_raw_trace_independent(tmp
         record = CompressionRecord(round_id, client, token)
         reconstruction = delta + 10000
         protocol._recons_history.commit(reconstruction, record, Access.SERVER_ONLY)
+        protocol.after_encode(delta, record, None)
         record.append_record_to_csv(save_dir)
         return reconstruction
 
@@ -200,6 +206,7 @@ def test_runner_trains_only_selected_clients_and_keeps_raw_trace_independent(tmp
     for client, entries in protocol._recons_history.view(Access.SERVER_ONLY, 0).items():
         assert [entry.round_id for entry in entries] == list(range(15, 20))
         assert entries[-1].value.materialize()[0].item() == 10570 + client
+        assert [vector[0].item() for vector in protocol.raw_history.latest(client, 5)] == [float(round_id * 30 + client) for round_id in range(15, 20)]
 
 
 def test_t_checkpoint_preserves_native_and_full_si_prior_architectures(tmp_path: Path) -> None:

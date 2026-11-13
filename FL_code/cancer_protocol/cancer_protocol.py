@@ -7,7 +7,7 @@ import torch
 
 from FL_code.FL_core.codec import Access, BaseProtocol, BaseRoundCodec, CompressionRecord
 
-from .history import CompressedReconstructionHistory, HistoryVector, ReconstructionHistory
+from .history import CompressedReconstructionHistory, HistoryVector, RawClientHistory, ReconstructionHistory
 from .round_codecs import (
     CancerRecord,
     F_RoundCodec,
@@ -17,6 +17,7 @@ from .round_codecs import (
     T_RoundCodec,
     _WZRoundCodec,
 )
+from .sampled_codec import SampledRoundCodec
 from .wz_quantizer import WZcfgQuant
 
 
@@ -32,6 +33,8 @@ class _WZProtocol(BaseProtocol):
 
     max_per_client_recons_history: ClassVar[int | None] = 5
     _recons_history: ReconstructionHistory
+    # Worker-local raw updates feeding encoders; never visible to a decoder prior.
+    raw_history: RawClientHistory
     # Every ledger this protocol commits decoded reconstructions to, and that a replay seeds.
     histories: tuple[ReconstructionHistory, ...]
     warmup_round_codecs: tuple[str, ...]
@@ -54,10 +57,44 @@ class _WZProtocol(BaseProtocol):
             self.max_per_client_recons_history, self.sd_slices
         )
         self.histories = (self._recons_history,)
+        self.raw_history = RawClientHistory(self.max_per_client_recons_history)
         self.allocate_training_histories()
 
     def allocate_training_histories(self) -> None:
         """Append ledgers beyond the decoder-visible one; a single-round schedule needs none."""
+
+    def after_encode(
+        self, delta_vec: torch.Tensor, record: CompressionRecord, round_codec: BaseRoundCodec
+    ) -> None:
+        """Commit the client's raw update, first releasing history views into the ring rows it may overwrite."""
+        if isinstance(round_codec, _WZRoundCodec):
+            round_codec.quantizer.encoder_history_values = ()
+            if isinstance(round_codec, SampledRoundCodec):
+                round_codec.encoder_training_history_values = ()
+        # Identity rounds too: the client always holds its own raw update.
+        self.raw_history.commit(record.client_id, delta_vec)
+
+    def attach_encoder_history(self, codec: _WZRoundCodec, client_id: int) -> None:
+        """Give the codec's encoder the most recent strictly prior same-client vectors.
+
+        T reads its reconstructed own entries; O and S read the client's raw ring, and S's training
+        reads the reconstructed entries, which are what the server holds where S fits.
+        """
+        count = codec.c_cfg.encoder_history
+        if not count:
+            return
+        assert count <= self.raw_history.capacity, (
+            f"encoder_history={count} exceeds the raw history capacity {self.raw_history.capacity}.")
+        own_entries = self._recons_history.view(codec.history_access, client_id)[client_id][-count:]
+        if isinstance(codec, T_RoundCodec):
+            codec.quantizer.encoder_history_values = tuple(entry.value.materialize() for entry in own_entries)
+            return
+        assert self.raw_history.count(client_id) >= len(own_entries), (
+            f"Client {client_id} has {len(own_entries)} decoded own entries but only "
+            f"{self.raw_history.count(client_id)} raw history vectors; seed the raw ring with the decoder ledger.")
+        codec.quantizer.encoder_history_values = self.raw_history.latest(client_id, count)
+        if isinstance(codec, SampledRoundCodec) and codec.round_name_full != "F":
+            codec.encoder_training_history_values = tuple(entry.value for entry in own_entries)
 
     def after_decode(
         self, reconst: torch.Tensor, record: CompressionRecord, round_codec: BaseRoundCodec
@@ -129,6 +166,7 @@ class _WZProtocol(BaseProtocol):
             side_information,
             initial_states,
         )
+        self.attach_encoder_history(codec, client_id)
         codec.set_previous_codec(self.last_trained_codec.get(client_id))
         self.last_trained_codec[client_id] = codec
         return codec
@@ -155,6 +193,7 @@ class _WZProtocol(BaseProtocol):
                 "Refreshed side information no longer matches the frozen quantizer.")
             previous.refresh_side_information(side_information)
         previous.round_name_full = round_name_full
+        self.attach_encoder_history(previous, client_id)
         previous.dump_element_metrics = False
         previous.warm_parent_slots = ()
         previous._original_delta_vec = None
@@ -179,6 +218,9 @@ class _WZProtocol(BaseProtocol):
             },
         )
         snapshot["max_per_client_recons_history"] = self.max_per_client_recons_history
+        snapshot["raw_history_capacity"] = self.raw_history.capacity
+        snapshot["encoder_history_sources"] = {
+            "O": "raw", "S": "sampled_reconstructed_train_raw_encode", "T": "reconstructed"}
         snapshot["refit_priors_on_frozen"] = self.refit_priors_on_frozen
         snapshot["history"] = self._recons_history.config_snapshot()
         # Codec facts and resolved transport settings, so D/E read oracle grants and rate-field

@@ -89,6 +89,7 @@ def generate(plan: SetupPlan) -> None:
                 record = CompressionRecord(round_id, client_id, "I")
                 for history in protocol.histories:
                     history.commit(delta, record, Access.SERVER_ONLY)
+                protocol.raw_history.commit(client_id, delta)
             print(f"raw round {round_id + 1}/5 ready", flush=True)
             continue
         round5_deltas = deltas

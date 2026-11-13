@@ -158,6 +158,7 @@ def _transplant_setup_state(target: _WZProtocol, source: _WZProtocol) -> None:
     """Install the loaded decoder ledgers and per-client O codecs on a fresh schedule."""
     target._recons_history = source._recons_history
     target.histories = source.histories
+    target.raw_history = source.raw_history
     target.last_trained_codec = dict(source.last_trained_codec)
     target.refit_priors_on_frozen = source.refit_priors_on_frozen
 
@@ -229,6 +230,7 @@ def _run_case(
             record = codec.create_r_record(round_id, client_id)
             codec.pre_encode_training_steps(delta)
             frozen_protocol.after_decode(decode_frozen_o(codec, delta).detach().cpu(), record, codec)
+            frozen_protocol.after_encode(delta, record, codec)
             record.append_record_to_csv(unmeasured_dir)
             codec.release_round_resources()
 

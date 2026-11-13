@@ -961,6 +961,13 @@ class SampledOracleRoundCodec(_SampleFitRoundCodec):
     quantizer: _SampledOracleQuantizer
 
     @classmethod
+    def validate_cfg(cls, **options: Any) -> None:
+        """Reject encoder history, which SO's raw-sample fitting has no path for."""
+        if options.get("encoder_history", WZcfgQuant.model_fields["encoder_history"].default):
+            raise ValueError("SO/SOR require encoder_history=0.")
+        super().validate_cfg(**options)
+
+    @classmethod
     def codec_provenance(cls, **options: Any) -> dict[str, Any]:
         """Declare raw-label acquisition used for fitting and sampled-coordinate reconstruction."""
         sampling = SampleTrainingConfig(**{key: value for key, value in options.items() if key in SampleTrainingConfig.model_fields})
@@ -1071,6 +1078,8 @@ class SampledRoundCodec(_SampleFitRoundCodec):
     _previous_planes: int | None
     _sample_rates: list[float]
     _sample_marginal_rate: float
+    # Reconstructed own-client vectors the server holds where the final S model fits; raw history stays on the quantizer.
+    encoder_training_history_values: tuple[HistoryVector, ...]
 
     def options_to_config(
         self, sample_size: int = 3_600_000, sample_extra_planes: int = 1,
@@ -1101,6 +1110,12 @@ class SampledRoundCodec(_SampleFitRoundCodec):
                                        sample_fit_batch_size=sample_fit_batch_size, sample_train_encoder=sample_train_encoder,
                                        sample_train_prior=sample_train_prior, sample_hard_inputs=sample_hard_inputs,
                                        sample_train_backbones=sample_train_backbones)
+        if options.get("encoder_history", WZcfgQuant.model_fields["encoder_history"].default) and (
+            sampling.sample_refiner or sampling.sample_fit_mode != "reencode_teacher"
+            or sampling.sample_acquisition_distortion != "mse" or sampling.sample_final_distortion != "mse"
+        ):
+            raise ValueError(
+                "encoder_history currently supports S/SR with reencode_teacher, MSE fitting, and no refiner.")
         if sampling.sample_fit_mode == "received_prefix_bins" and options.get("outlier_threshold") is not None:
             raise ValueError("received-prefix fitting requires outlier_threshold=None so sample and full-vector bins match.")
         if sampling.sample_acquisition_distortion == "raw_mae" and options.get("outlier_threshold") is not None:
@@ -1112,6 +1127,7 @@ class SampledRoundCodec(_SampleFitRoundCodec):
         self._previous_planes = None
         self._sample_rates = []
         self._sample_marginal_rate = 0.0
+        self.encoder_training_history_values = ()
 
     @classmethod
     def validate_cfg(
@@ -1143,6 +1159,12 @@ class SampledRoundCodec(_SampleFitRoundCodec):
                        sample_fit_batch_size=sample_fit_batch_size, sample_train_encoder=sample_train_encoder,
                        sample_train_prior=sample_train_prior, sample_hard_inputs=sample_hard_inputs,
                        sample_train_backbones=sample_train_backbones)
+        if options.get("encoder_history", WZcfgQuant.model_fields["encoder_history"].default) and (
+            sample_refiner or sample_fit_mode != "reencode_teacher"
+            or sample_acquisition_distortion != "mse" or sample_final_distortion != "mse"
+        ):
+            raise ValueError(
+                "encoder_history currently supports S/SR with reencode_teacher, MSE fitting, and no refiner.")
         if sample_fit_mode == "received_prefix_bins" and options.get("outlier_threshold") is not None:
             raise ValueError("received-prefix fitting requires outlier_threshold=None so sample and full-vector bins match.")
         if sample_acquisition_distortion == "raw_mae" and options.get("outlier_threshold") is not None:
@@ -1232,11 +1254,20 @@ class SampledRoundCodec(_SampleFitRoundCodec):
             return
 
         full_config, full_si = self.c_cfg, self.si
+        full_encoder_history = self.quantizer.encoder_history_values
+        assert len(self.encoder_training_history_values) == len(full_encoder_history), (
+            "S requires aligned raw encoding and reconstructed training histories.")
         if (self.sampling.sample_fit_mode == "received_prefix_bins"
                 and full_config.outlier_threshold is not None):
             raise ValueError("received-prefix fitting requires outlier_threshold=None so sample and full-vector bins match.")
+        bootstrap = self._previous_state is None
+        # The cold pilot trains on a decoded target with no matching client history, so it gets none; a warm pilot shares the final architecture.
+        pilot_history = 0 if bootstrap else full_config.encoder_history
+        assert bootstrap or self._previous_state["encoder.input_layers.0.weight"].shape[1] == 1 + pilot_history, (
+            f"S preceding deployed encoder input width must be 1 + encoder_history = {1 + pilot_history}.")
         pilot = self.quantizer_class(full_config.model_copy(update={
-            "warm_training": False, "num_planes": self._previous_planes or full_config.num_planes}), len(full_si),
+            "warm_training": False, "num_planes": self._previous_planes or full_config.num_planes,
+            "encoder_history": pilot_history}), len(full_si),
             refinement_planes=self.sampling.sample_extra_planes if self.sampling.sample_refiner else 0,
             residual_anchor=self.sampling.sample_refiner_residual_anchor)
         # Acquisition is held fixed across final-S fitting variants; only its distortion is tunable.
@@ -1244,16 +1275,16 @@ class SampledRoundCodec(_SampleFitRoundCodec):
         pilot.fit_encoder = True
         pilot.fit_distortion = self.sampling.sample_acquisition_distortion
         pilot.fit_final_distortion = "mse"
-        bootstrap = self._previous_state is None
         if bootstrap:
             # This target is already at the decoder; no current raw target enters the bootstrap fit.
             pilot.train_model(full_si[-1].materialize(), full_si)
         else:
             pilot.coding_model.load_state_dict(self._previous_state)
-            pilot.c_cfg = full_config.model_copy(update={"warm_training": False})
+            pilot.c_cfg = full_config.model_copy(update={"warm_training": False, "encoder_history": pilot_history})
             pilot.coding_model.num_planes = full_config.num_planes
             pilot.vector_size = delta_vec.numel()
             pilot.side_info_list_used = list(full_si)
+            pilot.encoder_history_values = full_encoder_history
         self._previous_state = None
         self._previous_planes = None
 
@@ -1262,6 +1293,7 @@ class SampledRoundCodec(_SampleFitRoundCodec):
         seed = (int(torch.randint(0, 2**31, ()).item()) if self.sampling.sample_coordinate_seed is None
                 else self.sampling.sample_coordinate_seed)
         indices = SamplePayload(delta_vec.numel(), count, seed, b"", full_metadata).indices()
+        pilot.encoder_history_values = tuple(history[indices].contiguous() for history in pilot.encoder_history_values)
         counts = [int(((indices >= part.start) & (indices < part.stop)).sum())
                   for part in full_config.norm_slices]
         occupied = [index for index, size in enumerate(counts) if size]
@@ -1274,7 +1306,8 @@ class SampledRoundCodec(_SampleFitRoundCodec):
         sample_si = sample_si * row_factors[:, :1] + row_factors[:, 1:]
         sampled_history = [HistoryVector(column) for column in sample_si.unbind(dim=1)]
 
-        pilot.c_cfg = full_config.model_copy(update={"norm_slices": sample_slices, "warm_training": False})
+        pilot.c_cfg = full_config.model_copy(update={
+            "norm_slices": sample_slices, "warm_training": False, "encoder_history": pilot_history})
         pilot.vector_size = count
         pilot.normalization_factors = factors
         pilot.side_info_list_used = sampled_history
@@ -1392,7 +1425,13 @@ class SampledRoundCodec(_SampleFitRoundCodec):
         self._sample_fields |= dict(sample_fit_lr=fit_config.lr, sample_fit_tau=fit_config.tau)
         self.quantizer.fit_noise_std = noise_std
         self.si = sampled_history
-        super().pre_encode_training_steps(reconstruction)
+        self.quantizer.encoder_history_values = tuple(
+            history.materialize()[indices].contiguous().to(torch.float32)
+            for history in self.encoder_training_history_values)
+        try:
+            super().pre_encode_training_steps(reconstruction)
+        finally:
+            self.quantizer.encoder_history_values = full_encoder_history
 
         self.si = full_si
         self.c_cfg = full_config.model_copy(update={"num_planes": self.normal_planes})
@@ -1484,6 +1523,7 @@ class SampledRoundCodec(_SampleFitRoundCodec):
         super().release_round_resources()
         self._sample_rates.clear()
         self._sample_marginal_rate = 0.0
+        self.encoder_training_history_values = ()
 
 
 class SampledRansRoundCodec(_SampleReplacementRansMixin, SampledRoundCodec):

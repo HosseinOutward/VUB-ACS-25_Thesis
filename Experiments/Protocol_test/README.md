@@ -37,7 +37,9 @@ their original schema; the new schema requires fresh named outputs.
    first trace round, and each leaves one continuation state (`_/data/trace_states/<trace identity>.pt`,
    overwritten in place) where the next case begins, so that case resumes instead of retraining
    from round zero. A state later than a case's first round is ignored.
-2. **Cases.** `sparse_replay.py` seeds each case's preceding raw history, then replays its window:
+2. **Cases.** `sparse_replay.py` seeds each case's preceding raw history (also into the protocol's
+   worker-side `raw_history` ring, as the true raw update even when the ledger holds nsplit values,
+   because the default encoder reads five prior same-client vectors), then replays its window:
    every client of the trace is measured, and its decoded reconstruction advances decoder-visible
    history in normal server order. A case's `round_codecs` is one line of space-separated tokens,
    where `token*n` repeats a token a positive integer `n` times, e.g.

@@ -72,6 +72,7 @@ def generate(plan: TSetupPlan) -> None:
     for round_id, deltas in enumerate(state["initial_history"]):
         for client_id, delta in enumerate(deltas):
             history_protocol._recons_history.commit(delta, CompressionRecord(round_id, client_id, "I"), Access.TEMPORAL_TOO)
+            history_protocol.raw_history.commit(client_id, delta)
     del state, deltas, delta
     history_protocol.last_trained_codec = {
         client: load_codec(plan.setup_root / path, manager.get_slices())
@@ -94,6 +95,7 @@ def generate(plan: TSetupPlan) -> None:
             record = old.create_r_record(round_id, client_id)
             decoded = old.decode(old.encode(delta, record), record)
             history_protocol._recons_history.commit(decoded, record, Access.SERVER_ONLY)
+            history_protocol.after_encode(delta, record, old)
             old.release_round_resources()
             print(f"T setup {client_id + 1}/30 complete", flush=True)
     with atomic_output(complete) as temporary:

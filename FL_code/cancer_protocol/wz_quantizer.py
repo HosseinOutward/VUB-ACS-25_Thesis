@@ -419,6 +419,7 @@ def new_rnn_model(
     layers: int,
     shared_heads: bool = True,
     numerical_policy: NumericalPolicy | None = None,
+    encoder_input_dim: int = 1,
 ) -> EncoderDecoderLayeredRNN:
     """Create the RNN network shared by the WZ quantizer and the conditional prior model."""
     return EncoderDecoderLayeredRNN(
@@ -432,6 +433,7 @@ def new_rnn_model(
         shared_encoder=shared_heads,
         shared_decoder=shared_heads,
         numerical_policy=numerical_policy,
+        encoder_input_dim=encoder_input_dim,
     )
 
 
@@ -705,8 +707,10 @@ class WZcfgQuant(BaseModel):
     shared_heads: bool = True
     prior_context: Literal["hard", "soft"] = "hard"
     prior_probabilities: Literal["categorical", "gumbel"] = "categorical"
-    hidden_dim: int = 128
+    hidden_dim: int = 256
     layers: int = 4
+    # Strictly prior same-client vectors that only the encoder sees; nothing extra is transmitted.
+    encoder_history: int = Field(default=5, ge=0, strict=True)
 
     def warm_retraining_config(self, train_epochs: int | None = None) -> WZcfgQuant:
         """Return the shared lower-rate, lower-temperature configuration for warm fitting."""
@@ -751,6 +755,7 @@ class WZQuantizerCancer:
             hidden_dim=self.hidden_dim,
             layers=self.layers,
             numerical_policy=self.c_cfg.numerical_policy,
+            encoder_input_dim=1 + self.encoder_history,
         )
 
     def __init__(
@@ -765,6 +770,8 @@ class WZQuantizerCancer:
             "si_size=0 requires marginal_loss=True; no-SI quantizers must be explicit.")
 
         self.side_info_size: int = max(si_size, 1)
+        # CPU 1-D raw vectors, chronological (oldest first), set by the protocol before preprocess_x.
+        self.encoder_history_values: tuple[torch.Tensor, ...] = ()
 
         self.coding_model: EncoderDecoderLayeredRNN = self._new_coding_model(self.side_info_size)
 
@@ -823,18 +830,19 @@ class WZQuantizerCancer:
         side_info: SideInfoMatrix | _SideInfoRows | torch.Tensor,
     ) -> str:
         """Summarize hard-code stage distortion and cumulative rate on a fixed training sample."""
-        x = training_inputs[0][:10_000]
-        y = side_info[:x.shape[0]]
-        bins, codes = model.encode(x)
+        model_x = training_inputs[0][:10_000]
+        target = model_x[:, :1]
+        y = side_info[:target.shape[0]]
+        bins, codes = model.encode(model_x)
         reconstructions = model.decode(codes, y)
         priors = model.get_priors(codes, y)
-        sample_indices = torch.arange(x.shape[0], device=x.device)
+        sample_indices = torch.arange(target.shape[0], device=target.device)
         plane_rates = [
             -torch.log2(prior[sample_indices, symbols] + 1e-12).mean().item()
             for prior, symbols in zip(priors, bins, strict=True)
         ]
         return (
-            f"hard_mse={[round(F.mse_loss(reconstruction, x).item(), 6) for reconstruction in reconstructions]}, "
+            f"hard_mse={[round(F.mse_loss(reconstruction, target).item(), 6) for reconstruction in reconstructions]}, "
             f"cumulative_rate={[round(float(rate), 4) for rate in np.cumsum(plane_rates)]}"
         )
 
@@ -852,12 +860,14 @@ class WZQuantizerCancer:
     ) -> torch.Tensor:
         """Compute the stage-averaged reconstruction-plus-rate loss for one training batch."""
         x_batch, = training_input
+        target = x_batch[:, :1]
         if c_cfg.source_perturbation != "none":
             perturbation = torch.randn(
-                x_batch.shape, device=x_batch.device, dtype=x_batch.dtype, generator=perturb_generator
-            ) * (1e-5 * x_batch.abs().mean())
+                target.shape, device=target.device, dtype=target.dtype, generator=perturb_generator
+            ) * (1e-5 * target.abs().mean())
             if c_cfg.source_perturbation == "add":
-                x_batch = x_batch + perturbation
+                x_batch = torch.cat((target + perturbation, x_batch[:, 1:]), dim=1)
+                target = x_batch[:, :1]
         progress = epoch / c_cfg.train_epochs
         tau = c_cfg.tau * np.exp(progress * np.log(0.1 / c_cfg.tau))
         if force_prior_softmax:
@@ -871,7 +881,7 @@ class WZQuantizerCancer:
         for plane in range(model.num_planes):
             distortion = _sample_mean(
                 F.mse_loss(
-                    reconstructions[plane], x_batch, reduction="none"
+                    reconstructions[plane], target, reduction="none"
                 ).flatten(start_dim=1).mean(dim=1),
                 sample_weights,
             )
@@ -921,7 +931,7 @@ class WZQuantizerCancer:
     ) -> None:
         """Fit the coding model to normalized rows and record its own training rate estimate."""
         assert self.vector_size is not None
-        wmspe_denom = (x_prep.float().square().mean().item() / 2) + 1e-8
+        wmspe_denom = (x_prep[:, :1].float().square().mean().item() / 2) + 1e-8
         self.coding_model = self._train_finite_candidate_and_retrieve_best(x_prep, side_info, wmspe_denom)
 
         self.training_provenance = self.c_cfg.numerical_policy.runtime(
@@ -982,6 +992,8 @@ class WZQuantizerCancer:
             f"{len(extra_pairs)} extra ones.")
         if not extra_pairs:
             return x_prep, side_info
+        assert self.encoder_history == 0, (
+            "extra_pairs cannot be stacked when encoder_history is enabled because their raw history is unaligned.")
 
         rows = x_prep.shape[0]
         # Dense, unlike every other side-information consumer: the hook that reaches here is
@@ -1214,7 +1226,31 @@ class WZQuantizerCancer:
             x_prep, outliers = outlier_metadata(x_prep, self.outlier_threshold)
 
         metadata = PreprocessMetadata(torch.tensor(norm_factors, dtype=torch.float32), outliers)
-        return x_prep.to(self.device).unsqueeze(1).to(torch.float32).contiguous(), metadata
+        target = x_prep.to(self.device).unsqueeze(1).to(torch.float32).contiguous()
+        if not self.encoder_history:
+            return target, metadata
+
+        history = self.encoder_history_values
+        assert len(history) <= self.encoder_history, (
+            f"encoder_history={self.encoder_history} accepts at most that many raw history vectors; got {len(history)}.")
+        assert all(value.ndim == 1 and value.numel() == self.vector_size for value in history), (
+            f"Every encoder history vector must be one-dimensional with {self.vector_size} rows.")
+        assert all(value.device.type == "cpu" for value in history), "Encoder history vectors must be supplied on CPU."
+        # A client with fewer than K past rounds: its missing oldest columns stay at the normalized center, zero.
+        prepared = torch.zeros((self.vector_size, 1 + self.encoder_history), device=self.device, dtype=torch.float32)
+        prepared[:, :1] = target
+        first_column = 1 + self.encoder_history - len(history)
+        for column_index, value in enumerate(history, start=first_column):
+            for start in range(0, self.vector_size, _CHUNK_ELEMENTS):
+                stop = min(start + _CHUNK_ELEMENTS, self.vector_size)
+                normalized = value[start:stop].to(torch.float32).clone()
+                for (scale, center), vector_slice in zip(norm_factors, self.norm_slices, strict=True):
+                    left, right = max(start, vector_slice.start), min(stop, vector_slice.stop)
+                    if left < right:
+                        normalized[left - start:right - start] = (
+                            normalized[left - start:right - start] - center) / scale
+                prepared[start:stop, column_index] = normalized.to(self.device)
+        return prepared, metadata
 
     def postprocess(self, recons_raw: torch.Tensor, metadata: PreprocessMetadata) -> torch.Tensor:
         """Invert outlier handling and per-slice normalization."""

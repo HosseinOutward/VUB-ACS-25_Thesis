@@ -57,6 +57,7 @@ def _frozen_protocol() -> _WZProtocol:
             protocol._recons_history.commit(
                 value, CompressionRecord(offset + 5, client_id, "F"), Access.SERVER_ONLY,
             )
+            protocol.raw_history.commit(client_id, value)
     protocol.last_trained_codec = codecs
     return protocol
 
@@ -96,6 +97,7 @@ def _run_round(protocol: _WZProtocol, round_id: int, *, direct: bool) -> dict[Ac
         else:
             reconstruction = codec.decode(codec.encode(delta, record), record)
         protocol.after_decode(reconstruction.detach().cpu(), record, codec)
+        protocol.after_encode(delta, record, codec)
         codec.release_round_resources()
     return _all_access_history(protocol)
 

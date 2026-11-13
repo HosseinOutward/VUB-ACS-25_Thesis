@@ -272,6 +272,11 @@ class BaseProtocol:
     def options_to_config(self, **options: Any) -> Any:
         raise NotImplementedError
 
+    def after_encode(
+        self, delta_vec: torch.Tensor, record: CompressionRecord, round_codec: BaseRoundCodec
+    ) -> None:
+        """Let a protocol keep worker-local state from the raw update; stateless schedules ignore it."""
+
     def after_decode(
         self, reconst: torch.Tensor, record: CompressionRecord, round_codec: BaseRoundCodec
     ) -> None:
@@ -443,6 +448,7 @@ def simulate_compression(
     start_time = _synchronized_time()
     payload = round_codec.encode(delta_vec, record)
     encode_seconds = _synchronized_time() - start_time
+    protocol.after_encode(delta_vec, record, round_codec)
 
     start_time = _synchronized_time()
     reconstructed = round_codec.decode(payload, record)

@@ -22,6 +22,7 @@ def test_frozen_round_refreshes_released_side_information(token: str) -> None:
         for client_id in range(2):
             protocol._recons_history.commit(torch.arange(4).float() + round_id + client_id,
                 CompressionRecord(round_id, client_id, "I"), Access.TEMPORAL_TOO)
+            protocol.raw_history.commit(client_id, torch.arange(4).float() + round_id + client_id)
     codec = protocol.create_round_codec(5, 0)
     assert isinstance(codec, _WZRoundCodec)
     codec.quantizer.set_side_information(codec.si)
@@ -35,6 +36,7 @@ def test_frozen_round_refreshes_released_side_information(token: str) -> None:
     for client_id in range(2):
         protocol._recons_history.commit(torch.arange(4).float() + 20 + client_id,
             CompressionRecord(5, client_id, token), codec.history_access)
+        protocol.raw_history.commit(client_id, torch.arange(4).float() + 20 + client_id)
     refreshed = protocol.create_round_codec(6, 0)
     expected = [entry.value for entries in protocol._recons_history.view(codec.history_access, 0).values() for entry in entries]
     assert refreshed is codec and codec.quantizer.side_info_list_used == expected

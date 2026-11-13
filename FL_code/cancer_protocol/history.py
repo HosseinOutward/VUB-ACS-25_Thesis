@@ -7,6 +7,8 @@ from collections.abc import Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 import os
+import tempfile
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -549,6 +551,48 @@ class CompressedReconstructionHistory(ReconstructionHistory):
             self._normalization_cache[client_id] = (round_id, stored.normalization_factors)
         return stored
 
+class RawClientHistory:
+    """A bounded, disk-backed per-client float32 ring of raw update vectors.
+
+    The protocol commits each client's raw delta after its round; encoders, which run at the client,
+    read the latest vectors as extra input. The data is worker-only and is never a decoder prior.
+    """
+
+    def __init__(self, capacity: int) -> None:
+        assert capacity > 0
+        self.capacity: int = capacity
+        self._directory = tempfile.TemporaryDirectory()
+        self._rows: dict[int, torch.Tensor] = {}
+        self._count: dict[int, int] = {}
+        self._vector_size: int | None = None
+
+    def commit(self, client_id: int, raw_delta: torch.Tensor) -> None:
+        """Append one raw vector, replacing the oldest once the client's ring is full."""
+        raw_delta = raw_delta.detach().to(device="cpu", dtype=torch.float32)
+        assert raw_delta.ndim == 1
+        assert self._vector_size in (None, raw_delta.numel()), (
+            f"All clients must share one vector size: expected {self._vector_size}, got {raw_delta.numel()}.")
+        self._vector_size = raw_delta.numel()
+        if client_id not in self._rows:
+            self._rows[client_id] = torch.from_file(
+                str(Path(self._directory.name) / f"client{client_id}.f32"), shared=True,
+                size=self.capacity * self._vector_size, dtype=torch.float32,
+            ).view(self.capacity, self._vector_size)
+            self._count[client_id] = 0
+        self._rows[client_id][self._count[client_id] % self.capacity].copy_(raw_delta)
+        self._count[client_id] += 1
+
+    def count(self, client_id: int) -> int:
+        """Return the uncapped number of vectors committed for this client."""
+        return self._count.get(client_id, 0)
+
+    def latest(self, client_id: int, count: int) -> tuple[torch.Tensor, ...]:
+        """Return up to count most recent vectors, oldest first, as CPU views into the ring."""
+        assert 0 <= count <= self.capacity
+        available = min(self.count(client_id), count)
+        end = self.count(client_id)
+        return tuple(self._rows[client_id][position % self.capacity] for position in range(end - available, end))
+
 
 __all__ = [
     "_PREFIX_BITS",
@@ -559,4 +603,6 @@ __all__ = [
     "HistoryEntry",
     "ReconstructionHistory",
     "CompressedReconstructionHistory",
+    "RawClientHistory",
 ]
+

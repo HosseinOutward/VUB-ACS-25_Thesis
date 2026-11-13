@@ -81,6 +81,7 @@ def load_setup(root: Path, fit_device: str) -> LoadedSetup:
         assert len(deltas) == 30
         for client_id, delta in enumerate(deltas):
             protocol._recons_history.commit(delta, CompressionRecord(round_id, client_id, "raw_bootstrap"), Access.TEMPORAL_TOO)
+            protocol.raw_history.commit(client_id, delta)
     del state
     assert len(manifest["client_checkpoints"]) == 30
     protocol.last_trained_codec = {
@@ -99,6 +100,7 @@ def load_setup(root: Path, fit_device: str) -> LoadedSetup:
             reconstruction = decode_frozen_o(codec, delta)
             # This is a setup feedback grant, not a change to O's measured access policy.
             protocol._recons_history.commit(reconstruction.detach().cpu(), record, Access.TEMPORAL_TOO)
+            protocol.after_encode(delta, record, codec)
             codec.release_round_resources()
     if torch.device(fit_device).type == "cuda":
         torch.cuda.set_device(torch.device(fit_device))

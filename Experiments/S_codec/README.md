@@ -153,6 +153,15 @@ The eight method/seed windows run one at a time alongside the final T baseline c
   --worker-module Experiments.S_codec.run --plan-module Experiments.S_codec.config
 ```
 
+## Encoder history defaults
+
+The learned quantizer defaults to `hidden_dim=256` and `encoder_history=5`: only the encoder sees the five
+most recent strictly prior same-client vectors (fewer early on; missing ones are zero). Sources: O raw, S
+reconstructed for fitting and raw for encoding, T reconstructed. SO/SOR require `encoder_history=0`. The
+protocol owns a disk-backed `raw_history` ring that every runner must seed alongside the decoder ledger
+(and advance after each encode, `protocol.after_encode`); a short ring fails loudly. The October 19 setup
+roots are 128-wide/no-history and incompatible, so setups must be regenerated.
+
 ## Replay speedups and archived history studies
 
 rANS computes each exact masked-stage prior once per SI access and reuses those PMFs for the

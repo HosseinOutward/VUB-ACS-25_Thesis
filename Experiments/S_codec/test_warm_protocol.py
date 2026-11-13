@@ -17,7 +17,7 @@ from Experiments.S_codec.warm_protocol import _CheckpointProtocol
 
 def _model(si_size: int, planes: int = 4) -> EncoderDecoderLayeredRNN:
     model = EncoderDecoderLayeredRNN(
-        input_dim=1, side_info_size=si_size, bins_per_plane=2, num_planes=planes,
+        input_dim=1, encoder_input_dim=6, side_info_size=si_size, bins_per_plane=2, num_planes=planes,
         layers=1, hidden_dim=4,
     )
     with torch.no_grad():
@@ -129,6 +129,7 @@ def test_frozen_round_reuses_the_finetuned_codec_and_does_not_reload_the_parent(
         for client in range(2):
             protocol._recons_history.commit(torch.arange(4).float() + round_id + client,
                                             CompressionRecord(round_id, client, "F"), Access.TEMPORAL_TOO)
+            protocol.raw_history.commit(client, torch.arange(4).float() + round_id + client)
     parent, _ = _parent(Oracle_RoundCodec, si_size=10, value=0.7)
     protocol.parents = {0: parent}
     protocol.last_trained_codec = {0: parent}

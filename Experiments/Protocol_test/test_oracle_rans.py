@@ -27,6 +27,7 @@ def test_rans_uses_the_declared_prior_and_records_the_oracle_comparison(
         for client_id in range(2):
             protocol._recons_history.commit(target + round_id + client_id,
                 CompressionRecord(round_id, client_id, "I"), Access.TEMPORAL_TOO)
+            protocol.raw_history.commit(client_id, target + round_id + client_id)
     codec = protocol.create_round_codec(5, 0)
     codec.quantizer.set_side_information(codec.si)
     codec.quantizer.vector_size = target.numel()

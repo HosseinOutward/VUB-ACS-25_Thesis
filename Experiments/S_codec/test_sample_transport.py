@@ -30,7 +30,7 @@ def test_raw_acquisition_replaces_samples_in_rates_and_distortion_then_expires(
     target = torch.linspace(-2, 3, 12)
     history = [HistoryVector(target + offset) for offset in (-.2, .4)]
     options = dict(bins_per_plane=2, num_planes=2, sd_slices=(slice(0, 12),),
-                   sample_size=sample_size, hidden_dim=4, layers=1, shared_heads=False,
+                   sample_size=sample_size, hidden_dim=4, layers=1, shared_heads=False, encoder_history=0,
                    dump_element_metrics=True)
     if codec_class is SampledOracleRansRoundCodec:
         options["rans_lanes"] = 2

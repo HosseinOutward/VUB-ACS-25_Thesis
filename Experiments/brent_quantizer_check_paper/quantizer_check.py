@@ -112,6 +112,7 @@ def populated_protocol(
     protocol.max_per_client_recons_history = history.max_per_client
     protocol._recons_history = history
     protocol.histories = (history,)
+    protocol.raw_history.commit(CLIENT_ID, training_side_information)
     return protocol
 
 

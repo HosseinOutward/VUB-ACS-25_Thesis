@@ -206,6 +206,8 @@ def run_case(plan: ReplayPlan, case: ReplayCase, provenance: Mapping[str, Any], 
     for round_id, deltas in trace.stream(case.start_round - depth, last_round, checkpoint, checkpoint_round):
         for client_id, delta in enumerate(deltas):
             if round_id < case.start_round:
+                # The client keeps its true raw update even when the decoder ledger holds the nsplit version.
+                protocol.raw_history.commit(client_id, delta)
                 delta = nsplit_quantize(delta, plan.nsplit_bins) if case.initial_si == "nsplit" else delta
                 for history in protocol.histories:
                     history.commit(
