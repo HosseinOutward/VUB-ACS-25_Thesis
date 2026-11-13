@@ -153,81 +153,15 @@ The eight method/seed windows run one at a time alongside the final T baseline c
   --worker-module Experiments.S_codec.run --plan-module Experiments.S_codec.config
 ```
 
-## Encoder history comparison (November 5, 2026)
+## Replay speedups and archived history studies
 
-`plans/encoder_history_svhn_20261105.json` is one matched six-method RunPlan: O, O with
-five encoder-history vectors, S, S with five encoder-history vectors, T, and T with five
-encoder-history vectors. It uses seeds 43–46, measured clients 0–9, the October 19 O and T
-setup roots, and `cuda:1` for fitting. Cases run serially in one detached supervisor job:
+rANS computes each exact masked-stage prior once per SI access and reuses those PMFs for the
+full and cumulative-prefix encodings, giving identical bytes; the decoder still derives its own
+priors from decoded prefixes. Bootstrap and unmeasured frozen plain-O clients only reconstruct
+their symbols and advance history (`load.decode_frozen_o`); their unused rate reports are omitted.
+Measured clients keep the complete metrics and transport. `test_frozen_replay.py` and
+`Protocol_test/test_rans_prior_reuse.py` check both equivalences.
 
-```bash
-.venv/bin/python -m Experiments.Protocol_test.detached_replay launch \
-  Experiments/S_codec/plans/encoder_history_svhn_20261105.json \
-  --worker-module Experiments.S_codec.run --plan-module Experiments.S_codec.config
-```
-
-Each history-enabled case creates a temporary disk-backed float32 ring for only its ten measured
-clients for O and S. It is seeded from each client's own raw trace updates at rounds 5–9 during the
-existing bootstrap replay. Every method uses K=5 same-client, strictly prior vectors. O uses raw
-history for encoder training and inference. S trains its encoder on reconstructed own-client
-history already held at the server, then uses raw own-client history for inference. T uses
-reconstructed own-client history for both training and inference. The reconstructed history is
-selected from the decoder ledger through each codec's history access policy; no other client's
-ledger rows are used. History features are local encoder inputs, not transmitted payloads or paid
-sample features. After measured encoding, O and S replace the oldest raw-ring entry with the current
-raw vector after mapped feature references are cleared. Warm-start projection keeps the parent's
-scalar encoder column and initializes added history columns to zero.
-
-S history inputs currently support `reencode_teacher` with MSE acquisition/fitting and no
-refiner; unsupported combinations fail explicitly.
-
-## Tailored width transfer comparison (November 10, 2026)
-
-`plans/tailored_transfer_svhn_20261110.json` compares the normal 128-wide, four-layer warm
-configuration with 256-wide O, S, and T fits, each with scalar and five-vector encoder-history
-variants. It reuses the October 19 O and T setup checkpoints and the same trace device, then runs
-seeds 43–46 and clients 0–9. Cases execute serially in seed-major order: all nine codec labels
-for one seed finish before the next seed begins. The new 256-wide S fit acquires its sample with
-the preceding deployed 128-wide model, then fits and deploys its own 256-wide model. This is the
-full protocol transfer of the sandbox 32-to-64 width idea; the measured plan uses 128-to-256.
-
-The tailored variants use 8,192 held-out RD samples every five epochs with rate weight 5.0;
-S checkpoint selection evaluates only its three ordinary deployed planes. The held-out native
-prior is a checkpoint-selection proxy, not the oracle transport rate. Quantizer and entropy
-accounting retain their existing decoder-available side-information ledgers and prior conventions:
-S's native prior remains sample-trained, while its full-SI rANS measurement uses the separate
-oracle prior. There is no coarse rate proxy in the protocol totals. The earlier
-`encoder_history_svhn_20261105` plan remains a separate six-method baseline archive. All three
-S variants use the same fixed sample-coordinate seed (43) for every client and fit seed, so width
-comparisons see the same coordinate grid. Fit seeds 43–46 still vary fitting randomness. The
-fresh normal S case is a matched control within this plan, not a numerically matched replay of
-older S outputs.
-
-### Faster tailored transfer replay
-
-`plans/tailored_transfer_fast_svhn_20261111.json` retains all nine configurations, four
-codec seeds, ten measured clients, and one trained plus nine frozen rounds. It schedules
-the history configurations first within each method. The independent normal O/T cases
-may run as a pair; all other cases remain serial. Pair admission requires available host
-RAM of twice the configured 12,500 MiB worker allowance plus 2,048 MiB headroom. Previous
-normal O/T process-tree peaks were 11,827/10,524 MiB; history cases reached 14,824 MiB.
-The trace remains on its original device and each case keeps its own decoder histories.
-
-rANS now computes each exact masked-stage prior once per SI access and reuses those PMFs
-for the actual full and cumulative-prefix encodings. The decoder still derives its own
-priors from decoded prefixes. Future symbols must remain masked because deduplicated
-prior evaluation groups by those symbols. Bootstrap and unmeasured frozen plain-O clients
-only reconstruct their symbols and advance history; their unused rate/distortion reports
-are omitted. Every measured client retains the complete original metrics and transport.
-
-Focused CUDA1 benchmarks (1M coordinates) measured 3.740 to 2.314 seconds for three-plane
-rANS encoding/rate accounting, with identical bytes, and 4.204 to 0.994 seconds for
-four-plane frozen plain-O reconstruction, with identical reconstructed tensors. Two
-concurrent rANS workers completed six encodes in 15.15 versus 23.69 seconds serially.
-These component timings are not an end-to-end speed guarantee. Equivalence tests cover
-masked deduplication, SI accesses, actual payload/stage rates, multi-client/multi-round
-compressed histories, and unchanged fitting/RNG behavior.
-
-The accelerated replay uses a fresh output and source identity. The preceding output
-is preserved separately; its completed records are not relabeled or imported. Launch
-through the usual detached supervisor with the live plotter enabled.
+The November 2026 encoder-history, width and held-out selection studies and their
+findings are archived in
+[2026-11_client_encoder_history](../Archive/2026-11_client_encoder_history/README.md).

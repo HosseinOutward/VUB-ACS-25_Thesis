@@ -4,6 +4,19 @@ One folder per investigation. Each folder has its own `README.md` indexing its p
 
 Naming: `YYYY-MM_topic/`.
 
+### 2026-11 — Client encoder history, width and held-out selection
+
+[2026-11_client_encoder_history](../../Archive/2026-11_client_encoder_history/README.md)
+
+Matched S_codec windows (4 seeds, clients 0–9, 1 trained + 9 frozen rounds) gave the O/S/T
+encoders five prior own-client vectors. History did not help: −0.32% (O), +2.47% (S) and
++8.24% (T). Widening O to 256 looked like a 6% gain, but it was driven by frozen-round stage-1
+prior blow-ups in the narrow model and was neutral (+0.63%) without them. Held-out RD checkpoint
+selection was the only variant with no blow-ups. Only the report is kept; code is at tag
+`archive/client-encoder-history-2026-11`.
+
+---
+
 ### 2026-10 — Alternating prior and quantizer training
 
 [2026-10_alternating_prior_quantizer](../../Archive/2026-10_alternating_prior_quantizer/README.md)

@@ -40,8 +40,6 @@ class RunPlan(BaseModel):
     seeds: tuple[int, ...] = (43, 44, 45, 46)
     client_ids: tuple[int, ...] = tuple(range(10))
     codecs: dict[str, str]
-    parallel_groups: tuple[tuple[str, str], ...] = ()
-    parallel_worker_memory_mib: int = Field(default=12500, gt=0)
 
     @model_validator(mode="after")
     def validate_design(self) -> RunPlan:
@@ -50,18 +48,14 @@ class RunPlan(BaseModel):
         assert len(self.client_ids) == len(set(self.client_ids)) == 10
         assert tuple(sorted(self.client_ids)) == self.client_ids and all(0 <= client < 30 for client in self.client_ids)
         assert self.codecs and all(name not in {"", ".", ".."} and Path(name).name == name for name in self.codecs)
-        grouped_labels = tuple(label for group in self.parallel_groups for label in group)
-        assert all(len(group) == 2 for group in self.parallel_groups), "Parallel groups must contain two labels."
-        assert len(grouped_labels) == len(set(grouped_labels)), "Parallel labels must be unique across groups."
-        assert set(grouped_labels) <= set(self.codecs), f"Unknown parallel codec labels: {set(grouped_labels) - set(self.codecs)}."
-        if any(token.split("|", maxsplit=1)[0] == "T" for token in self.codecs.values()):
-            assert self.t_setup_root is not None, "T codecs require their separate checkpoint setup."
+        if "T" in self.codecs:
+            assert set(self.codecs) == {"T"} and self.t_setup_root is not None, "T uses its separate checkpoint flow and plan."
         return self
 
     @property
     def cases(self) -> tuple[tuple[str, int], ...]:
         """Expose one measured window per method and seed to the detached supervisor."""
-        return tuple((codec, seed) for seed in self.seeds for codec in self.codecs)
+        return tuple((codec, seed) for codec in self.codecs for seed in self.seeds)
 
 
 def load_setup_plan(path: Path) -> SetupPlan:

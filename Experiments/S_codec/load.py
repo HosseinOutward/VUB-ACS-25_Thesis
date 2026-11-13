@@ -20,7 +20,6 @@ from FL_code.FL_core.trace import Trace
 from FL_code.FL_core.utils import StateDictManager, set_global_seed
 from FL_code.cancer_protocol.cancer_protocol import _WZProtocol
 from FL_code.cancer_protocol.round_codecs import Oracle_RoundCodec, _WZRoundCodec
-from Experiments.S_codec.encoder_history import RawEncoderHistory
 
 
 @dataclass
@@ -33,7 +32,6 @@ class LoadedSetup:
     checkpoint: CacheEntry[dict[str, Any]]
     manifest: dict[str, Any]
     parents: dict[int, _WZRoundCodec] = field(default_factory=dict)
-    raw_history: RawEncoderHistory | None = None
 
 
 class _ContinuationCodec(TorchCodec[dict[str, Any]]):
@@ -51,13 +49,13 @@ def decode_frozen_o(codec: _WZRoundCodec, delta: torch.Tensor) -> torch.Tensor:
     assert type(codec) is Oracle_RoundCodec and codec.round_name_full == "F", (
         f"Frozen reconstruction shortcut requires plain O/F, got {type(codec).__name__}/{codec.round_name_full}."
     )
-    assert not codec.refit_priors_on_frozen and not codec.c_cfg.encoder_history
+    assert not codec.refit_priors_on_frozen
     assert codec.quantizer.vector_size == delta.numel()
     bins, _, metadata = codec.quantizer.encoding_process(delta)
     return codec.quantizer.decoding_stages_process((bins, metadata))[-1]
 
 
-def load_setup(root: Path, fit_device: str, raw_history: RawEncoderHistory | None = None) -> LoadedSetup:
+def load_setup(root: Path, fit_device: str) -> LoadedSetup:
     """Load thirty O models and replay F rounds 5–9 on the saved reference FL state.
 
     Bootstrap reconstructions are explicitly fed back to their owning workers, outside the
@@ -99,14 +97,12 @@ def load_setup(root: Path, fit_device: str, raw_history: RawEncoderHistory | Non
             record = codec.create_r_record(round_id, client_id)
             codec.pre_encode_training_steps(delta)
             reconstruction = decode_frozen_o(codec, delta)
-            if raw_history is not None and client_id in raw_history.client_ids:
-                raw_history.commit(client_id, delta)
             # This is a setup feedback grant, not a change to O's measured access policy.
             protocol._recons_history.commit(reconstruction.detach().cpu(), record, Access.TEMPORAL_TOO)
             codec.release_round_resources()
     if torch.device(fit_device).type == "cuda":
         torch.cuda.set_device(torch.device(fit_device))
-    return LoadedSetup(trace, protocol, manager, checkpoint, manifest, dict(protocol.last_trained_codec), raw_history)
+    return LoadedSetup(trace, protocol, manager, checkpoint, manifest, dict(protocol.last_trained_codec))
 
 
 def main() -> None:

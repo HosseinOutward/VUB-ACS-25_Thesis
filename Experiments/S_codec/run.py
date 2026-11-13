@@ -3,14 +3,11 @@
 from __future__ import annotations
 
 import argparse
-from contextlib import nullcontext
 import json
 from itertools import permutations
 from pathlib import Path
 import subprocess
 import sys
-import time
-from tempfile import TemporaryDirectory
 from typing import Any
 
 import torch
@@ -18,15 +15,12 @@ import torch
 from Experiments.Protocol_test import records
 from FL_code.FL_core.codec import create_protocol, simulate_compression
 from FL_code.FL_core.explicit_cache import atomic_output
-from FL_code.FL_core.utils import parse_configurable_name, set_global_seed
+from FL_code.FL_core.utils import set_global_seed
 from FL_code.cancer_protocol.cancer_protocol import _WZProtocol
-from FL_code.cancer_protocol.round_codecs import _WZRoundCodec
-from FL_code.cancer_protocol.sampled_codec import SampledRoundCodec
 
 from .config import RunPlan, codec_seed, load_run_plan, source_fingerprint
 from .checkpoints import load_codec
 from .load import LoadedSetup, decode_frozen_o, load_setup
-from .encoder_history import RawEncoderHistory
 from .warm_protocol import _CheckpointProtocol
 
 
@@ -37,35 +31,6 @@ _WINDOW_ROUNDS = 10
 _NUM_CLIENTS = 30
 _INITIAL_SI = "decoded_O_F_history"
 _CODEC_SEED_POLICY = "codec_seed(seed,round_id,client_id)"
-_SERIAL_SCHEDULER_POLICY = "seed_major_then_codec_label_serial_subprocesses"
-_PARALLEL_SCHEDULER_POLICY = "paired_subprocesses_memavailable_gate_serial_fallback"
-
-
-def _scheduled_cases(plan: RunPlan) -> tuple[tuple[tuple[str, int], ...], ...]:
-    """Group configured codec pairs at their first encountered label and seed."""
-    groups = {label: group for group in plan.parallel_groups for label in group}
-    scheduled: list[tuple[tuple[str, int], ...]] = []
-    scheduled_labels: set[tuple[str, int]] = set()
-    for label, seed in plan.cases:
-        if (label, seed) in scheduled_labels:
-            continue
-        group = groups.get(label)
-        if group is None:
-            scheduled.append(((label, seed),))
-            scheduled_labels.add((label, seed))
-            continue
-        partner = next(member for member in group if member != label)
-        scheduled.append(((label, seed), (partner, seed)))
-        scheduled_labels.update(((label, seed), (partner, seed)))
-    return tuple(scheduled)
-
-
-def _available_memory_mib() -> int:
-    """Read Linux's current available memory for a conservative two-worker gate."""
-    for line in Path("/proc/meminfo").read_text().splitlines():
-        if line.startswith("MemAvailable:"):
-            return int(line.split()[1]) // 1024
-    raise RuntimeError("/proc/meminfo does not contain MemAvailable.")
 
 
 def _case_metadata(plan: RunPlan, label: str) -> dict[str, Any]:
@@ -96,9 +61,6 @@ def _experiment_identity(
         "trace": trace_identity,
         "setup": setup_identity,
         "codec_seed_policy": _CODEC_SEED_POLICY,
-        "case_scheduling": _PARALLEL_SCHEDULER_POLICY if plan.parallel_groups else _SERIAL_SCHEDULER_POLICY,
-        "parallel_groups": [list(group) for group in plan.parallel_groups],
-        "parallel_worker_memory_mib": plan.parallel_worker_memory_mib,
         "protocol_snapshots": snapshots,
         "assumptions": {
             "global_trajectory": "raw_updates_independent_of_quantization",
@@ -109,11 +71,8 @@ def _experiment_identity(
             "unmeasured_clients": "original_four_plane_O_weights_frozen",
             "unmeasured_metrics": "omitted_reconstruction_only",
             "frozen_prior_refit": False,
-            "native_prior_heldout_proxy": "checkpoint_selection_only_not_oracle_transport_rate",
             "quantizer_initialization": "own_client_preceding_deployed_checkpoint",
-            "t_initialization": "separate_T_setup_checkpoints_encoder_history_zero_column_pad",
-            "encoder_history": "K_same_client_strictly_prior_O_raw_train_inference_S_reconstructed_train_raw_inference_T_reconstructed_train_inference_no_history_transmission",
-            "encoder_history_warm_projection": "preserve_scalar_encoder_column_and_zero_pad_added_columns",
+            "t_initialization": "separate_T_setup_checkpoints_no_projection",
         },
         "cases": [
             {
@@ -121,7 +80,7 @@ def _experiment_identity(
                 "case_id": f"seed{seed}",
                 **_case_metadata(plan, label),
             }
-            for label, seed in plan.cases
+            for label in labels for seed in plan.seeds
         ],
         "comparisons": [list(pair) for pair in permutations(labels, 2)],
     }
@@ -211,7 +170,6 @@ def _case_protocols(setup: LoadedSetup, token: str) -> tuple[_WZProtocol, _WZPro
     measured.set_schedule(_START_ROUND, schedule)
     _transplant_setup_state(measured, setup.protocol)
     measured.parents = setup.parents
-    measured.raw_history = setup.raw_history
 
     frozen = create_protocol(setup.protocol.protocol_name_full, setup.manager.get_slices())
     assert isinstance(frozen, _WZProtocol), "S-codec setup must use a WZ protocol."
@@ -223,24 +181,6 @@ def _case_protocols(setup: LoadedSetup, token: str) -> tuple[_WZProtocol, _WZPro
     frozen.warmup_round_codecs = ("I",) * _START_ROUND + ("F",) * _WINDOW_ROUNDS
     frozen.routine_round_codecs = ("F",)
     return measured, frozen
-
-
-def _simulate_client(
-    protocol: _WZProtocol, delta: torch.Tensor, client_id: int, round_id: int,
-    setup: LoadedSetup, save_dir: Path, *, measured: bool,
-) -> None:
-    """Run one client round, then clear mapped features before committing its raw replacement."""
-    try:
-        simulate_compression(protocol, delta, client_id, round_id, setup.manager, save_dir, {}, (), ())
-    finally:
-        if measured:
-            codec = protocol.last_trained_codec.get(client_id)
-            if isinstance(codec, _WZRoundCodec):
-                codec.quantizer.encoder_history_values = ()
-                if isinstance(codec, SampledRoundCodec):
-                    codec.encoder_training_history_values = ()
-    if measured and setup.raw_history is not None:
-        setup.raw_history.commit(client_id, delta)
 
 
 def _run_case(
@@ -281,85 +221,38 @@ def _run_case(
             if torch.device(plan.fit_device).type == "cuda":
                 torch.cuda.set_device(torch.device(plan.fit_device))
             set_global_seed(codec_seed(seed, round_id, client_id))
-            protocol = measured_protocol if client_id in measured_set else frozen_protocol
-            save_dir = case_dir if client_id in measured_set else unmeasured_dir
             if client_id in measured_set:
-                _simulate_client(protocol, delta, client_id, round_id, setup, save_dir, measured=True)
-            else:
-                codec = protocol.create_round_codec(round_id, client_id)
-                record = codec.create_r_record(round_id, client_id)
-                codec.pre_encode_training_steps(delta)
-                reconstruction = decode_frozen_o(codec, delta)
-                protocol.after_decode(reconstruction.detach().cpu(), record, codec)
-                record.append_record_to_csv(save_dir)
-                codec.release_round_resources()
+                simulate_compression(measured_protocol, delta, client_id, round_id, setup.manager, case_dir, {}, (), ())
+                continue
+            # Unmeasured clients only advance shared decoder history; their rate reports are never consumed.
+            codec = frozen_protocol.create_round_codec(round_id, client_id)
+            record = codec.create_r_record(round_id, client_id)
+            codec.pre_encode_training_steps(delta)
+            frozen_protocol.after_decode(decode_frozen_o(codec, delta).detach().cpu(), record, codec)
+            record.append_record_to_csv(unmeasured_dir)
+            codec.release_round_resources()
 
     records.validate_case_records(case_dir / "compression_records.csv", case_metadata)
     _write_json(completion, {"identity": expected_identity})
 
 
 def run_plan(plan: RunPlan, plan_path: Path) -> None:
-    """Write the guarded manifest, then execute serial cases and memory-gated pairs."""
+    """Write the guarded manifest, then execute each codec/seed case sequentially."""
     identity = _prepare_output(plan, plan_path)
-
-    def validate_completion(label: str, seed: int) -> None:
-        case_dir = _case_dir(plan, label, seed)
-        expected_identity = _complete_identity(identity, plan, label, seed)
-        records.read_completed_case(case_dir, expected_identity=expected_identity)
-
-    def command(case: tuple[str, int]) -> tuple[str, ...]:
-        label, seed = case
-        return (sys.executable, "-u", "-m", "Experiments.S_codec.run", str(plan_path.resolve()),
-                "--case", label, "--seed", str(seed))
-
-    def pending(case: tuple[str, int]) -> bool:
-        label, seed = case
-        case_dir = _case_dir(plan, label, seed)
-        completion = case_dir / "complete.json"
-        if completion.exists():
-            validate_completion(label, seed)
-            return False
-        assert not case_dir.exists(), f"Case has partial output and will not be implicitly recovered: {case_dir}."
-        return True
-
-    for group in _scheduled_cases(plan):
-        active = tuple(case for case in group if pending(case))
-        if not active:
-            continue
-        if len(active) == 1:
-            subprocess.run(command(active[0]), cwd=_REPO_ROOT, check=True)
-            validate_completion(*active[0])
-            continue
-        memory_needed = 2 * plan.parallel_worker_memory_mib + 2048
-        if _available_memory_mib() < memory_needed:
-            print(f"Memory gate: {len(active)} workers require {memory_needed} MiB available; "
-                  "running this pair serially.", flush=True)
-            for case in active:
-                subprocess.run(command(case), cwd=_REPO_ROOT, check=True)
-                validate_completion(*case)
-            continue
-        print(f"Memory gate passed: launching {active[0][0]}/{active[0][1]} and "
-              f"{active[1][0]}/{active[1][1]}.", flush=True)
-        processes: list[subprocess.Popen[bytes]] = []
-        try:
-            processes.extend(subprocess.Popen(command(case), cwd=_REPO_ROOT) for case in active)
-            statuses: list[int | None] = [None] * len(processes)
-            while any(status is None for status in statuses):
-                statuses = [process.poll() for process in processes]
-                if any(status not in (None, 0) for status in statuses):
-                    raise RuntimeError(f"Parallel case group failed with exit codes {statuses}: {active}.")
-                time.sleep(0.2)
-            for process in processes:
-                process.wait()
-            for label, seed in active:
-                validate_completion(label, seed)
-        except BaseException:
-            for process in processes:
-                if process.poll() is None:
-                    process.terminate()
-            for process in processes:
-                process.wait()
-            raise
+    for label in plan.codecs:
+        for seed in plan.seeds:
+            case_dir = _case_dir(plan, label, seed)
+            completion = case_dir / "complete.json"
+            expected_identity = _complete_identity(identity, plan, label, seed)
+            if completion.exists():
+                records.read_completed_case(case_dir, expected_identity=expected_identity)
+                continue
+            assert not case_dir.exists(), (
+                f"Case has partial output and will not be implicitly recovered: {case_dir}."
+            )
+            subprocess.run((sys.executable, "-u", "-m", "Experiments.S_codec.run", str(plan_path.resolve()),
+                            "--case", label, "--seed", str(seed)), cwd=_REPO_ROOT, check=True)
+            records.read_completed_case(case_dir, expected_identity=expected_identity)
 
 
 def run_one_case(plan: RunPlan, label: str, seed: int) -> None:
@@ -367,35 +260,19 @@ def run_one_case(plan: RunPlan, label: str, seed: int) -> None:
     manifest_path = plan.output_root / "test_config.json"
     assert manifest_path.is_file(), f"Missing parent test_config.json: {manifest_path}."
     stored_identity = json.loads(manifest_path.read_text())["identity"]
-    assert label in plan.codecs and seed in plan.seeds, f"Unknown internal case: {label}/seed{seed}."
-    parsed = parse_configurable_name(plan.codecs[label], "round codec")
-    options = parsed.options
-    history_size = int(options.get("encoder_history", 0))
-    needs_raw_history = history_size > 0 and parsed.name != "T"
+    setup = load_setup(plan.setup_root, plan.fit_device)
     trace_identity, setup_identity = _setup_identity(plan)
-    with TemporaryDirectory(prefix="s_codec_encoder_history_") if needs_raw_history else nullcontext(None) as temporary:
-        raw_history = None
-        if temporary is not None:
-            manifest = setup_identity["manifest"]
-            checkpoint_path = plan.setup_root / manifest["client_checkpoints"][0]
-            checkpoint_payload = torch.load(checkpoint_path, map_location="cpu", weights_only=True, mmap=True)
-            raw_history = RawEncoderHistory(
-                Path(temporary), capacity=history_size, vector_size=checkpoint_payload["vector_size"],
-                client_ids=tuple(plan.client_ids),
-            )
-            del checkpoint_payload
-        setup = load_setup(plan.setup_root, plan.fit_device, raw_history=raw_history)
-        if parsed.name == "T":
-            assert plan.t_setup_root is not None
-            t_manifest = setup_identity["t_manifest"]
-            assert t_manifest["trace"] == setup.trace.identity(), "T setup FL trajectory differs from O setup."
-            assert len(t_manifest["client_checkpoints"]) == 30
-            setup.parents = {client: load_codec(plan.t_setup_root / path, setup.manager.get_slices())
-                             for client, path in enumerate(t_manifest["client_checkpoints"])}
-        identity = _experiment_identity(plan, trace_identity, setup_identity)
-        mismatched = records.identity_mismatches(identity, stored_identity)
-        assert not mismatched, f"Experiment identity changed before case {label}/seed{seed}: {mismatched}."
-        _run_case(plan, label, seed, identity, setup)
+    if plan.t_setup_root is not None:
+        t_manifest = setup_identity["t_manifest"]
+        assert t_manifest["trace"] == setup.trace.identity(), "T setup FL trajectory differs from O setup."
+        assert len(t_manifest["client_checkpoints"]) == 30
+        setup.parents = {client: load_codec(plan.t_setup_root / path, setup.manager.get_slices())
+                         for client, path in enumerate(t_manifest["client_checkpoints"])}
+    identity = _experiment_identity(plan, trace_identity, setup_identity)
+    mismatched = records.identity_mismatches(identity, stored_identity)
+    assert not mismatched, f"Experiment identity changed before case {label}/seed{seed}: {mismatched}."
+    assert label in plan.codecs and seed in plan.seeds, f"Unknown internal case: {label}/seed{seed}."
+    _run_case(plan, label, seed, identity, setup)
 
 
 def main() -> None:

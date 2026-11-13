@@ -419,7 +419,6 @@ def new_rnn_model(
     layers: int,
     shared_heads: bool = True,
     numerical_policy: NumericalPolicy | None = None,
-    encoder_input_dim: int = 1,
 ) -> EncoderDecoderLayeredRNN:
     """Create the RNN network shared by the WZ quantizer and the conditional prior model."""
     return EncoderDecoderLayeredRNN(
@@ -433,7 +432,6 @@ def new_rnn_model(
         shared_encoder=shared_heads,
         shared_decoder=shared_heads,
         numerical_policy=numerical_policy,
-        encoder_input_dim=encoder_input_dim,
     )
 
 
@@ -695,10 +693,6 @@ class WZcfgQuant(BaseModel):
     prior_train_repeats: int = 3
     max_training_attempts: int = Field(default=8, ge=1, strict=True)
     prior_retrain_epochs: int = Field(default=30, ge=1, strict=True)
-    encoder_history: int = Field(default=0, ge=0, strict=True)
-    heldout_rd_samples: int = Field(default=0, ge=0, strict=True)
-    heldout_rd_every: int = Field(default=5, ge=1, strict=True)
-    heldout_rd_rate_weight: float = Field(default=5.0, ge=0, allow_inf_nan=False)
 
     training_progress_bar: bool = False
     training_log_every_epochs: int | None = None
@@ -757,7 +751,6 @@ class WZQuantizerCancer:
             hidden_dim=self.hidden_dim,
             layers=self.layers,
             numerical_policy=self.c_cfg.numerical_policy,
-            encoder_input_dim=1 + self.encoder_history,
         )
 
     def __init__(
@@ -772,7 +765,6 @@ class WZQuantizerCancer:
             "si_size=0 requires marginal_loss=True; no-SI quantizers must be explicit.")
 
         self.side_info_size: int = max(si_size, 1)
-        self.encoder_history_values: tuple[torch.Tensor, ...] = ()
 
         self.coding_model: EncoderDecoderLayeredRNN = self._new_coding_model(self.side_info_size)
 
@@ -793,7 +785,6 @@ class WZQuantizerCancer:
         self.selection_metric: Callable[[EncoderDecoderLayeredRNN, int], float] | None = None
         # Set while stacking, whenever the caller weights the stacked problems unevenly.
         self.training_index_sampler: Callable[[int], torch.Tensor] | None = None
-        self.heldout_rd_num_planes: int | None = None
 
     def load_warm_start_state(self, state: Mapping[str, torch.Tensor]) -> None:
         """Load one prior-round parent state for warm retraining."""
@@ -832,19 +823,18 @@ class WZQuantizerCancer:
         side_info: SideInfoMatrix | _SideInfoRows | torch.Tensor,
     ) -> str:
         """Summarize hard-code stage distortion and cumulative rate on a fixed training sample."""
-        model_x = training_inputs[0][:10_000]
-        target = model_x[:, :1]
-        y = side_info[:target.shape[0]]
-        bins, codes = model.encode(model_x)
+        x = training_inputs[0][:10_000]
+        y = side_info[:x.shape[0]]
+        bins, codes = model.encode(x)
         reconstructions = model.decode(codes, y)
         priors = model.get_priors(codes, y)
-        sample_indices = torch.arange(target.shape[0], device=target.device)
+        sample_indices = torch.arange(x.shape[0], device=x.device)
         plane_rates = [
             -torch.log2(prior[sample_indices, symbols] + 1e-12).mean().item()
             for prior, symbols in zip(priors, bins, strict=True)
         ]
         return (
-            f"hard_mse={[round(F.mse_loss(reconstruction, target).item(), 6) for reconstruction in reconstructions]}, "
+            f"hard_mse={[round(F.mse_loss(reconstruction, x).item(), 6) for reconstruction in reconstructions]}, "
             f"cumulative_rate={[round(float(rate), 4) for rate in np.cumsum(plane_rates)]}"
         )
 
@@ -862,14 +852,12 @@ class WZQuantizerCancer:
     ) -> torch.Tensor:
         """Compute the stage-averaged reconstruction-plus-rate loss for one training batch."""
         x_batch, = training_input
-        target = x_batch[:, :1]
         if c_cfg.source_perturbation != "none":
             perturbation = torch.randn(
-                target.shape, device=target.device, dtype=target.dtype, generator=perturb_generator
-            ) * (1e-5 * target.abs().mean())
+                x_batch.shape, device=x_batch.device, dtype=x_batch.dtype, generator=perturb_generator
+            ) * (1e-5 * x_batch.abs().mean())
             if c_cfg.source_perturbation == "add":
-                x_batch = torch.cat((target + perturbation, x_batch[:, 1:]), dim=1)
-                target = x_batch[:, :1]
+                x_batch = x_batch + perturbation
         progress = epoch / c_cfg.train_epochs
         tau = c_cfg.tau * np.exp(progress * np.log(0.1 / c_cfg.tau))
         if force_prior_softmax:
@@ -883,7 +871,7 @@ class WZQuantizerCancer:
         for plane in range(model.num_planes):
             distortion = _sample_mean(
                 F.mse_loss(
-                    reconstructions[plane], target, reduction="none"
+                    reconstructions[plane], x_batch, reduction="none"
                 ).flatten(start_dim=1).mean(dim=1),
                 sample_weights,
             )
@@ -923,167 +911,17 @@ class WZQuantizerCancer:
             self.set_side_information(si_raw_list)
 
         x_prep, metadata = self.preprocess_x(x_raw)
-        side_info = self.normalize_side_info_tensor(metadata, self.side_info_list_used or [])
-        if not self.heldout_rd_samples:
-            x_prep, side_info = self._stack_training_pairs(
-                x_prep, side_info, extra_pairs, problem_weights)
-            self._fit_prepared(x_prep, side_info)
-            return
-
-        assert not extra_pairs and problem_weights is None, (
-            "Heldout RD selection supports only the coded target and its aligned decoder side information.")
-        assert self.selection_metric is None, "Heldout RD selection cannot replace an existing selection_metric."
-        assert self.training_index_sampler is None, "Heldout RD selection cannot replace an existing training_index_sampler."
-        assert not hasattr(self, "training_sample_size"), (
-            "Heldout RD selection does not support sample-oracle fits that resample rows inside _fit_prepared.")
-        assert self.vector_size == x_prep.shape[0], "Heldout RD selection requires one fit row per source coordinate."
-
-        row_count = x_prep.shape[0]
-        heldout_count = self.heldout_rd_samples
-        assert heldout_count < row_count, (
-            f"heldout_rd_samples={heldout_count} must be smaller than the {row_count} fit rows.")
-        split_generator = torch.Generator().manual_seed(0)
-        heldout_indices = torch.randperm(row_count, generator=split_generator)[:heldout_count].sort().values
-        training_indices = torch.ones(row_count, dtype=torch.bool)
-        training_indices[heldout_indices] = False
-        training_indices = training_indices.nonzero(as_tuple=True)[0].to(x_prep.device)
-        heldout_indices_device = heldout_indices.to(x_prep.device)
-
-        raw_target = x_raw.detach().reshape(-1)[heldout_indices.to(x_raw.device)].to("cpu", torch.float32).clone()
-        layer_factors = torch.empty((heldout_count, 2), dtype=torch.float32)
-        factor_coverage = torch.zeros(heldout_count, dtype=torch.bool)
-        for value_slice, factors in zip(self.norm_slices, metadata.norm_factors, strict=True):
-            slice_start, slice_stop, _ = value_slice.indices(row_count)
-            selected = (heldout_indices >= slice_start) & (heldout_indices < slice_stop)
-            layer_factors[selected] = factors.to(torch.float32).cpu()
-            factor_coverage |= selected
-        assert factor_coverage.all(), "Normalization slices must cover every heldout coordinate."
-        outlier_signs = torch.zeros(heldout_count, dtype=torch.float32)
-        if metadata.outliers.positions:
-            outlier_positions = np.concatenate([
-                chunk.astype(np.int64) + chunk_start
-                for chunk, chunk_start in zip(
-                    metadata.outliers.positions,
-                    range(0, row_count, OUTLIER_CHUNK),
-                    strict=True,
-                )
-            ])
-            offsets = np.searchsorted(outlier_positions, heldout_indices.numpy())
-            found = offsets < outlier_positions.size
-            found[found] &= outlier_positions[offsets[found]] == heldout_indices.numpy()[found]
-            outlier_signs[torch.from_numpy(found)] = torch.from_numpy(
-                metadata.outliers.signs[offsets[found]].astype(np.float32) * 2 - 1
-            )
-
-        validation_inputs = self._fit_training_inputs(x_prep)[0][heldout_indices_device]
-        side_info_device = side_info.device
-        validation_side_info = select_si_rows(side_info, heldout_indices_device.to(side_info_device))
-        training_config = self.training_config()
-
-        def sample_training_rows(count: int) -> torch.Tensor:
-            draws = torch.randint(training_indices.numel(), (count,), device=training_indices.device)
-            return training_indices[draws]
-
-        def score_validation(model: EncoderDecoderLayeredRNN, epoch: int) -> float:
-            if epoch >= 0 and (epoch + 1) % self.heldout_rd_every and epoch + 1 != training_config.train_epochs:
-                return float("inf")
-            return self._heldout_rd_score(
-                model, validation_inputs, validation_side_info, raw_target, layer_factors,
-                outlier_signs, metadata.outliers.scale, self.heldout_rd_rate_weight,
-            )
-
-        self.selection_metric = score_validation
-        self.training_index_sampler = sample_training_rows
-        try:
-            self._fit_prepared(x_prep, side_info)
-        finally:
-            self.selection_metric = None
-            self.training_index_sampler = None
-        assert self.training_provenance is not None
-        self.training_provenance["heldout_rd"] = {
-            "samples": heldout_count,
-            "every_epochs": self.heldout_rd_every,
-            "rate_weight": self.heldout_rd_rate_weight,
-            "split_seed": 0,
-            "selected_epoch": self.fit_selection_epoch,
-            "selected_score": self.fit_selection_score,
-            "criterion": "mean_stage_raw_wmape_percent + rate_weight * final_cumulative_native_prior_bits_per_float",
-            "side_information": "decoder_native",
-            "normalization": "shared_codec_full_target_metadata",
-        }
-
-    def _heldout_rd_score(
-        self,
-        model: EncoderDecoderLayeredRNN,
-        inputs: torch.Tensor,
-        side_info: SideInfoMatrix | _SideInfoRows | torch.Tensor,
-        raw_target: torch.Tensor,
-        layer_factors: torch.Tensor,
-        outlier_signs: torch.Tensor,
-        outlier_scale: float | None,
-        rate_weight: float,
-    ) -> float:
-        """Score hard native-prior RD on heldout coded rows without using training targets."""
-        device = next(model.parameters()).device
-        original_planes = model.num_planes
-        planes = min(original_planes, self.heldout_rd_num_planes or original_planes)
-        assert planes > 0
-        stage_error = torch.zeros(planes, dtype=torch.float64)
-        rate_sums = torch.zeros(planes, dtype=torch.float64)
-        target_cpu = raw_target.to("cpu", torch.float64)
-        denominator = target_cpu.abs().sum()
-        if not torch.isfinite(denominator) or denominator <= 0:
-            return float("inf")
-
-        model.num_planes = planes
-        try:
-            with torch.inference_mode():
-                batch_size = min(8192, inputs.shape[0])
-                for start in range(0, inputs.shape[0], batch_size):
-                    stop = min(start + batch_size, inputs.shape[0])
-                    x_batch = inputs[start:stop].to(device)
-                    y_batch = side_info[start:stop].to(device)
-                    bins, _ = model.encode(x_batch)
-                    hard_codes = [F.one_hot(symbols.long(), model.bins_per_plane).float() for symbols in bins]
-                    normalized_recons = model.decode(hard_codes, y_batch)
-                    priors = model.get_priors(hard_codes, y_batch, force_softmax=True)
-                    symbols = torch.stack(bins, dim=0)
-                    row_ids = torch.arange(stop - start, device=device)
-                    for plane, (reconstruction, prior) in enumerate(zip(normalized_recons, priors, strict=True)):
-                        probabilities = prior[row_ids, symbols[plane]]
-                        if not torch.isfinite(probabilities).all() or (probabilities <= 0).any():
-                            return float("inf")
-                        rate_sums[plane] += -torch.log2(probabilities.to(torch.float64)).sum().cpu()
-
-                        raw_reconstruction = reconstruction[:, 0].to(torch.float64)
-                        selected_signs = outlier_signs[start:stop].to(device, torch.float64)
-                        outliers = selected_signs != 0
-                        if outliers.any():
-                            assert self.outlier_threshold is not None and outlier_scale is not None
-                            raw_reconstruction[outliers] = (
-                                raw_reconstruction[outliers].abs() * float(outlier_scale) + self.outlier_threshold
-                            ) * selected_signs[outliers]
-                        factors = layer_factors[start:stop].to(device, torch.float64)
-                        raw_reconstruction = raw_reconstruction * factors[:, 0] + factors[:, 1]
-                        target = target_cpu[start:stop].to(device)
-                        stage_error[plane] += (raw_reconstruction - target).abs().sum().cpu()
-        finally:
-            model.num_planes = original_planes
-
-        wmape = stage_error / denominator * 100
-        if not torch.isfinite(wmape).all() or not torch.isfinite(rate_sums).all():
-            return float("inf")
-        if planes > 1 and not (wmape[1:] < wmape[:-1]).all():
-            return float("inf")
-        cumulative_rate = rate_sums.cumsum(0) / raw_target.numel()
-        return float(wmape.mean() + rate_weight * cumulative_rate[-1])
+        x_prep, side_info = self._stack_training_pairs(
+            x_prep, self.normalize_side_info_tensor(metadata, self.side_info_list_used or []),
+            extra_pairs, problem_weights)
+        self._fit_prepared(x_prep, side_info)
 
     def _fit_prepared(
         self, x_prep: torch.Tensor, side_info: SideInfoMatrix | _SideInfoRows | torch.Tensor
     ) -> None:
         """Fit the coding model to normalized rows and record its own training rate estimate."""
         assert self.vector_size is not None
-        wmspe_denom = (x_prep[:, :1].float().square().mean().item() / 2) + 1e-8
+        wmspe_denom = (x_prep.float().square().mean().item() / 2) + 1e-8
         self.coding_model = self._train_finite_candidate_and_retrieve_best(x_prep, side_info, wmspe_denom)
 
         self.training_provenance = self.c_cfg.numerical_policy.runtime(
@@ -1144,8 +982,6 @@ class WZQuantizerCancer:
             f"{len(extra_pairs)} extra ones.")
         if not extra_pairs:
             return x_prep, side_info
-        assert self.encoder_history == 0, (
-            "extra_pairs cannot be stacked when encoder_history is enabled because their raw history is unaligned.")
 
         rows = x_prep.shape[0]
         # Dense, unlike every other side-information consumer: the hook that reaches here is
@@ -1378,32 +1214,7 @@ class WZQuantizerCancer:
             x_prep, outliers = outlier_metadata(x_prep, self.outlier_threshold)
 
         metadata = PreprocessMetadata(torch.tensor(norm_factors, dtype=torch.float32), outliers)
-        target = x_prep.to(self.device).unsqueeze(1).to(torch.float32).contiguous()
-        if not self.encoder_history:
-            return target, metadata
-
-        assert len(self.encoder_history_values) == self.encoder_history, (
-            f"encoder_history={self.encoder_history} requires exactly {self.encoder_history} raw history vectors; "
-            f"received {len(self.encoder_history_values)}.")
-        assert all(value.ndim == 1 and value.numel() == self.vector_size for value in self.encoder_history_values), (
-            f"Every encoder history vector must be one-dimensional with {self.vector_size} rows.")
-        prepared = torch.empty((self.vector_size, 1 + self.encoder_history), device=self.device, dtype=torch.float32)
-        prepared[:, :1] = target
-        for history_index, history in enumerate(self.encoder_history_values, start=1):
-            assert history.device.type == "cpu", "Encoder history vectors must be supplied on CPU."
-            column = prepared[:, history_index]
-            for start in range(0, self.vector_size, _CHUNK_ELEMENTS):
-                stop = min(start + _CHUNK_ELEMENTS, self.vector_size)
-                raw_chunk = history[start:stop]
-                normalized = raw_chunk.to(torch.float32).clone()
-                for (scale, center), vector_slice in zip(norm_factors, self.norm_slices, strict=True):
-                    left, right = max(start, vector_slice.start), min(stop, vector_slice.stop)
-                    if left < right:
-                        normalized[left - start:right - start] = (
-                            raw_chunk[left - start:right - start].to(torch.float32) - center
-                        ) / scale
-                column[start:stop] = normalized.to(device=self.device, dtype=torch.float32)
-        return prepared.contiguous(), metadata
+        return x_prep.to(self.device).unsqueeze(1).to(torch.float32).contiguous(), metadata
 
     def postprocess(self, recons_raw: torch.Tensor, metadata: PreprocessMetadata) -> torch.Tensor:
         """Invert outlier handling and per-slice normalization."""
