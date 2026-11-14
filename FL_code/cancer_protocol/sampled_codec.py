@@ -848,17 +848,26 @@ class _SampleFitRoundCodec(Oracle_RoundCodec):
             indices = self.quantizer.sample_indices
             assert indices is not None and self._ordinary_mask is not None
             assert record.oracle_full_si_prior_stage_rates is not None
-            rates = [0.0] * self.c_cfg.num_planes
+            assert record.oracle_full_si_capped_prior_stage_rates is not None
+            rates, capped = [0.0] * self.c_cfg.num_planes, [0.0] * self.c_cfg.num_planes
             if self._ordinary_mask.any():
                 oracle = self.prior_evaluations(metadata)[Access.SERVER_ONLY]
+                sampled = bins[:, indices]
                 prior = PriorCalculator.compute_prior_from_network(
-                    oracle.model, bins[:, indices], select_si_rows(oracle.side_information, indices))
-                removed = PriorCalculator.compute_code_lengths(prior, bins[:, indices], self.c_cfg.num_planes).sum(dim=1)
+                    oracle.model, sampled, select_si_rows(oracle.side_information, indices))
+                marginal = PriorCalculator.compute_marginal_prior(bins, self.c_cfg.bins_per_plane, self.c_cfg.num_planes)
+                removed = PriorCalculator.compute_code_lengths(prior, sampled, self.c_cfg.num_planes).sum(dim=1)
+                removed_capped = PriorCalculator.compute_capped_code_lengths(
+                    prior, marginal[:, :sampled.shape[1]], sampled, self.c_cfg.num_planes).sum(dim=1)
                 rates = [rate - float(bits) / delta_vec.numel()
                          for rate, bits in zip(record.oracle_full_si_prior_stage_rates, removed, strict=True)]
+                capped = [rate - float(bits) / delta_vec.numel()
+                          for rate, bits in zip(record.oracle_full_si_capped_prior_stage_rates, removed_capped, strict=True)]
             rates[0] += self._sample_payload_rate(delta_vec.numel())
+            capped[0] += self._sample_payload_rate(delta_vec.numel())
             record.oracle_full_si_prior_rate = sum(rates)
             record.oracle_full_si_prior_stage_rates = rates
+            record.oracle_full_si_capped_prior_stage_rates = capped
         self._account_sample_priors(delta_vec, payload, record)
         fields = self._sample_fields or self._empty_sample_fields()
         if self._sample_payload is not None:

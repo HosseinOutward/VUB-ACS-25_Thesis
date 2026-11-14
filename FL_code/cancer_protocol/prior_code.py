@@ -58,6 +58,15 @@ class PriorCalculator:
         return sum(PriorCalculator.compute_plane_rates(prior, bins, num_planes))
 
     @staticmethod
+    def compute_capped_code_lengths(
+        prior: torch.Tensor, marginal: torch.Tensor, bins: torch.Tensor, num_planes: int,
+    ) -> torch.Tensor:
+        """Cap each element's prior code length at its code length under the empirical marginal (raw symbols)."""
+        return torch.minimum(
+            PriorCalculator.compute_code_lengths(prior, bins, num_planes),
+            PriorCalculator.compute_code_lengths(marginal, bins, num_planes))
+
+    @staticmethod
     def compute_marginal_prior(bins_vec: torch.Tensor, bins_per_plane: int, num_planes: int) -> torch.Tensor:
         """Estimate one empirical marginal prior per plane and broadcast it over positions."""
         probs = torch.stack([
