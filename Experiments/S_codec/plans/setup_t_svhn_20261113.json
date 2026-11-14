@@ -1,0 +1,7 @@
+{
+  "name": "s-codec-t-setup-svhn-20261113",
+  "output_root": "../../../_/data/s_codec/setup_t_svhn_20261113",
+  "setup_root": "../../../_/data/s_codec/setup_svhn_20261113",
+  "fit_device": "cuda:0",
+  "seed": 43
+}
