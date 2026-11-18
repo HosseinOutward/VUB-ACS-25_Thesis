@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
+import math
 from typing import TYPE_CHECKING
 
 import numpy as np
@@ -29,6 +30,18 @@ class PriorTrainingResult:
     deployed_parent: int
     selection_epoch: int | None = None
     selection_score: float | None = None
+
+
+def excess_rate_penalty(prior_prob: torch.Tensor, c_cfg: WZcfgQuant, progress: float) -> torch.Tensor:
+    """Weighted squared excess, in bits, of each symbol's code length over the raw symbol rate ``log2 K``.
+
+    It stops a confidently wrong prior from charging far more than sending the raw symbol (frozen-round
+    blow-ups). The weight ramps linearly from zero over the first ``prior_excess_ramp`` fraction of
+    training so the loss is first shaped without it; a zero ramp applies it from the start.
+    """
+    excess_bits = (-torch.log2(prior_prob + 1e-12) - math.log2(c_cfg.bins_per_plane)).clamp(min=0)
+    ramp = min(1.0, progress / c_cfg.prior_excess_ramp) if c_cfg.prior_excess_ramp else 1.0
+    return c_cfg.prior_excess_weight * ramp * excess_bits.square()
 
 
 class PriorCalculator:
@@ -120,12 +133,16 @@ class PriorCalculator:
             tau=tau,
             force_softmax=c_cfg.prior_probabilities == "categorical",
         )
+        symbol_probs = [
+            prior.gather(1, plane_bins.long()[:, None]).squeeze(1)
+            for plane_bins, prior in zip(bins, priors, strict=True)
+        ]
         stage_mean = torch.stack([
             _sample_mean(
-                -torch.log(prior.gather(1, plane_bins.long()[:, None]).squeeze(1) + 1e-12),
+                -torch.log(prob + 1e-12) + excess_rate_penalty(prob, c_cfg, epoch / c_cfg.train_epochs),
                 sample_weights,
             )
-            for plane_bins, prior in zip(bins, priors, strict=True)
+            for prob in symbol_probs
         ]).sum()
         return stage_mean / c_cfg.num_planes
 
