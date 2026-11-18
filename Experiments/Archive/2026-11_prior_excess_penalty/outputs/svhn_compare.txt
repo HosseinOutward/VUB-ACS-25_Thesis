@@ -1,0 +1,121 @@
+
+######## clients [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] (excluded []) seeds [43, 44]
+
+=== trained r10, seed 43
+  w0     quantizer prior 0.548/0.768/1.040 | full-SI prior 0.367/0.534/0.780 | full-SI rANS 0.372/0.540/0.787 | WMAPE dB -3.76/-6.05/-9.13
+  exp0.05 quantizer prior 0.437/0.631/0.833 | full-SI prior 0.348/0.522/0.712 | full-SI rANS 0.353/0.527/0.717 | WMAPE dB -3.46/-5.71/-7.68
+  exp0.2 quantizer prior 0.572/0.743/0.991 | full-SI prior 0.376/0.534/0.789 | full-SI rANS 0.381/0.540/0.796 | WMAPE dB -3.62/-5.50/-8.35
+  sq0.05 quantizer prior 0.510/0.712/0.950 | full-SI prior 0.353/0.545/0.772 | full-SI rANS 0.358/0.551/0.779 | WMAPE dB -3.63/-6.24/-8.99
+  sq0.2  quantizer prior 0.366/0.536/0.746 | full-SI prior 0.352/0.521/0.728 | full-SI rANS 0.357/0.527/0.735 | WMAPE dB -3.59/-5.87/-8.34
+  full-SI rANS gap % (row vs column, negative favors row):      w0  exp0.05   exp0.2   sq0.05    sq0.2
+      w0       —    -3.60    -8.03    +0.42    -0.59
+  exp0.05   +3.73        —    -4.37    +4.41    +3.27
+  exp0.2   +8.73    +4.57        —    +9.29    +8.05
+  sq0.05   -0.42    -4.23    -8.50        —    -1.13
+   sq0.2   +0.59    -3.17    -7.45    +1.15        —
+
+=== trained r10, seed 44
+  w0     quantizer prior 0.400/0.575/0.802 | full-SI prior 0.365/0.522/0.730 | full-SI rANS 0.370/0.528/0.736 | WMAPE dB -3.71/-5.86/-8.62
+  exp0.05 quantizer prior 0.448/0.612/0.850 | full-SI prior 0.378/0.532/0.802 | full-SI rANS 0.383/0.537/0.808 | WMAPE dB -3.60/-5.52/-8.27
+  exp0.2 quantizer prior 0.549/0.736/0.942 | full-SI prior 0.385/0.598/0.793 | full-SI rANS 0.390/0.602/0.798 | WMAPE dB -3.57/-5.74/-8.11
+  sq0.05 quantizer prior 0.476/0.613/0.871 | full-SI prior 0.362/0.489/0.740 | full-SI rANS 0.367/0.494/0.746 | WMAPE dB -3.70/-5.49/-8.75
+  sq0.2  quantizer prior 0.376/0.545/0.790 | full-SI prior 0.359/0.528/0.770 | full-SI rANS 0.365/0.535/0.777 | WMAPE dB -3.68/-5.88/-8.93
+  full-SI rANS gap % (row vs column, negative favors row):      w0  exp0.05   exp0.2   sq0.05    sq0.2
+      w0       —    -8.74   -12.59    +0.60    -1.13
+  exp0.05   +9.58        —    -4.36   +10.29    +8.44
+  exp0.2  +14.41    +4.56        —   +15.17   +13.25
+  sq0.05   -0.60    -9.33   -13.17        —    -1.73
+   sq0.2   +1.14    -7.78   -11.70    +1.76        —
+
+=== trained r10, pooled
+  w0     quantizer prior 0.474/0.672/0.921 | full-SI prior 0.366/0.528/0.755 | full-SI rANS 0.371/0.534/0.761 | WMAPE dB -3.73/-5.96/-8.87
+  exp0.05 quantizer prior 0.442/0.621/0.841 | full-SI prior 0.363/0.527/0.757 | full-SI rANS 0.368/0.532/0.763 | WMAPE dB -3.53/-5.61/-7.97
+  exp0.2 quantizer prior 0.560/0.739/0.967 | full-SI prior 0.380/0.566/0.791 | full-SI rANS 0.386/0.571/0.797 | WMAPE dB -3.59/-5.62/-8.23
+  sq0.05 quantizer prior 0.493/0.663/0.910 | full-SI prior 0.357/0.517/0.756 | full-SI rANS 0.363/0.523/0.763 | WMAPE dB -3.67/-5.86/-8.87
+  sq0.2  quantizer prior 0.371/0.540/0.768 | full-SI prior 0.355/0.525/0.749 | full-SI rANS 0.361/0.531/0.756 | WMAPE dB -3.63/-5.87/-8.63
+  full-SI rANS gap % (row vs column, negative favors row):      w0  exp0.05   exp0.2   sq0.05    sq0.2
+      w0       —    -6.21   -10.34    +0.43    -0.84
+  exp0.05   +6.62        —    -4.35    +7.18    +5.87
+  exp0.2  +11.53    +4.55        —   +12.08   +10.67
+  sq0.05   -0.43    -6.70   -10.78        —    -1.28
+   sq0.2   +0.84    -5.55    -9.64    +1.30        —
+
+=== frozen r11-13, seed 43
+  w0     quantizer prior 0.548/0.777/1.054 | full-SI prior 0.372/0.552/0.800 | full-SI rANS 0.378/0.558/0.807 | WMAPE dB -3.27/-5.70/-8.82
+  exp0.05 quantizer prior 0.438/0.630/0.834 | full-SI prior 0.351/0.523/0.712 | full-SI rANS 0.356/0.529/0.717 | WMAPE dB -2.95/-5.22/-7.26
+  exp0.2 quantizer prior 0.572/0.747/0.999 | full-SI prior 0.377/0.540/0.797 | full-SI rANS 0.382/0.546/0.803 | WMAPE dB -3.10/-5.13/-8.01
+  sq0.05 quantizer prior 0.512/0.723/0.970 | full-SI prior 0.357/0.559/0.792 | full-SI rANS 0.363/0.565/0.798 | WMAPE dB -3.15/-5.86/-8.63
+  sq0.2  quantizer prior 0.371/0.548/0.760 | full-SI prior 0.356/0.535/0.745 | full-SI rANS 0.362/0.541/0.751 | WMAPE dB -3.11/-5.50/-8.00
+  full-SI rANS gap % (row vs column, negative favors row):      w0  exp0.05   exp0.2   sq0.05    sq0.2
+      w0       —    -2.48    -6.40    +0.37    -0.11
+  exp0.05   +2.54        —    -3.74    +3.36    +2.68
+  exp0.2   +6.84    +3.89        —    +7.44    +6.70
+  sq0.05   -0.37    -3.25    -6.93        —    -0.68
+   sq0.2   +0.11    -2.61    -6.28    +0.69        —
+
+=== frozen r11-13, seed 44
+  w0     quantizer prior 0.406/0.595/0.825 | full-SI prior 0.370/0.541/0.750 | full-SI rANS 0.376/0.546/0.757 | WMAPE dB -3.22/-5.50/-8.27
+  exp0.05 quantizer prior 0.450/0.616/0.857 | full-SI prior 0.383/0.539/0.810 | full-SI rANS 0.388/0.545/0.816 | WMAPE dB -3.06/-5.16/-7.92
+  exp0.2 quantizer prior 0.544/0.737/0.945 | full-SI prior 0.399/0.613/0.811 | full-SI rANS 0.405/0.617/0.816 | WMAPE dB -3.05/-5.33/-7.73
+  sq0.05 quantizer prior 0.480/0.625/0.889 | full-SI prior 0.368/0.501/0.759 | full-SI rANS 0.373/0.507/0.765 | WMAPE dB -3.19/-5.12/-8.42
+  sq0.2  quantizer prior 0.379/0.556/0.809 | full-SI prior 0.363/0.541/0.787 | full-SI rANS 0.369/0.547/0.794 | WMAPE dB -3.23/-5.52/-8.58
+  full-SI rANS gap % (row vs column, negative favors row):      w0  exp0.05   exp0.2   sq0.05    sq0.2
+      w0       —    -7.07   -12.63    +1.20    -0.21
+  exp0.05   +7.61        —    -6.14    +8.96    +7.53
+  exp0.2  +14.45    +6.54        —   +15.92   +14.45
+  sq0.05   -1.18    -8.22   -13.73        —    -1.41
+   sq0.2   +0.21    -7.00   -12.62    +1.43        —
+
+=== frozen r11-13, pooled
+  w0     quantizer prior 0.477/0.686/0.939 | full-SI prior 0.371/0.547/0.775 | full-SI rANS 0.377/0.552/0.782 | WMAPE dB -3.24/-5.60/-8.54
+  exp0.05 quantizer prior 0.444/0.623/0.846 | full-SI prior 0.367/0.531/0.761 | full-SI rANS 0.372/0.537/0.767 | WMAPE dB -3.01/-5.19/-7.58
+  exp0.2 quantizer prior 0.558/0.742/0.972 | full-SI prior 0.388/0.576/0.804 | full-SI rANS 0.393/0.581/0.809 | WMAPE dB -3.07/-5.23/-7.87
+  sq0.05 quantizer prior 0.496/0.674/0.929 | full-SI prior 0.363/0.530/0.776 | full-SI rANS 0.368/0.536/0.782 | WMAPE dB -3.17/-5.48/-8.52
+  sq0.2  quantizer prior 0.375/0.552/0.784 | full-SI prior 0.360/0.538/0.766 | full-SI rANS 0.365/0.544/0.772 | WMAPE dB -3.17/-5.51/-8.28
+  full-SI rANS gap % (row vs column, negative favors row):      w0  exp0.05   exp0.2   sq0.05    sq0.2
+      w0       —    -4.81    -9.59    +0.69    -0.16
+  exp0.05   +5.05        —    -4.97    +5.98    +5.14
+  exp0.2  +10.60    +5.23        —   +11.50   +10.58
+  sq0.05   -0.68    -5.64   -10.32        —    -0.88
+   sq0.2   +0.16    -4.89    -9.57    +0.89        —
+
+=== window r10-13, seed 43
+  w0     quantizer prior 0.548/0.775/1.050 | full-SI prior 0.371/0.548/0.795 | full-SI rANS 0.376/0.554/0.802 | WMAPE dB -3.39/-5.79/-8.90
+  exp0.05 quantizer prior 0.438/0.630/0.834 | full-SI prior 0.350/0.523/0.712 | full-SI rANS 0.355/0.529/0.717 | WMAPE dB -3.08/-5.34/-7.36
+  exp0.2 quantizer prior 0.572/0.746/0.997 | full-SI prior 0.377/0.538/0.795 | full-SI rANS 0.382/0.544/0.801 | WMAPE dB -3.22/-5.22/-8.09
+  sq0.05 quantizer prior 0.512/0.720/0.965 | full-SI prior 0.356/0.555/0.787 | full-SI rANS 0.362/0.561/0.794 | WMAPE dB -3.27/-5.95/-8.72
+  sq0.2  quantizer prior 0.370/0.545/0.756 | full-SI prior 0.355/0.531/0.741 | full-SI rANS 0.361/0.538/0.747 | WMAPE dB -3.23/-5.59/-8.08
+  full-SI rANS gap % (row vs column, negative favors row):      w0  exp0.05   exp0.2   sq0.05    sq0.2
+      w0       —    -2.77    -6.81    +0.38    -0.23
+  exp0.05   +2.85        —    -3.89    +3.63    +2.84
+  exp0.2   +7.30    +4.04        —    +7.89    +7.03
+  sq0.05   -0.38    -3.50    -7.32        —    -0.79
+   sq0.2   +0.23    -2.76    -6.57    +0.80        —
+
+=== window r10-13, seed 44
+  w0     quantizer prior 0.405/0.590/0.819 | full-SI prior 0.369/0.536/0.745 | full-SI rANS 0.374/0.542/0.751 | WMAPE dB -3.34/-5.59/-8.35
+  exp0.05 quantizer prior 0.449/0.615/0.855 | full-SI prior 0.381/0.538/0.808 | full-SI rANS 0.387/0.543/0.814 | WMAPE dB -3.19/-5.25/-8.01
+  exp0.2 quantizer prior 0.545/0.737/0.944 | full-SI prior 0.396/0.609/0.807 | full-SI rANS 0.401/0.613/0.811 | WMAPE dB -3.18/-5.43/-7.82
+  sq0.05 quantizer prior 0.479/0.622/0.885 | full-SI prior 0.366/0.498/0.754 | full-SI rANS 0.372/0.504/0.760 | WMAPE dB -3.31/-5.21/-8.50
+  sq0.2  quantizer prior 0.378/0.553/0.804 | full-SI prior 0.362/0.538/0.783 | full-SI rANS 0.368/0.544/0.789 | WMAPE dB -3.34/-5.61/-8.66
+  full-SI rANS gap % (row vs column, negative favors row):      w0  exp0.05   exp0.2   sq0.05    sq0.2
+      w0       —    -7.48   -12.62    +1.05    -0.43
+  exp0.05   +8.09        —    -5.71    +9.28    +7.75
+  exp0.2  +14.44    +6.05        —   +15.74   +14.16
+  sq0.05   -1.04    -8.50   -13.60        —    -1.49
+   sq0.2   +0.43    -7.19   -12.40    +1.51        —
+
+=== window r10-13, pooled
+  w0     quantizer prior 0.476/0.683/0.935 | full-SI prior 0.370/0.542/0.770 | full-SI rANS 0.375/0.548/0.777 | WMAPE dB -3.36/-5.69/-8.62
+  exp0.05 quantizer prior 0.444/0.622/0.845 | full-SI prior 0.366/0.530/0.760 | full-SI rANS 0.371/0.536/0.766 | WMAPE dB -3.13/-5.29/-7.68
+  exp0.2 quantizer prior 0.559/0.741/0.971 | full-SI prior 0.386/0.574/0.801 | full-SI rANS 0.391/0.579/0.806 | WMAPE dB -3.20/-5.32/-7.96
+  sq0.05 quantizer prior 0.495/0.671/0.925 | full-SI prior 0.361/0.527/0.771 | full-SI rANS 0.367/0.533/0.777 | WMAPE dB -3.29/-5.57/-8.61
+  sq0.2  quantizer prior 0.374/0.549/0.780 | full-SI prior 0.359/0.535/0.762 | full-SI rANS 0.364/0.541/0.768 | WMAPE dB -3.28/-5.60/-8.37
+  full-SI rANS gap % (row vs column, negative favors row):      w0  exp0.05   exp0.2   sq0.05    sq0.2
+      w0       —    -5.16    -9.77    +0.62    -0.33
+  exp0.05   +5.44        —    -4.82    +6.28    +5.33
+  exp0.2  +10.83    +5.06        —   +11.64   +10.60
+  sq0.05   -0.62    -5.91   -10.43        —    -0.98
+   sq0.2   +0.33    -5.06    -9.59    +0.99        —
+
+=== blow-ups: (method, seed, round, client, stage, field, bits) with stage increment > 1 bit

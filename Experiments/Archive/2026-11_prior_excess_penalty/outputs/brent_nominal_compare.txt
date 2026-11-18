@@ -1,0 +1,7 @@
+rate gap % vs brent_w0.0 (negative favors the run)
+  brent_w0.7             2b froze fine-  +10.7  2b froze quant  +10.5  2b train fine-  +10.8  2b train quant  +10.5  4b froze fine-   +4.9  4b froze quant   +8.2  4b train fine-   +4.9  4b train quant   +8.2
+blow-ups (stage rate above the raw symbol rate):
+  brent_w0.0             quantizer none | max element bits 26.6
+  brent_w0.0             native    none | max element bits 17.5
+  brent_w0.7             quantizer none | max element bits 10.5
+  brent_w0.7             native    none | max element bits 10.0

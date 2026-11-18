@@ -1,0 +1,100 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Prior excess penalty</title>
+<style>
+.viz-root{color-scheme:light;--surface-1:var(--background,#fcfcfb);--text-primary:var(--foreground,#0b0b0b);--text-secondary:var(--muted-foreground,#52514e);--text-muted:#7a7974;--grid:var(--border,#e6e5e1);--axis:var(--border,#bdbcb6);
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:var(--background,#1a1a19);--text-primary:var(--foreground,#f0efec);--text-secondary:var(--muted-foreground,#c3c2b7);--text-muted:#94938b;--grid:var(--border,#2e2e2c);--axis:var(--border,#55544f);
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-1:var(--background,#1a1a19);--text-primary:var(--foreground,#f0efec);--text-secondary:var(--muted-foreground,#c3c2b7);--text-muted:#94938b;--grid:var(--border,#2e2e2c);--axis:var(--border,#55544f);
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;}
+body{margin:0}
+.viz-root{color:var(--text-primary);font:13px/1.4 var(--font-sans,system-ui),sans-serif;padding:0}
+h2{font-size:16px;margin:4px 0 2px}.sub{color:var(--text-secondary);margin:0 0 10px;max-width:1000px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.panel{position:relative}
+.ptitle{font-weight:600;font-size:13px;margin:0 0 2px}.pnote{color:var(--text-secondary);font-size:12px;margin:0 0 4px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 12px;color:var(--text-secondary)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.sw{width:18px;height:3px;border-radius:2px;display:inline-block}
+svg text{fill:var(--text-secondary);font-size:11px}.grid line{stroke:var(--grid);stroke-opacity:.6}.axis{stroke:var(--axis)}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--axis);border-radius:6px;padding:6px 8px;font-size:12px;color:var(--text-primary);display:none;white-space:nowrap;box-shadow:0 2px 8px #0002}
+table{border-collapse:collapse;margin-top:6px;font-size:12px}td,th{padding:2px 10px;text-align:right;border-bottom:1px solid var(--grid)}th:first-child,td:first-child{text-align:left}
+details{margin:6px 0 18px;color:var(--text-secondary)}
+</style></head>
+<body><div class="viz-root">
+<h2>RD on real SVHN: penalty weight vs baseline (full-SI rANS)</h2>
+<p class="sub">O codec (2 bins × 3 stages, warm training), clients 0–9. Solid line: both seeds (43, 44) pooled; dashed lines: each seed. Points are stages 1–3, cumulative. Lower and further left is better. The gap in the legend is the rate change vs w = 0 at equal distortion over the whole window, pooled.</p>
+<div class="legend" id="rdLegend"></div>
+<div class="row" id="rdRow"></div>
+<details><summary>Table view</summary><div id="rdTable"></div></details>
+
+<h2>Per-element loss vs code length over the raw symbol rate</h2>
+<p class="sub">Loss for one element, in nats: rate term <i>b</i>·ln 2 plus <i>w</i>·(2<sup>e</sup> − 1), where <i>b</i> is the element's code length in bits and <i>e</i> = <i>b</i> − 1 is how far it is over the 1-bit raw symbol rate (K = 2). Below the raw rate there is no penalty. The vertical guides are code lengths measured on the round-5 SVHN models with no penalty. Right panel uses a log scale.</p>
+<div class="legend" id="lossLegend"></div>
+<div class="row" id="lossRow"></div>
+<details><summary>Table view</summary><div id="lossTable"></div></details>
+</div>
+<script>
+const RD={"w0":{"trained":{"43":[[0.372,-3.757],[0.5402,-6.05],[0.7867,-9.126]],"44":[[0.3699,-3.707],[0.5278,-5.864],[0.7362,-8.616]],"pooled":[[0.371,-3.732],[0.534,-5.956],[0.7615,-8.867]]},"frozen":{"43":[[0.3776,-3.267],[0.5584,-5.702],[0.8068,-8.825]],"44":[[0.3756,-3.216],[0.5464,-5.497],[0.7565,-8.267]],"pooled":[[0.3766,-3.242],[0.5524,-5.599],[0.7817,-8.541]]},"window":{"43":[[0.3762,-3.387],[0.5538,-5.787],[0.8018,-8.899]],"44":[[0.3742,-3.336],[0.5417,-5.587],[0.7514,-8.353]],"pooled":[[0.3752,-3.362],[0.5478,-5.687],[0.7766,-8.622]]}},"w0.05":{"trained":{"43":[[0.3531,-3.458],[0.5269,-5.706],[0.7175,-7.675]],"44":[[0.3831,-3.595],[0.5374,-5.521],[0.8082,-8.268]],"pooled":[[0.3681,-3.526],[0.5322,-5.613],[0.7628,-7.966]]},"frozen":{"43":[[0.3558,-2.952],[0.529,-5.217],[0.7175,-7.259]],"44":[[0.3881,-3.065],[0.5448,-5.16],[0.8161,-7.921]],"pooled":[[0.3719,-3.008],[0.5369,-5.188],[0.7668,-7.584]]},"window":{"43":[[0.3551,-3.075],[0.5285,-5.337],[0.7175,-7.361]],"44":[[0.3869,-3.194],[0.5429,-5.249],[0.8142,-8.006]],"pooled":[[0.371,-3.135],[0.5357,-5.293],[0.7658,-7.678]]}},"w0.2":{"trained":{"43":[[0.3812,-3.617],[0.5403,-5.495],[0.7957,-8.346]],"44":[[0.3903,-3.568],[0.6024,-5.74],[0.7981,-8.111]],"pooled":[[0.3857,-3.592],[0.5713,-5.617],[0.7969,-8.228]]},"frozen":{"43":[[0.382,-3.095],[0.5458,-5.126],[0.803,-8.005]],"44":[[0.4047,-3.049],[0.6172,-5.328],[0.8159,-7.732]],"pooled":[[0.3934,-3.072],[0.5815,-5.227],[0.8094,-7.867]]},"window":{"43":[[0.3818,-3.223],[0.5444,-5.217],[0.8012,-8.089]],"44":[[0.4011,-3.176],[0.6135,-5.429],[0.8114,-7.825]],"pooled":[[0.3914,-3.2],[0.5789,-5.322],[0.8063,-7.956]]}}};
+const RDM=[["w0","w = 0 (baseline)","--s1",""],["w0.05","w = 0.05","--s2","+5.4%"],["w0.2","w = 0.2","--s3","+10.8%"]];
+const SPL=[["trained","Trained round 10","+6.6% / +11.5%"],["frozen","Frozen rounds 11–13","+5.1% / +10.6%"],["window","Window 10–13","+5.4% / +10.8%"]];
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const col=v=>getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(v).trim();
+const ticks=(a,b,n)=>{const s=Math.pow(10,Math.floor(Math.log10((b-a)/n)));const st=[1,2,5,10].map(m=>m*s).find(x=>(b-a)/x<=n);const r=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)r.push(+v.toFixed(6));return r};
+
+function chart(parent,{title,note,w=330,h=260,x,y,xlab,ylab,series,guides=[],ylog=false,fmtTip}){
+  const box=document.createElement('div');box.className='panel';box.style.width=w+'px';parent.appendChild(box);
+  box.innerHTML=`<p class="ptitle">${title}</p>`+(note?`<p class="pnote">${note}</p>`:'');
+  const m={l:44,r:8,t:8,b:40},W=w-m.l-m.r,H=h-m.t-m.b;
+  const svg=el('svg',{width:w,height:h,role:'img','aria-label':title},box);
+  const ty=ylog?(v=>Math.log10(v)):(v=>v);
+  const sx=v=>m.l+(v-x[0])/(x[1]-x[0])*W, sy=v=>m.t+H-(ty(v)-ty(y[0]))/(ty(y[1])-ty(y[0]))*H;
+  const g=el('g',{class:'grid'},svg);
+  const yt=ylog?Array.from({length:Math.log10(y[1])-Math.log10(y[0])+1},(_,i)=>Math.pow(10,Math.log10(y[0])+i)):ticks(y[0],y[1],5);
+  yt.forEach(v=>{el('line',{x1:m.l,x2:m.l+W,y1:sy(v),y2:sy(v)},g);el('text',{x:m.l-6,y:sy(v)+4,'text-anchor':'end'},svg).textContent=ylog?(v>=1e3||v<1e-1?'1e'+Math.log10(v):v):v});
+  ticks(x[0],x[1],6).forEach(v=>el('text',{x:sx(v),y:m.t+H+15,'text-anchor':'middle'},svg).textContent=v);
+  el('line',{class:'axis',x1:m.l,x2:m.l+W,y1:m.t+H,y2:m.t+H},svg);
+  el('text',{x:m.l+W/2,y:h-6,'text-anchor':'middle'},svg).textContent=xlab;
+  el('text',{x:12,y:m.t+H/2,'text-anchor':'middle',transform:`rotate(-90 12 ${m.t+H/2})`},svg).textContent=ylab;
+  guides.forEach(([gx,lab])=>{if(gx<x[0]||gx>x[1])return;el('line',{x1:sx(gx),x2:sx(gx),y1:m.t,y2:m.t+H,stroke:col('--text-muted'),'stroke-dasharray':'2 3'},svg);
+    const right=sx(gx)>m.l+W*0.8;el('text',{x:sx(gx)+(right?-3:3),y:m.t+10,'font-size':10,'text-anchor':right?'end':'start'},svg).textContent=lab});
+  const clip=el('clipPath',{id:'c'+Math.random().toString(36).slice(2)},svg);el('rect',{x:m.l,y:m.t,width:W,height:H},clip);
+  const pl=el('g',{'clip-path':`url(#${clip.id})`},svg);
+  series.forEach(s=>{el('path',{d:s.pts.map((p,i)=>(i?'L':'M')+sx(p[0])+','+sy(p[1])).join(''),fill:'none',stroke:col(s.color),'stroke-width':s.dash?1.25:2,
+      'stroke-dasharray':s.dash?'4 3':'','stroke-opacity':s.dash?0.5:1,'stroke-linejoin':'round'},pl);
+    if(s.markers)s.pts.forEach(p=>el('circle',{cx:sx(p[0]),cy:sy(p[1]),r:4,fill:col(s.color),stroke:col('--surface-1'),'stroke-width':2},svg))});
+  const tip=document.createElement('div');tip.className='tip';box.appendChild(tip);
+  const hair=el('line',{y1:m.t,y2:m.t+H,stroke:col('--axis'),visibility:'hidden'},svg);
+  el('rect',{x:m.l,y:m.t,width:W,height:H,fill:'transparent'},svg).addEventListener('mousemove',ev=>{
+    const r=svg.getBoundingClientRect(),px=ev.clientX-r.left,xv=x[0]+(px-m.l)/W*(x[1]-x[0]);
+    const html=fmtTip(xv);if(!html){tip.style.display='none';return}
+    hair.setAttribute('x1',px);hair.setAttribute('x2',px);hair.setAttribute('visibility','visible');
+    tip.innerHTML=html;tip.style.display='block';tip.style.left=Math.min(px+12,w-170)+'px';tip.style.top=(ev.clientY-r.top+box.offsetTop-r.top+10)+'px'});
+  svg.addEventListener('mouseleave',()=>{tip.style.display='none';hair.setAttribute('visibility','hidden')});
+}
+const legend=(id,items)=>document.getElementById(id).innerHTML=items.map(([lab,c])=>`<span><i class="sw" style="background:var(${c})"></i>${lab}</span>`).join('');
+
+// RD panels
+legend('rdLegend',RDM.map(([k,l,c,g])=>[l+(g?` (${g})`:''),c]));
+SPL.forEach(([sp,title,gaps])=>{
+  const series=[];RDM.forEach(([k,,c])=>{series.push({pts:RD[k][sp]['43'],color:c,dash:1},{pts:RD[k][sp]['44'],color:c,dash:1},{pts:RD[k][sp].pooled,color:c,markers:1})});
+  chart(document.getElementById('rdRow'),{title,w:232,h:250,note:`gap vs w = 0: w = 0.05 / 0.2 = ${gaps}`,x:[0.34,0.84],y:[-9.4,-2.8],xlab:'cumulative rate (bits/float)',ylab:'WMAPE (dB)',series,
+    fmtTip:xv=>{let best=null;RDM.forEach(([k,l])=>RD[k][sp].pooled.forEach((p,i)=>{const d=Math.abs(p[0]-xv);if(!best||d<best.d)best={d,l,p,i}}));
+      return best.d<0.03?`<b>${best.l}</b>, stage ${best.i+1} (pooled)<br>${best.p[0].toFixed(3)} bits/float · ${best.p[1].toFixed(2)} dB`:''}});
+});
+document.getElementById('rdTable').innerHTML='<table><tr><th>split</th><th>method</th><th>stage 1</th><th>stage 2</th><th>stage 3</th></tr>'+
+  SPL.flatMap(([sp,t])=>RDM.map(([k,l])=>`<tr><td>${t}</td><td>${l}</td>${RD[k][sp].pooled.map(p=>`<td>${p[0].toFixed(3)} b · ${p[1].toFixed(2)} dB</td>`).join('')}</tr>`)).join('')+'</table>';
+
+// Loss vs excess
+const WS=[[0,'rate term only (w = 0)','--s1'],[0.05,'w = 0.05','--s2'],[0.2,'w = 0.2','--s3'],[0.7,'w = 0.7 (calibrated)','--s4']];
+const loss=(b,w)=>b*Math.LN2+w*Math.max(0,Math.pow(2,b-1)-1);
+legend('lossLegend',WS.map(([,l,c])=>[l,c]));
+const curve=(w,b0,b1,n=400)=>Array.from({length:n+1},(_,i)=>{const b=b0+(b1-b0)*i/n;return[b-1,loss(b,w)]});
+const tipLoss=e=>{const b=e+1;return `<b>${b.toFixed(2)} bits</b> (${e.toFixed(2)} over raw)<br>`+WS.map(([w,l])=>`${l}: ${loss(b,w).toPrecision(3)} nats`).join('<br>')};
+const G=[[2.25-1,'p99.9 st1'],[7.06-1,'p99.9 st2'],[26.6-1,'max seen']];
+chart(document.getElementById('lossRow'),{title:'Near the raw rate (linear)',w:355,h:300,x:[-1,4],y:[0,5],xlab:'bits over raw symbol rate (e = b − 1)',ylab:'loss per element (nats)',
+  series:WS.map(([w,,c])=>({pts:curve(w,0,5),color:c})),guides:[[0,'raw rate'],[G[0][0],G[0][1]]],fmtTip:xv=>xv>=-1?tipLoss(xv):''});
+chart(document.getElementById('lossRow'),{title:'Full observed range (log scale)',w:355,h:300,x:[-1,26],y:[0.1,1e8],ylog:true,xlab:'bits over raw symbol rate (e = b − 1)',ylab:'loss per element (nats)',
+  series:WS.map(([w,,c])=>({pts:curve(w,0.2,27),color:c})),guides:[[0,''],[G[1][0],G[1][1]],[G[2][0],G[2][1]]],fmtTip:xv=>xv>=-0.8?tipLoss(xv):''});
+document.getElementById('lossTable').innerHTML='<table><tr><th>code length (bits)</th>'+WS.map(([,l])=>`<th>${l}</th>`).join('')+'</tr>'+
+  [0.5,1,1.5,2,3,5,8,12,20,26.6].map(b=>`<tr><td>${b}</td>${WS.map(([w])=>`<td>${loss(b,w).toPrecision(3)}</td>`).join('')}</tr>`).join('')+'</table>';
+</script></body></html>
