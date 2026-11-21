@@ -696,7 +696,7 @@ class WZcfgQuant(BaseModel):
     max_training_attempts: int = Field(default=8, ge=1, strict=True)
     prior_retrain_epochs: int = Field(default=30, ge=1, strict=True)
     # Weight and ramp-in fraction of excess_rate_penalty in both the quantizer and prior fine-tuning
-    # losses; a zero weight disables it. Defaults: Experiments/Archive/2026-11_prior_excess_penalty.
+    # losses; a zero weight disables it. Evidence: Experiments/Reports/2026-11_prior_excess_penalty.
     prior_excess_weight: float = Field(default=0.2, ge=0)
     prior_excess_ramp: float = Field(default=0.5, ge=0, le=1)
 

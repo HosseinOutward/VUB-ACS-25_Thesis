@@ -238,7 +238,7 @@ with the freshly computed identity before marking the case complete.
 
 ## Archived investigations
 
-Completed sampled-codec development studies are indexed in the [2026-10 archive](Archive_final_experiment_reports/2026-10_sampled_codec/README.md). History-storage distortion and other completed investigations remain indexed in the archive directory. No new measurement is implied by the promotion.
+Completed sampled-codec development studies are indexed in the [2026-10 archive](../Reports/2026-10_sampled_codec/README.md). Other completed investigations and source-recovery instructions are in the [report index](../Reports/README.md).
 
 
 ## Decoder ledger and frozen-prior assumptions

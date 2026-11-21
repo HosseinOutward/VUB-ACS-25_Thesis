@@ -1,0 +1,72 @@
+
+[iid] nonzero_only=True; exact-zero target fraction (true-size weighted): all 0.619, conv 0.620, bn_weight 0.000, bn_bias 0.000, fc 0.000
+
+===== iid: log|x| held-out MSE (weighted; none = per-tensor constant) =====
+set                       age1      age2      age5
+none                    1.5349    1.5349    1.5349
+own                     1.4291    1.4317    1.4429
+own+op1                 1.3645    1.3650    1.3660
+own+op5                 1.3511    1.3514    1.3519
+own+same_all            1.3635    1.3638    1.3649
+own+same_lower          1.4278    1.4305    1.4413
+own+op5+same_all        1.3488    1.3490    1.3494
+op1                     1.3685    1.3685    1.3685
+op5                     1.3519    1.3519    1.3519
+same_all                1.3675    1.3675    1.3675
+same_lower              1.5225    1.5225    1.5225
+
+----- iid: Laplace NLL bits/coord (weighted, per-case-normalised units; differences are what matter) -----
+set                       age1      age2      age5
+none                    2.9749    2.9749    2.9749
+own                     2.9236    2.9253    2.9312
+own+op1                 2.8781    2.8785    2.8790
+own+op5                 2.8686    2.8688    2.8690
+own+same_all            2.8773    2.8776    2.8781
+own+same_lower          2.9230    2.9248    2.9307
+own+op5+same_all        2.8670    2.8671    2.8673
+op1                     2.8805    2.8805    2.8805
+op5                     2.8690    2.8690    2.8690
+same_all                2.8797    2.8797    2.8797
+same_lower              2.9745    2.9745    2.9745
+
+----- iid: NLL bits saved vs own(a), same age (positive = better) -----
+set                       age1      age2      age5
+own+op1                 0.0455    0.0469    0.0522
+own+op5                 0.0551    0.0565    0.0622
+own+same_all            0.0464    0.0477    0.0531
+own+same_lower          0.0006    0.0006    0.0005
+own+op5+same_all        0.0567    0.0582    0.0639
+op1                     0.0432    0.0448    0.0507
+op5                     0.0546    0.0563    0.0622
+same_all                0.0440    0.0457    0.0516
+same_lower             -0.0509   -0.0492   -0.0433
+
+----- iid: NLL bits saved vs own(1) (positive = better) -----
+set                       age1      age2      age5
+own+op1                 0.0455    0.0452    0.0446
+own+op5                 0.0551    0.0548    0.0546
+own+same_all            0.0464    0.0461    0.0455
+own+same_lower          0.0006   -0.0011   -0.0070
+own+op5+same_all        0.0567    0.0565    0.0563
+op1                     0.0432    0.0432    0.0432
+op5                     0.0546    0.0546    0.0546
+same_all                0.0440    0.0440    0.0440
+same_lower             -0.0509   -0.0509   -0.0509
+
+----- iid: NLL bits saved vs own(a) by tensor type (a=1 | a=5) -----
+conv        own+op5: 0.0551|0.0623  own+same_all: 0.0464|0.0531  own+op5+same_all: 0.0567|0.0640
+bn_weight   own+op5: 0.0151|0.0164  own+same_all: 0.0110|0.0120  own+op5+same_all: 0.0157|0.0170
+bn_bias     own+op5: 0.0105|0.0114  own+same_all: 0.0089|0.0097  own+op5+same_all: 0.0118|0.0127
+fc          own+op5: 0.0506|0.0615  own+same_all: 0.0366|0.0451  own+op5+same_all: 0.0514|0.0623
+
+----- iid: sign cross-entropy bits/coord (weighted held-out; contingency table per tensor) -----
+none              0.9999  conv=1.0000  bn_weight=0.9961  bn_bias=0.9900  fc=0.9895
+own1              0.9975  conv=0.9975  bn_weight=0.9939  bn_bias=0.9885  fc=0.9825
+same_all          0.9991  conv=0.9991  bn_weight=0.9942  bn_bias=0.9872  fc=0.9809
+op1               0.9999  conv=0.9999  bn_weight=0.9959  bn_bias=0.9898  fc=0.9860
+own1+same         0.9967  conv=0.9967  bn_weight=0.9920  bn_bias=0.9857  fc=0.9734
+own1+op1          0.9975  conv=0.9975  bn_weight=0.9937  bn_bias=0.9885  fc=0.9778
+own1+op1+same     0.9967  conv=0.9967  bn_weight=0.9921  bn_bias=0.9859  fc=0.9706
+own5              0.9987  conv=0.9987  bn_weight=0.9948  bn_bias=0.9893  fc=0.9846
+own5+same         0.9979  conv=0.9980  bn_weight=0.9930  bn_bias=0.9866  fc=0.9763
+sign saved vs own1: own1+same 0.0008, own1+op1+same 0.0008; vs own5: own5+same 0.0008

@@ -1,0 +1,190 @@
+WIDE HISTORY DEFAULT: MATCHED O/S/T, PRE-EXCESS-PENALTY RUNS
+SVHN/ResNet18, FL seed 43, codec seeds 43–46, start 10, clients 0–9.
+One trained round 10 plus nine frozen rounds 11–19. Frozen weights reused; no refitting.
+Full-SI rANS is oracle transport; context and target-fitted weights are free grants.
+S acquisition uses the preceding deployed model, paid once in stage zero (first table stage).
+The encoder uses own-client history; full server SI is decoder-side. See S_codec/README.md.
+Rows vs columns: rate change (%) at equal distortion; negative favors row. Reverse entries recomputed.
+Mean cumulative bits/float and mean RAW WMAPE precede dB conversion and piecewise-linear RD gaps.
+Exclusion: any ordinary two-bin full-SI rANS increment >1.05 bits/float in any method removes that seed/client for the entire window from every method.
+Excluded (seed, client): [(43, 1), (44, 4), (44, 7), (44, 9), (45, 4), (45, 7), (46, 6), (46, 7)]
+Reasons and affected rounds/stages: failure_flags.csv. Source cases: coverage.csv.
+
+ALL CLIENTS: 400/400 rows per method; 40/40 seed/client windows retained
+
+PRIMARY FULL-SI RANS — pooled window, 400 rows/method
+                     O         S         T
+O                    —    -14.30    -15.41
+S               +16.68         —     -0.94
+T               +18.22     +0.95         —
+
+PRIMARY FULL-SI RANS — seed 43 window, 100 rows/method
+                     O         S         T
+O                    —     +0.30    -20.77
+S                -0.30         —    -20.07
+T               +26.21    +25.10         —
+
+PRIMARY FULL-SI RANS — seed 44 window, 100 rows/method
+                     O         S         T
+O                    —    -12.29    -15.62
+S               +14.01         —     -3.24
+T               +18.51     +3.35         —
+
+PRIMARY FULL-SI RANS — seed 45 window, 100 rows/method
+                     O         S         T
+O                    —    -22.31     -5.72
+S               +28.72         —    +20.72
+T                +6.06    -17.17         —
+
+PRIMARY FULL-SI RANS — seed 46 window, 100 rows/method
+                     O         S         T
+O                    —    -20.04    -18.78
+S               +25.06         —     +3.72
+T               +23.13     -3.58         —
+
+PRIMARY FULL-SI RANS — trained-only diagnostic, 40 rows/method
+                     O         S         T
+O                    —    -19.95     -5.00
+S               +24.92         —    +19.70
+T                +5.26    -16.46         —
+
+PRIMARY FULL-SI RANS — frozen-only diagnostic, 360 rows/method
+                     O         S         T
+O                    —    -13.46    -16.39
+S               +15.55         —     -3.18
+T               +19.60     +3.28         —
+
+NATIVE TRANSPORT: coder_stage_rates is full-SI oracle rANS for these three cases too; no independently measured native-temporal T or native sample-prior S transport exists here.
+Their native-transport comparison is therefore —. The identical operational coder table follows for provenance.
+                     O         S         T
+O                    —    -14.30    -15.41
+S               +16.68         —     -0.94
+T               +18.22     +0.95         —
+
+STAGE RD — window; cumulative bits/float; scalar totals only at final stage; absent measurements —
+method stage marginal joint_prior server_prior_total temporal_prior_total full_SI_prior native_rANS temporal_rANS full_SI_rANS WMAPE_dB (raw_%)
+O 1 — 0.492390 — — 0.374216 — — 0.379518 -3.1765 (69.3705%)
+O 2 — 0.705006 — — 0.558177 — — 0.564022 -5.6282 (52.3108%)
+O 3 1.438099 0.966425 0.793310 — 0.793310 — — 0.799603 -8.5313 (37.4486%)
+S 1 — 0.592473 — — 0.500565 — — 0.505838 -3.4436 (67.2699%)
+S 2 — 0.867112 — — 0.696230 — — 0.701954 -6.1437 (49.2965%)
+S 3 1.573036 1.128484 1.128484 — 0.939102 — — 0.945166 -9.1419 (34.9062%)
+T 1 — 0.517145 — — 0.441925 — — 0.447707 -2.4292 (75.6028%)
+T 2 — 0.761743 — — 0.650724 — — 0.656523 -5.4855 (53.1769%)
+T 3 1.560784 1.076121 0.910915 0.931227 0.910915 — — 0.917304 -8.7204 (36.6422%)
+
+STAGE RD — trained diagnostic; cumulative bits/float; scalar totals only at final stage; absent measurements —
+method stage marginal joint_prior server_prior_total temporal_prior_total full_SI_prior native_rANS temporal_rANS full_SI_rANS WMAPE_dB (raw_%)
+O 1 — 0.483552 — — 0.362243 — — 0.367533 -3.6670 (65.5620%)
+O 2 — 0.679246 — — 0.530294 — — 0.535949 -5.9882 (50.1869%)
+O 3 1.430798 0.934617 0.761241 — 0.761241 — — 0.767483 -8.9195 (35.8118%)
+S 1 — 0.943216 — — 0.693220 — — 0.698207 -5.6455 (52.2063%)
+S 2 — 1.120460 — — 0.819603 — — 0.824858 -7.7794 (40.8348%)
+S 3 1.750666 1.296226 1.296226 — 0.983303 — — 0.988935 -10.1453 (31.0983%)
+T 1 — 0.504212 — — 0.353407 — — 0.358666 -2.8481 (72.0438%)
+T 2 — 0.725303 — — 0.537252 — — 0.542952 -5.7395 (51.6445%)
+T 3 1.554336 1.027831 0.795694 0.825021 0.795694 — — 0.802009 -9.0164 (35.4144%)
+
+STAGE RD — frozen diagnostic; cumulative bits/float; scalar totals only at final stage; absent measurements —
+method stage marginal joint_prior server_prior_total temporal_prior_total full_SI_prior native_rANS temporal_rANS full_SI_rANS WMAPE_dB (raw_%)
+O 1 — 0.493372 — — 0.375546 — — 0.380849 -3.1237 (69.7936%)
+O 2 — 0.707868 — — 0.561275 — — 0.567141 -5.5891 (52.5468%)
+O 3 1.438910 0.969959 0.796873 — 0.796873 — — 0.803172 -8.4892 (37.6305%)
+S 1 — 0.553501 — — 0.479158 — — 0.484463 -3.2301 (68.9437%)
+S 2 — 0.838963 — — 0.682522 — — 0.688299 -5.9796 (50.2367%)
+S 3 1.553299 1.109847 1.109847 — 0.934191 — — 0.940303 -9.0373 (35.3293%)
+T 1 — 0.518582 — — 0.451760 — — 0.457600 -2.3839 (75.9982%)
+T 2 — 0.765792 — — 0.663332 — — 0.669142 -5.4578 (53.3471%)
+T 3 1.561500 1.081487 0.923717 0.943028 0.923717 — — 0.930115 -8.6881 (36.7786%)
+
+SYMMETRIC WHOLE-WINDOW EXCLUSIONS: 320/400 rows per method; 32/40 seed/client windows retained
+
+PRIMARY FULL-SI RANS — pooled window, 320 rows/method
+                     O         S         T
+O                    —     -2.11     -3.09
+S                +2.16         —     -0.75
+T                +3.19     +0.76         —
+
+PRIMARY FULL-SI RANS — seed 43 window, 90 rows/method
+                     O         S         T
+O                    —     -3.03     -2.57
+S                +3.13         —     +0.86
+T                +2.63     -0.85         —
+
+PRIMARY FULL-SI RANS — seed 44 window, 70 rows/method
+                     O         S         T
+O                    —     -1.90     -3.00
+S                +1.94         —     -0.70
+T                +3.09     +0.70         —
+
+PRIMARY FULL-SI RANS — seed 45 window, 80 rows/method
+                     O         S         T
+O                    —     -0.50     -0.76
+S                +0.50         —     -0.06
+T                +0.77     +0.06         —
+
+PRIMARY FULL-SI RANS — seed 46 window, 80 rows/method
+                     O         S         T
+O                    —     -2.94     -6.16
+S                +3.03         —     -2.56
+T                +6.57     +2.62         —
+
+PRIMARY FULL-SI RANS — trained-only diagnostic, 32 rows/method
+                     O         S         T
+O                    —    -18.44     -4.66
+S               +22.61         —    +18.55
+T                +4.89    -15.65         —
+
+PRIMARY FULL-SI RANS — frozen-only diagnostic, 288 rows/method
+                     O         S         T
+O                    —     +0.50     -2.93
+S                -0.50         —     -3.31
+T                +3.02     +3.43         —
+
+NATIVE TRANSPORT: coder_stage_rates is full-SI oracle rANS for these three cases too; no independently measured native-temporal T or native sample-prior S transport exists here.
+Their native-transport comparison is therefore —. The identical operational coder table follows for provenance.
+                     O         S         T
+O                    —     -2.11     -3.09
+S                +2.16         —     -0.75
+T                +3.19     +0.76         —
+
+STAGE RD — window; cumulative bits/float; scalar totals only at final stage; absent measurements —
+method stage marginal joint_prior server_prior_total temporal_prior_total full_SI_prior native_rANS temporal_rANS full_SI_rANS WMAPE_dB (raw_%)
+O 1 — 0.489089 — — 0.368129 — — 0.373423 -3.0630 (70.2827%)
+O 2 — 0.689900 — — 0.541004 — — 0.546729 -5.4106 (53.6377%)
+O 3 1.458126 0.974435 0.795608 — 0.795608 — — 0.801780 -8.5785 (37.2458%)
+S 1 — 0.528854 — — 0.409318 — — 0.414696 -3.3633 (67.8949%)
+S 2 — 0.815859 — — 0.606966 — — 0.612746 -6.1161 (49.4532%)
+S 3 1.575104 1.086818 1.086818 — 0.860234 — — 0.866391 -9.2623 (34.4257%)
+T 1 — 0.486568 — — 0.355532 — — 0.360976 -2.2716 (76.9875%)
+T 2 — 0.709981 — — 0.542876 — — 0.548869 -5.2491 (54.6441%)
+T 3 1.505433 1.011151 0.797869 0.828175 0.797869 — — 0.804491 -8.4639 (37.7404%)
+
+STAGE RD — trained diagnostic; cumulative bits/float; scalar totals only at final stage; absent measurements —
+method stage marginal joint_prior server_prior_total temporal_prior_total full_SI_prior native_rANS temporal_rANS full_SI_rANS WMAPE_dB (raw_%)
+O 1 — 0.481613 — — 0.361310 — — 0.366615 -3.6327 (65.8208%)
+O 2 — 0.673964 — — 0.523419 — — 0.529091 -5.8623 (50.9196%)
+O 3 1.462811 0.953443 0.774509 — 0.774509 — — 0.780804 -9.0644 (35.2191%)
+S 1 — 0.898410 — — 0.686632 — — 0.691652 -5.6744 (52.0333%)
+S 2 — 1.090527 — — 0.818409 — — 0.823720 -7.9037 (40.2547%)
+S 3 1.780309 1.275521 1.275521 — 0.990427 — — 0.996128 -10.4070 (30.1753%)
+T 1 — 0.479592 — — 0.351378 — — 0.356636 -2.8178 (72.2949%)
+T 2 — 0.693705 — — 0.529504 — — 0.535197 -5.6402 (52.2382%)
+T 3 1.516993 0.986825 0.784039 0.812514 0.784039 — — 0.790325 -8.8566 (36.0721%)
+
+STAGE RD — frozen diagnostic; cumulative bits/float; scalar totals only at final stage; absent measurements —
+method stage marginal joint_prior server_prior_total temporal_prior_total full_SI_prior native_rANS temporal_rANS full_SI_rANS WMAPE_dB (raw_%)
+O 1 — 0.489920 — — 0.368887 — — 0.374180 -3.0020 (70.7784%)
+O 2 — 0.691671 — — 0.542958 — — 0.548689 -5.3618 (53.9397%)
+O 3 1.457606 0.976768 0.797952 — 0.797952 — — 0.804111 -8.5261 (37.4710%)
+S 1 — 0.487793 — — 0.378505 — — 0.383923 -3.1407 (69.6573%)
+S 2 — 0.785340 — — 0.583472 — — 0.589305 -5.9384 (50.4753%)
+S 3 1.552304 1.065851 1.065851 — 0.845768 — — 0.851975 -9.1440 (34.8980%)
+T 1 — 0.487343 — — 0.355993 — — 0.361458 -2.2130 (77.5089%)
+T 2 — 0.711789 — — 0.544362 — — 0.550388 -5.2067 (54.9114%)
+T 3 1.504149 1.013854 0.799406 0.829915 0.799406 — — 0.806065 -8.4213 (37.9257%)
+
+SYMBOL ERRORS AND STAGE DIAGNOSTICS (all clients)
+O symbol-error rows: 0 dead increments <0.01: [0, 0, 0] blown increments >1.05: [1, 0, 0]
+S symbol-error rows: 0 dead increments <0.01: [0, 0, 0] blown increments >1.05: [20, 0, 0]
+T symbol-error rows: 0 dead increments <0.01: [0, 0, 10] blown increments >1.05: [12, 1, 0]

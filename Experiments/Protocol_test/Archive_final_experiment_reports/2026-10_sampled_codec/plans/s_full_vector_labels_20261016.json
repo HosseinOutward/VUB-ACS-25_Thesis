@@ -1,6 +1,0 @@
-{
-  "name": "s_full_vector_labels_20261016",
-  "output_root": "../../../../../_/experiments/s_full_vector_labels_20261016",
-  "source_root": "../../../../../_/experiments/s_full_vector_20261016",
-  "fit_device": "cuda:0"
-}

@@ -173,4 +173,4 @@ Measured clients keep the complete metrics and transport. `test_frozen_replay.py
 
 The November 2026 encoder-history, width and held-out selection studies and their
 findings are archived in
-[2026-11_client_encoder_history](../Archive/2026-11_client_encoder_history/README.md).
+[2026-11_client_encoder_history](../Reports/2026-11_client_encoder_history/README.md).

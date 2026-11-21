@@ -1,0 +1,7 @@
+Single target gradient, frozen protocol round-start raw-prefix SI. One baseline fitted to another client.
+Every case independently fine-tunes the same baseline prefix; no frozen rounds or client exclusions.
+Primary transport: actual full-SI rANS. Joint prior is separate. Scalar totals are final-stage only.
+Acquisition uses old sample-model weights: all sampled planes replace new sampled prefix costs; acquisition is charged at stage 1.
+Bidirectional knot gap averages S-vs-O at O knots and sign-reversed O-vs-S at S knots, including shared-span endpoints.
+Integrated directional gaps use Protocol_test.rd_metrics, with sign-correct symmetric means separately.
+No extrapolation, no monotonic repair, no unmeasured rates inferred. This grid does not establish a general optimum.

@@ -1,0 +1,84 @@
+
+===== august_like: weighted held-out residual fraction (tensor-normalised, true-size weights) =====
+set                      age1     age2     age3     age5
+none                   1.0000   1.0000   1.0000   1.0000
+own                    0.1052   0.1486   0.2137   0.4004
+own+op1                0.1051   0.1486   0.2137   0.3944
+own+op5                0.1042   0.1454   0.2050   0.3620
+own+same_all           0.1052   0.1485   0.2133   0.3916
+own+same_lower         0.1052   0.1486   0.2136   0.3964
+own+same_nb            0.1052   0.1486   0.2136   0.3967
+own+op1+same_all       0.1048   0.1478   0.2118   0.3896
+own+op5+same_all       0.1038   0.1447   0.2037   0.3601
+op1                    0.7578   0.7578   0.7578   0.7578
+op5                    0.7500   0.7500   0.7500   0.7500
+same_all               0.7659   0.7659   0.7659   0.7659
+same_lower             0.8562   0.8562   0.8562   0.8562
+same_nb                0.8763   0.8763   0.8763   0.8763
+all13                  0.1038   0.1448   0.2037   0.3602
+
+----- august_like: bits/coord saved vs own(a), same age (0.5*log2(res_ref/res_set), positive = set better) -----
+set                      age1     age2     age3     age5
+own+op1                0.0002  -0.0000   0.0003   0.0118
+own+op5                0.0076   0.0175   0.0343   0.0809
+own+same_all          -0.0000   0.0002   0.0017   0.0172
+own+same_lower        -0.0001  -0.0000   0.0005   0.0079
+own+same_nb           -0.0000   0.0000   0.0006   0.0072
+own+op1+same_all       0.0030   0.0045   0.0078   0.0218
+own+op5+same_all       0.0103   0.0216   0.0397   0.0850
+op1                   -1.4565  -1.2011  -0.9315  -0.4666
+op5                   -1.4491  -1.1938  -0.9242  -0.4593
+same_all              -1.4643  -1.2090  -0.9394  -0.4745
+same_lower            -1.5488  -1.2935  -1.0239  -0.5590
+same_nb               -1.5659  -1.3106  -1.0410  -0.5761
+all13                  0.0102   0.0215   0.0396   0.0848
+
+----- august_like: bits/coord saved vs own(1) (0.5*log2(res_ref/res_set), positive = set better) -----
+set                      age1     age2     age3     age5
+own+op1                0.0002  -0.2554  -0.5246  -0.9781
+own+op5                0.0076  -0.2379  -0.4906  -0.9090
+own+same_all          -0.0000  -0.2551  -0.5232  -0.9726
+own+same_lower        -0.0001  -0.2554  -0.5245  -0.9820
+own+same_nb           -0.0000  -0.2553  -0.5243  -0.9826
+own+op1+same_all       0.0030  -0.2509  -0.5172  -0.9680
+own+op5+same_all       0.0103  -0.2337  -0.4852  -0.9049
+op1                   -1.4565  -1.4565  -1.4565  -1.4565
+op5                   -1.4491  -1.4491  -1.4491  -1.4491
+same_all              -1.4643  -1.4643  -1.4643  -1.4643
+same_lower            -1.5488  -1.5488  -1.5488  -1.5488
+same_nb               -1.5659  -1.5659  -1.5659  -1.5659
+all13                  0.0102  -0.2338  -0.4854  -0.9051
+
+----- august_like: tensor-type breakdown (age 1 unless stated) -----
+type         coord%  energy%          own1      own1+op5     own1+same          own5     own5+same      same_all      g(op5|1)     g(same|1)     g(same|5)
+conv          99.87    95.79        0.1052        0.1042        0.1052        0.4005        0.3918        0.7661        0.0076       -0.0000        0.0172
+bn_weight      0.04     0.18        0.0906        0.0897        0.0907        0.3386        0.3296        0.6381        0.0112        0.0004        0.0345
+bn_bias        0.04     0.17        0.1067        0.1059        0.1067        0.3426        0.3359        0.6178        0.0079        0.0001        0.0209
+fc             0.05     3.85        0.0299        0.0290        0.0299        0.1926        0.1820        0.4359        0.0213        0.0001        0.0406
+top-3 energy tensors (raw delta energy share, coord share): #0(conv) 14.9% / 0.08%, #15(conv) 7.5% / 0.66%, #30(conv) 7.5% / 2.64%
+
+----- august_like: pooled UN-normalised R^2, raw coordinates, true-size weighted (August style) -----
+set                    in-s a1   held a1   in-s a2   held a2   in-s a3   held a3   in-s a5   held a5
+own                     0.8334    0.8328    0.7761    0.7754    0.6939    0.6935    0.4900    0.4893
+own+op1                 0.8336    0.8329    0.7761    0.7754    0.6939    0.6935    0.4930    0.4922
+own+op5                 0.8341    0.8335    0.7779    0.7772    0.6984    0.6981    0.5071    0.5065
+own+same_all            0.8334    0.8328    0.7761    0.7754    0.6942    0.6938    0.4952    0.4944
+own+op5+same_all        0.8355    0.8349    0.7791    0.7784    0.7000    0.6998    0.5095    0.5090
+all13                   0.8355    0.8349    0.7791    0.7784    0.7000    0.6998    0.5095    0.5090
+same_all                0.1222    0.1220    0.1222    0.1220    0.1222    0.1220    0.1222    0.1220
+
+----- august_like: diagnostics, pooled cosine per tensor type (age 1; weighted mean [min, max over tensors]) -----
+own(t-1) ~ y                        conv=0.94[0.83,0.97]  bn_weight=0.95[0.89,0.99]  bn_bias=0.94[0.90,0.99]  fc=0.98[0.96,0.98]
+others_mean(t-1) ~ y                conv=0.48[-0.04,0.65]  bn_weight=0.59[0.31,0.92]  bn_bias=0.61[0.35,0.88]  fc=0.76[0.50,0.76]
+others_mean(t) ~ y                  conv=0.47[-0.02,0.64]  bn_weight=0.58[0.30,0.92]  bn_bias=0.60[0.33,0.88]  fc=0.76[0.49,0.76]
+neighbour(t) ~ y                    conv=0.34[-0.02,0.51]  bn_weight=0.46[0.18,0.87]  bn_bias=0.49[0.24,0.82]  fc=0.65[0.32,0.65]
+others_mean(t-1) ~ others_mean(t)   conv=0.97[0.76,0.99]  bn_weight=0.97[0.93,1.00]  bn_bias=0.97[0.94,0.99]  fc=0.99[0.96,0.99]
+client-specific part t vs t-1       conv=0.91[0.85,0.94]  bn_weight=0.91[0.85,0.94]  bn_bias=0.89[0.86,0.92]  fc=0.96[0.96,0.96]
+
+----- august_like: non-linear check, weighted held-out residual fraction (shared model across tensors, normalised rows) -----
+set               linear       MLP  | MLP bits saved vs MLP own(age)
+own1              0.1041    0.1039  | 0.0000
+own1+same         0.1041    0.1040  | -0.0004
+own1+op5          0.1031    0.1030  | 0.0060
+own5              0.3991    0.3931  | 0.0000
+own5+same         0.3902    0.3824  | 0.0199

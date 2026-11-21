@@ -1,30 +1,29 @@
-# TODO
+# Publication
 
-- [ ] Publish the repaired Git history and remove the three integrated experiment branches once GitHub authentication is available. This replaces published history; use the explicit leases below rather than a plain force push. Keep shared Git configuration unchanged and use temporary authentication only.
+Local consolidation is complete. GitHub publication is blocked by missing HTTPS credentials (`could not read Username for 'https://github.com'`). No remote refs were changed.
 
-  Check that the working tree is clean and inspect the remote heads:
+After authentication:
 
-  ```bash
-  git status --short
-  git ls-remote --heads origin
-  ```
+```bash
+git fetch --prune origin
+git log --oneline master..origin/master
+git push origin master --follow-tags
+```
 
-  The leases record the remote heads reviewed during the repair. If any has changed, stop and review the new remote work before retrying.
+Review any newly fetched commits before pushing. Published history is now an ancestor of local `master`; a history rewrite is unnecessary.
 
-  ```bash
-  git push --atomic \
-    --force-with-lease=refs/heads/master:16d804943409c560190e06f305a78915fdd69280 \
-    --force-with-lease=refs/heads/experiment/alternating-prior-quantizer:ca976dd943c1ed7f4d38b7db8940687f04044c44 \
-    --force-with-lease=refs/heads/experiment/history-storage-distortion:dee6cd66f3640a030891dc0486e042274a2d583e \
-    --force-with-lease=refs/heads/experiment/sampled-s-sr:d4919767c912f96c916c549d89e224b7151084fb \
-    origin master:refs/heads/master \
-    :refs/heads/experiment/alternating-prior-quantizer \
-    :refs/heads/experiment/history-storage-distortion \
-    :refs/heads/experiment/sampled-s-sr
-  git fetch --prune origin
-  git status --short --branch
-  git diff --exit-code master origin/master
-  git ls-remote --heads origin
-  ```
+The following remote branches were reviewed and incorporated locally. After publishing, remove them only while their tips still equal the reviewed hashes, using explicit deletion leases:
 
-  Confirm `master` matches `origin/master`, the remote experiment branches are gone, and any temporary authentication has been cleared. The original history is preserved in the external recovery bundle created during the repair.
+```bash
+git push --atomic \
+  --force-with-lease=refs/heads/experiment/alternating-prior-quantizer:ca976dd943c1ed7f4d38b7db8940687f04044c44 \
+  --force-with-lease=refs/heads/experiment/history-storage-distortion:dee6cd66f3640a030891dc0486e042274a2d583e \
+  --force-with-lease=refs/heads/experiment/sampled-s-sr:d4919767c912f96c916c549d89e224b7151084fb \
+  --force-with-lease=refs/heads/wfx-docs:a9a60c5a45095c8f444d35b70b98fe6bfe4db845 \
+  origin \
+  :refs/heads/experiment/alternating-prior-quantizer \
+  :refs/heads/experiment/history-storage-distortion \
+  :refs/heads/experiment/sampled-s-sr \
+  :refs/heads/wfx-docs
+git fetch --prune origin
+```

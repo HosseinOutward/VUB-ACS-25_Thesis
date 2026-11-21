@@ -1,22 +1,21 @@
 # Federated-learning gradient compression
 
-This repository studies two-step compression: a learned Wyner–Ziv quantizer followed by a conditional entropy coder. Decoder-side side information (SI) determines which priors and operations are legitimate.
+Research into a two-step pipeline: learned Wyner–Ziv quantization produces symbols, then a conditional entropy coder transports them. Decoder-available side information determines which priors are legitimate. Full-SI rANS measurements are oracle transport, with context and target-fitted prior weights granted at both endpoints.
 
-- `FL_code/` — reusable FL, quantization, and codec implementation.
-- `Experiments/` — studies and analysis; `Protocol_test/Archive_final_experiment_reports/`, `Archive/` (including the former `hyper_param_search/`), and `statistical_relation_boosting/` are frozen.
-- `archived_tests/` — git-ignored tests written while building features; run them by path, e.g. `.venv/bin/python -m pytest -q archived_tests`.
-- `_` — local datasets and reference material.
-- `Thesis_doc/` — thesis sources.
-- `Paper_doc/` — paper sources.
-- `.claude/` and `.vscode/` — local agent and editor configuration.
+- [FL_code](FL_code/) contains the federated runner, quantizers, history storage, and transports.
+- [S_codec](Experiments/S_codec/README.md) runs matched O/S/T checkpoint-based comparisons.
+- [Protocol_test](Experiments/Protocol_test/README.md) supplies deterministic replay, detached supervision, records, plots, and RD metrics.
+- [Reports](Experiments/Reports/README.md) indexes completed studies and compact evidence. Historical source is recoverable through archive tags; see [retention](Experiments/Reports/RETENTION.md).
+- `tests/` and colocated `test_*.py` files check the current implementation.
+- `_/` holds ignored local inputs and expensive trained setup checkpoints. `.venv` is the shared environment symlink.
 
-The `.venv` entry is a shared environment symlink. From the repository root, invoke FL with `python -m FL_code.run_fl`; it defaults to the warm-pool `wz_cancer_warm` protocol, while `--protocol wz_cancer` explicitly selects cold quantizer training. Use `python -m FL_code.run_fl --help` to inspect the remaining options. Experiment modules use the same `python -m FL_code...` form. Run the sparse study with:
+Run from the repository root:
 
 ```bash
-.venv/bin/python -m Experiments.Protocol_test.sparse_replay Experiments/Protocol_test/plans/tr_svhn_30c_f9.json
-.venv/bin/python -m Experiments.Protocol_test.plot Experiments/Protocol_test/Runs_exp/tr_svhn_30c_f9/runs
+.venv/bin/python -m FL_code.run_fl --help
+.venv/bin/python -m pytest -q
 ```
 
-The sparse study writes records and figures under its output root; broader reports live under `Experiments/Protocol_test/Archive_final_experiment_reports/`.
+The default protocol is `wz_cancer_warm`; `--protocol wz_cancer` selects cold training. Current O/S/T defaults use a 256-wide encoder with five own-client history vectors and the squared prior excess-rate penalty. See the [history-default comparison](Experiments/Reports/2026-11_history_default/README.md) and [penalty study](Experiments/Reports/2026-11_prior_excess_penalty/README.md) for their distinct evidence and limitations.
 
-Use `get_into_node.sh` to enter the configured compute node.
+Thesis and paper sources remain under `Thesis_doc/` and `Paper_doc/`.

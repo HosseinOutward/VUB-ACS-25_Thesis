@@ -1,0 +1,143 @@
+complete: O   O             seed43  rows=100
+complete: O   O             seed44  rows=100
+complete: O   O             seed45  rows=100
+complete: O   O             seed46  rows=100
+complete: T   T             seed43  rows=100
+complete: T   T             seed44  rows=100
+complete: T   T             seed45  rows=100
+complete: T   T             seed46  rows=100
+complete: SR  S_quantized   seed43  rows=100
+complete: SR  S_quantized   seed44  rows=100
+complete: SR  S_quantized   seed45  rows=100
+complete: SR  S_quantized   seed46  rows=100
+complete: SOR S_sample_only seed43  rows=100
+complete: SOR S_sample_only seed44  rows=100
+complete: SOR S_sample_only seed45  rows=100
+complete: SOR S_sample_only seed46  rows=100
+
+== 1. Square tables, rate field server_si_rans_stage_rates (legacy name; S = native sample-prior rANS) ==
+
+POOLED rounds 10-19  (rows=400; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        . -10.16  -6.61 -36.13
+T    11.31      .   3.66 -29.03
+SR    7.07  -3.53      . -31.46
+SOR  56.57  40.90  45.90      .
+
+SEED 43  (rows=100; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        .  -1.58 -10.10 -38.75
+T     1.61      .  -8.77 -38.25
+SR   11.23   9.61      . -32.24
+SOR  63.26  61.95  47.57      .
+
+SEED 44  (rows=100; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        . -19.28 -19.59 -41.77
+T    23.89      .  -0.61 -27.64
+SR   24.36   0.62      . -27.30
+SOR  71.75  38.21  37.55      .
+
+SEED 45  (rows=100; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        . -25.17   0.94 -32.26
+T    33.64      .  33.31 -10.15
+SR   -0.93 -24.99      . -32.10
+SOR  47.63  11.29  47.27      .
+
+SEED 46  (rows=100; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        .  13.72   3.42 -31.83
+T   -12.07      .  -9.11 -39.88
+SR   -3.31  10.03      . -34.19
+SOR  46.68  66.33  51.95      .
+
+== 2. DIAGNOSTIC SPLITS ==
+
+TRAINED round 10 only  (rows=40; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+          O       T      SR    SOR
+O         .   -4.78   -8.31 -85.40
+T      5.02       .   -5.30 -84.96
+SR     9.06    5.60       . -83.56
+SOR  584.80  564.67  508.39      .
+
+FROZEN rounds 11-19 only  (rows=360; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        . -10.66  -6.32   8.98
+T    11.93      .   4.88  21.75
+SR    6.75  -4.65      .  16.34
+SOR  -8.24 -17.87 -14.05      .
+
+== 3. Stage tables ==
+
+O: pooled stage RD, bits/float
+  marginal joint prior temporal prior full-SI/native prior native rANS temporal rANS full-SI rANS (legacy) WMAPE dB (raw %)
+1        —      0.4869              —                    —      0.4120             —                0.4120     -3.18 (69.4)
+2        —      0.5902              —                    —      0.4917             —                0.4917     -4.22 (61.5)
+3   1.3845      0.8394              —               0.7083      0.7144             —                0.7144     -7.39 (42.7)
+
+T: pooled stage RD, bits/float
+  marginal joint prior temporal prior full-SI/native prior native rANS temporal rANS full-SI rANS (legacy) WMAPE dB (raw %)
+1        —      0.6346              —                    —      0.4445        0.4445                0.4460     -2.42 (75.7)
+2        —      0.7540              —                    —      0.5401        0.5401                0.5338     -3.83 (64.4)
+3   1.3414      1.0340         0.7917               0.7696      0.7975        0.7975                0.7760     -7.52 (42.1)
+
+SR: pooled stage RD, bits/float
+  marginal joint prior temporal prior full-SI/native prior native rANS temporal rANS full-SI rANS (legacy) WMAPE dB (raw %)
+1        —      0.4801              —                    —      0.4541             —                0.4541     -3.32 (68.2)
+2        —      0.5895              —                    —      0.5436             —                0.5436     -4.47 (59.8)
+3   1.5358      0.9173              —               0.7674      0.7739             —                0.7739     -7.48 (42.3)
+
+SOR: pooled stage RD, bits/float
+  marginal joint prior temporal prior full-SI/native prior native rANS temporal rANS full-SI rANS (legacy) WMAPE dB (raw %)
+1        —      1.4890              —                    —      0.7637             —                0.7637     -3.46 (67.1)
+2        —      1.6082              —                    —      0.8472             —                0.8472     -4.57 (59.1)
+3   2.4641      1.8597              —               1.6972      1.0761             —                1.0761     -8.07 (39.5)
+
+== 4. S acquisition accounting ==
+SR: sample_payload_rate (packet, MiB*8*2^20/model_size, includes metadata) round-10 mean 0.3038 bits/float; stage-1 rate 0.5534; packet share of stage 1 54.9%; frozen acq = 0.0
+  check: payload_size*8*2^20/model_size vs payload_rate max abs diff 5.55e-17
+  check: stage1 - packet = 0.2496; normal-model stage-1 PRIOR rate x unsampled fraction (prior, not rANS; expect somewhat higher) = 0.3104
+SOR: sample_payload_rate (packet, MiB*8*2^20/model_size, includes metadata) round-10 mean 4.0337 bits/float; stage-1 rate 4.2821; packet share of stage 1 94.2%; frozen acq = 0.0
+  check: payload_size*8*2^20/model_size vs payload_rate max abs diff 8.88e-16
+Gap % (row vs column) with packet cost removed from S stage 1 (DIAGNOSTIC; distortion keeps acquired values):
+  full window SR: vs T with packet   -3.53  without   -8.30 | vs O with packet   +7.07  without   +1.75
+  full window SOR: vs T with packet  +40.90  without  -21.84 | vs O with packet  +56.57  without  -13.48
+  round 10    SR: vs T with packet   +5.60  without  -45.19 | vs O with packet   +9.06  without  -43.91
+  round 10    SOR: vs T with packet +564.67  without  -58.38 | vs O with packet +584.80  without  -57.92
+
+== 5. Blow-ups (two-bin stage increment > 1.05 bits/float; S stage 1 measured after removing the packet) ==
+O  : total  12 (trained 0, frozen 12); per seed (trained,frozen) {np.int64(43): (0, 1), np.int64(44): (0, 0), np.int64(45): (0, 7), np.int64(46): (0, 4)}; max increment 2.829; literal count incl. packet 12
+     clients: [0, 3, 4, 7], rounds: [11, 12, 14, 15, 16, 17, 18, 19]
+T  : total  12 (trained 0, frozen 12); per seed (trained,frozen) {np.int64(43): (0, 0), np.int64(44): (0, 4), np.int64(45): (0, 8), np.int64(46): (0, 0)}; max increment 5.960; literal count incl. packet 12
+     clients: [0, 4, 7], rounds: [12, 13, 14, 15, 16, 17, 18, 19]
+SR : total  13 (trained 0, frozen 13); per seed (trained,frozen) {np.int64(43): (0, 2), np.int64(44): (0, 4), np.int64(45): (0, 5), np.int64(46): (0, 2)}; max increment 3.078; literal count incl. packet 13
+     clients: [7, 8], rounds: [11, 12, 13, 14, 15, 16, 18, 19]
+SOR: total   0 (trained 0, frozen 0); per seed (trained,frozen) {np.int64(43): (0, 0), np.int64(44): (0, 0), np.int64(45): (0, 0), np.int64(46): (0, 0)}; max increment 0.849; literal count incl. packet 40
+Union blow-up rows: 31 of 400
+row-level exclusion: retained coverage 369/400 = 92.2%; per seed [97, 92, 86, 94]; trained 40/40, frozen 329/360
+
+POOLED after row-level exclusion  (rows=369; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        .  -5.16  -4.67 -42.73
+T     5.44      .   0.27 -39.64
+SR    4.89  -0.27      . -39.76
+SOR  74.60  65.68  66.01      .
+whole-window (seed, client) exclusion: retained coverage 310/400 = 77.5%; per seed [90, 70, 80, 70]; trained 31/40, frozen 279/360
+
+POOLED after whole-window (seed, client) exclusion  (rows=310; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        .  -4.51  -4.46 -41.84
+T     4.73      .  -0.26 -38.93
+SR    4.67   0.26      . -38.81
+SOR  71.94  63.73  63.44      .
+
+== 6. Dead stages (increment < 0.01; S stage 1 excludes packet) and symbol errors ==
+O  : dead rows per stage [0, 0, 0]; nonzero symbol_error_rate rows 0; non-finite/negative increments 0
+T  : dead rows per stage [0, 0, 0]; nonzero symbol_error_rate rows 0; non-finite/negative increments 0
+SR : dead rows per stage [0, 0, 0]; nonzero symbol_error_rate rows 0; non-finite/negative increments 0
+SOR: dead rows per stage [0, 0, 0]; nonzero symbol_error_rate rows 0; non-finite/negative increments 0
+
+== 7. Per-seed spread, SR vs T and SR vs O (% rate change, negative favours SR) ==
+SR vs T: seed 43: +9.61, seed 44: +0.62, seed 45: -24.99, seed 46: +10.03; range -24.99..+10.03 (width 35.01)
+SR vs O: seed 43: +11.23, seed 44: +24.36, seed 45: -0.93, seed 46: -3.31; range -3.31..+24.36 (width 27.67)

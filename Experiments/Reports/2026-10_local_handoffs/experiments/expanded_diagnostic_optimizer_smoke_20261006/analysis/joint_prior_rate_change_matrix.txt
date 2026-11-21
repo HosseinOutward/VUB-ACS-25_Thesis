@@ -1,0 +1,5 @@
+Equal-distortion rate change (%), row vs column; negative favors row. — = unavailable.
+reference      O  S_m256_e6
+candidate
+O          +0.00     -18.95
+S_m256_e6 +23.38      +0.00

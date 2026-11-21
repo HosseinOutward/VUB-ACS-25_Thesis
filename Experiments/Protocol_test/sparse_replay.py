@@ -24,7 +24,7 @@ from FL_code.FL_core.trace import Trace
 from FL_code.FL_core.utils import StateDictManager, set_global_seed
 from FL_code.cancer_protocol.cancer_protocol import _WZProtocol
 from FL_code.run_fl import FLConfig
-from temp_nsplit import nsplit_quantize
+from .nsplit import nsplit_quantize
 
 # Bump whenever this module's execution semantics change in a way that could produce different
 # records for an unchanged plan/trace, so a completed case cannot be silently reused as if it

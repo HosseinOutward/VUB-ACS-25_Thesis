@@ -1,0 +1,107 @@
+complete: O   O             seed43  rows=100
+complete: O   O             seed44  rows=100
+complete: O   O             seed45  rows=100
+complete: O   O             seed46  rows=100
+complete: T   T             seed43  rows=100
+complete: T   T             seed44  rows=100
+complete: T   T             seed45  rows=100
+complete: T   T             seed46  rows=100
+complete: SR  S_quantized   seed43  rows=100
+complete: SR  S_quantized   seed44  rows=100
+complete: SR  S_quantized   seed45  rows=100
+complete: SR  S_quantized   seed46  rows=100
+complete: SOR S_sample_only seed43  rows=100
+complete: SOR S_sample_only seed44  rows=100
+complete: SOR S_sample_only seed45  rows=100
+complete: SOR S_sample_only seed46  rows=100
+
+T decoder_size (round 10): mean 0.838441 MiB = 0.6290 bits/float over model_size 11181642
+
+===== a. recorded decoder_size: round-10 charge 0.6290 bits/float, amortised over 10 rounds 0.0629 bits/float =====
+
+POOLED full window, T charged  (rows=400; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        . -18.32  -6.61 -36.13
+T    22.43      .  13.90 -22.08
+SR    7.07 -12.20      . -31.46
+SOR  56.57  28.34  45.90      .
+SR vs T(charged) per seed: 43: -1.67, 44: -8.30, 45: -30.41, 46: -1.50
+SR vs T(charged), pooled, row exclusion (kept 369/400): -11.10%
+SR vs T(charged), pooled, whole-window exclusion (kept 310/400): -10.11%
+
+===== 128-wide 234119 params @ 32 bit: round-10 charge 0.6700 bits/float, amortised over 10 rounds 0.0670 bits/float =====
+
+POOLED full window, T charged  (rows=400; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        . -18.80  -6.61 -36.13
+T    23.16      .  14.56 -21.63
+SR    7.07 -12.71      . -31.46
+SOR  56.57  27.60  45.90      .
+SR vs T(charged) per seed: 43: -2.32, 44: -8.82, 45: -30.74, 46: -2.17
+SR vs T(charged), pooled, row exclusion (kept 369/400): -11.72%
+SR vs T(charged), pooled, whole-window exclusion (kept 310/400): -10.71%
+
+===== 128-wide 234119 params @ 16 bit: round-10 charge 0.3350 bits/float, amortised over 10 rounds 0.0335 bits/float =====
+
+POOLED full window, T charged  (rows=400; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        . -14.70  -6.61 -36.13
+T    17.23      .   9.11 -25.33
+SR    7.07  -8.35      . -31.46
+SOR  56.57  33.92  45.90      .
+SR vs T(charged) per seed: 43: +3.30, 44: -4.33, 45: -27.98, 46: +3.57
+SR vs T(charged), pooled, row exclusion (kept 369/400): -6.35%
+SR vs T(charged), pooled, whole-window exclusion (kept 310/400): -5.54%
+
+===== 128-wide 234119 params @ 8 bit: round-10 charge 0.1675 bits/float, amortised over 10 rounds 0.0168 bits/float =====
+
+POOLED full window, T charged  (rows=400; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        . -12.49  -6.61 -36.13
+T    14.27      .   6.39 -27.18
+SR    7.07  -6.00      . -31.46
+SOR  56.57  37.32  45.90      .
+SR vs T(charged) per seed: 43: +6.36, 44: -1.92, 45: -26.51, 46: +6.70
+SR vs T(charged), pooled, row exclusion (kept 369/400): -3.40%
+SR vs T(charged), pooled, whole-window exclusion (kept 310/400): -2.73%
+
+===== 256-wide (what-if) 926983 params @ 32 bit: round-10 charge 2.6529 bits/float, amortised over 10 rounds 0.2653 bits/float =====
+
+POOLED full window, T charged  (rows=400; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        . -36.80  -6.61 -36.13
+T    58.22      .  46.83   0.26
+SR    7.07 -31.89      . -31.46
+SOR  56.57  -0.26  45.90      .
+SR vs T(charged) per seed: 43: -26.12, 44: -28.64, 45: -43.54, 46: -26.32
+SR vs T(charged), pooled, row exclusion (kept 369/400): -34.11%
+SR vs T(charged), pooled, whole-window exclusion (kept 310/400): -32.55%
+
+===== 256-wide (what-if) 926983 params @ 16 bit: round-10 charge 1.3264 bits/float, amortised over 10 rounds 0.1326 bits/float =====
+
+POOLED full window, T charged  (rows=400; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        . -25.80  -6.61 -36.13
+T    34.76      .  25.25 -14.38
+SR    7.07 -20.16      . -31.46
+SOR  56.57  16.80  45.90      .
+SR vs T(charged) per seed: 43: -11.73, 44: -16.50, 45: -35.57, 46: -11.75
+SR vs T(charged), pooled, row exclusion (kept 369/400): -20.65%
+SR vs T(charged), pooled, whole-window exclusion (kept 310/400): -19.35%
+
+===== 256-wide (what-if) 926983 params @ 8 bit: round-10 charge 0.6632 bits/float, amortised over 10 rounds 0.0663 bits/float =====
+
+POOLED full window, T charged  (rows=400; entry = % rate change of ROW vs COLUMN at equal distortion, negative favours row)
+         O      T     SR    SOR
+O        . -18.72  -6.61 -36.13
+T    23.04      .  14.45 -21.71
+SR    7.07 -12.63      . -31.46
+SOR  56.57  27.72  45.90      .
+SR vs T(charged) per seed: 43: -2.21, 44: -8.74, 45: -30.68, 46: -2.06
+SR vs T(charged), pooled, row exclusion (kept 369/400): -11.62%
+SR vs T(charged), pooled, whole-window exclusion (kept 310/400): -10.61%
+
+===== Break-even round-10 charge (uniform over T round-10 rows); negative = T could be credited =====
+no exclusion            : SR vs T at zero charge -3.53%; break-even -0.2251 bits/float = -10.75 bits/param (234,119 params) = -2.72 bits/param (926,983 params)
+row exclusion           : SR vs T at zero charge -0.27%; break-even -0.0140 bits/float = -0.67 bits/param (234,119 params) = -0.17 bits/param (926,983 params)
+whole-window exclusion  : SR vs T at zero charge +0.26%; break-even +0.0143 bits/float = +0.68 bits/param (234,119 params) = +0.17 bits/param (926,983 params)

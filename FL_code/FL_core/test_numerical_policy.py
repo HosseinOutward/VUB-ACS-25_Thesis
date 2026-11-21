@@ -1,6 +1,7 @@
 """Regression checks for execution-history-independent CUDA precision and provenance."""
 
 from collections.abc import Iterator
+from contextlib import nullcontext
 from pathlib import Path
 from typing import Any
 
@@ -21,8 +22,9 @@ from FL_code.run_fl import FLConfig
 
 @pytest.fixture(autouse=True)
 def restore_policy() -> Iterator[None]:
-    """Leave the test process's backend and RNG state untouched."""
-    with NumericalPolicy.current().scope(), torch.random.fork_rng(devices=list(range(torch.cuda.device_count()))):
+    """Run on the declared CUDA device and restore the caller's device, backend and RNG state."""
+    device = torch.cuda.device(0) if torch.cuda.is_available() else nullcontext()
+    with device, NumericalPolicy.current().scope(), torch.random.fork_rng(devices=list(range(torch.cuda.device_count()))):
         yield
 
 

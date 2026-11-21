@@ -1,0 +1,84 @@
+
+===== iid: weighted held-out residual fraction (tensor-normalised, true-size weights) =====
+set                      age1     age2     age3     age5
+none                   1.0000   1.0000   1.0000   1.0000
+own                    0.9849   0.9871   0.9905   0.9955
+own+op1                0.9847   0.9870   0.9903   0.9954
+own+op5                0.9842   0.9865   0.9897   0.9945
+own+same_all           0.9826   0.9849   0.9882   0.9931
+own+same_lower         0.9848   0.9869   0.9903   0.9953
+own+same_nb            0.9848   0.9870   0.9903   0.9954
+own+op1+same_all       0.9824   0.9847   0.9880   0.9930
+own+op5+same_all       0.9823   0.9846   0.9879   0.9926
+op1                    0.9999   0.9999   0.9999   0.9999
+op5                    0.9984   0.9984   0.9984   0.9984
+same_all               0.9973   0.9973   0.9973   0.9973
+same_lower             0.9998   0.9998   0.9998   0.9998
+same_nb                0.9998   0.9998   0.9998   0.9998
+all13                  0.9823   0.9847   0.9879   0.9927
+
+----- iid: bits/coord saved vs own(a), same age (0.5*log2(res_ref/res_set), positive = set better) -----
+set                      age1     age2     age3     age5
+own+op1                0.0001   0.0001   0.0001   0.0001
+own+op5                0.0005   0.0005   0.0005   0.0007
+own+same_all           0.0017   0.0016   0.0017   0.0018
+own+same_lower         0.0001   0.0001   0.0001   0.0001
+own+same_nb            0.0001   0.0001   0.0001   0.0001
+own+op1+same_all       0.0019   0.0017   0.0018   0.0018
+own+op5+same_all       0.0020   0.0018   0.0019   0.0021
+op1                   -0.0109  -0.0093  -0.0069  -0.0032
+op5                   -0.0098  -0.0082  -0.0058  -0.0021
+same_all              -0.0090  -0.0074  -0.0050  -0.0013
+same_lower            -0.0108  -0.0092  -0.0068  -0.0031
+same_nb               -0.0108  -0.0092  -0.0068  -0.0031
+all13                  0.0019   0.0018   0.0019   0.0021
+
+----- iid: bits/coord saved vs own(1) (0.5*log2(res_ref/res_set), positive = set better) -----
+set                      age1     age2     age3     age5
+own+op1                0.0001  -0.0015  -0.0039  -0.0076
+own+op5                0.0005  -0.0011  -0.0035  -0.0070
+own+same_all           0.0017   0.0000  -0.0024  -0.0059
+own+same_lower         0.0001  -0.0015  -0.0039  -0.0076
+own+same_nb            0.0001  -0.0015  -0.0039  -0.0076
+own+op1+same_all       0.0019   0.0002  -0.0022  -0.0059
+own+op5+same_all       0.0020   0.0002  -0.0021  -0.0056
+op1                   -0.0109  -0.0109  -0.0109  -0.0109
+op5                   -0.0098  -0.0098  -0.0098  -0.0098
+same_all              -0.0090  -0.0090  -0.0090  -0.0090
+same_lower            -0.0108  -0.0108  -0.0108  -0.0108
+same_nb               -0.0108  -0.0108  -0.0108  -0.0108
+all13                  0.0019   0.0002  -0.0022  -0.0056
+
+----- iid: tensor-type breakdown (age 1 unless stated) -----
+type         coord%  energy%          own1      own1+op5     own1+same          own5     own5+same      same_all      g(op5|1)     g(same|1)     g(same|5)
+conv          99.87    95.77        0.9850        0.9842        0.9826        0.9955        0.9931        0.9973        0.0005        0.0017        0.0018
+bn_weight      0.04     0.20        0.9739        0.9704        0.9660        0.9887        0.9796        0.9856        0.0027        0.0061        0.0068
+bn_bias        0.04     0.14        0.9683        0.9624        0.9569        0.9795        0.9687        0.9743        0.0047        0.0092        0.0086
+fc             0.05     3.88        0.9826        0.9724        0.9671        0.9925        0.9776        0.9850        0.0075        0.0115        0.0108
+top-3 energy tensors (raw delta energy share, coord share): #0(conv) 9.2% / 0.08%, #30(conv) 8.5% / 2.64%, #15(conv) 8.2% / 0.66%
+
+----- iid: pooled UN-normalised R^2, raw coordinates, true-size weighted (August style) -----
+set                    in-s a1   held a1   in-s a2   held a2   in-s a3   held a3   in-s a5   held a5
+own                     0.0146    0.0142    0.0128    0.0125    0.0096    0.0094    0.0049    0.0049
+own+op1                 0.0147    0.0144    0.0129    0.0126    0.0097    0.0095    0.0049    0.0049
+own+op5                 0.0159    0.0155    0.0139    0.0136    0.0109    0.0107    0.0065    0.0065
+own+same_all            0.0174    0.0172    0.0155    0.0153    0.0124    0.0124    0.0079    0.0080
+own+op5+same_all        0.0180    0.0178    0.0160    0.0158    0.0130    0.0129    0.0087    0.0088
+all13                   0.0180    0.0178    0.0160    0.0158    0.0130    0.0129    0.0087    0.0088
+same_all                0.0035    0.0036    0.0035    0.0036    0.0035    0.0036    0.0035    0.0036
+
+----- iid: diagnostics, pooled cosine per tensor type (age 1; weighted mean [min, max over tensors]) -----
+own(t-1) ~ y                        conv=0.06[0.02,0.09]  bn_weight=0.08[0.06,0.12]  bn_bias=0.08[0.05,0.16]  fc=0.03[-0.02,0.03]
+others_mean(t-1) ~ y                conv=-0.00[-0.06,0.02]  bn_weight=0.02[-0.03,0.15]  bn_bias=0.04[-0.01,0.24]  fc=-0.09[-0.17,-0.09]
+others_mean(t) ~ y                  conv=0.05[0.04,0.15]  bn_weight=0.10[0.04,0.28]  bn_bias=0.12[0.03,0.40]  fc=0.12[0.12,0.19]
+neighbour(t) ~ y                    conv=0.01[0.00,0.03]  bn_weight=0.03[-0.00,0.10]  bn_bias=0.03[-0.01,0.18]  fc=0.03[0.03,0.05]
+others_mean(t-1) ~ others_mean(t)   conv=0.04[-0.14,0.15]  bn_weight=0.11[-0.06,0.48]  bn_bias=0.15[0.01,0.60]  fc=-0.28[-0.44,-0.28]
+client-specific part t vs t-1       conv=0.07[0.04,0.09]  bn_weight=0.07[0.05,0.12]  bn_bias=0.06[0.04,0.10]  fc=0.05[0.01,0.05]
+
+----- iid: non-linear check, weighted held-out residual fraction (shared model across tensors, normalised rows) -----
+set               linear       MLP  | MLP bits saved vs MLP own(age)
+own1              0.9823    0.9839  | 0.0000
+own1+same         0.9803    0.9830  | 0.0006
+own1+op5          0.9818    0.9894  | -0.0040
+own5              0.9920    0.9948  | 0.0000
+own5+same         0.9899    0.9936  | 0.0008

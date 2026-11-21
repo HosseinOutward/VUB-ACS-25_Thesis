@@ -1,0 +1,160 @@
+complete: O   O             seed43  rows=100
+complete: O   O             seed44  rows=100
+complete: O   O             seed45  rows=100
+complete: O   O             seed46  rows=100
+complete: T   T             seed43  rows=100
+complete: T   T             seed44  rows=100
+complete: T   T             seed45  rows=100
+complete: T   T             seed46  rows=100
+complete: SR  S_quantized   seed43  rows=100
+complete: SR  S_quantized   seed44  rows=100
+complete: SR  S_quantized   seed45  rows=100
+complete: SR  S_quantized   seed46  rows=100
+complete: SOR S_sample_only seed43  rows=100
+complete: SOR S_sample_only seed44  rows=100
+complete: SOR S_sample_only seed45  rows=100
+complete: SOR S_sample_only seed46  rows=100
+
+== 0. Counts (all rounds 10-19 / frozen 11-19 rows of 360 frozen) ==
+O: total 12, frozen 12, trained 0, stage of blown row {1: 12}, peak median 1.41 max 2.83
+T: total 12, frozen 12, trained 0, stage of blown row {1: 12}, peak median 2.40 max 5.96
+SR: total 13, frozen 13, trained 0, stage of blown row {1: 13}, peak median 2.07 max 3.08
+
+== 1. Co-occurrence across seeds: #(client, round) cells (frozen, 90 cells) by number of seeds (of 4) blown ==
+O: p=0.0333  k seeds: observed [78, 12, 0, 0, 0]  expected-independent [78.59, 10.84, 0.56, 0.01, 0.0]
+   cells with >=2 seeds: []
+   blow rows per client (0-9): [7, 0, 0, 3, 1, 0, 0, 1, 0, 0]   per round (11-19): [2, 1, 0, 1, 1, 2, 2, 1, 2]
+T: p=0.0333  k seeds: observed [78, 12, 0, 0, 0]  expected-independent [78.59, 10.84, 0.56, 0.01, 0.0]
+   cells with >=2 seeds: []
+   blow rows per client (0-9): [8, 0, 0, 0, 1, 0, 0, 3, 0, 0]   per round (11-19): [0, 2, 1, 1, 3, 1, 1, 2, 1]
+SR: p=0.0361  k seeds: observed [79, 9, 2, 0, 0]  expected-independent [77.69, 11.64, 0.65, 0.02, 0.0]
+   cells with >=2 seeds: [(8, 14, 2), (8, 15, 2)]
+   blow rows per client (0-9): [0, 0, 0, 0, 0, 0, 0, 4, 9, 0]   per round (11-19): [1, 1, 1, 3, 3, 1, 0, 2, 1]
+Across codecs (frozen rows; overlap of blown (seed,client,round) vs independent expectation / of (client,round) cells):
+  O-T: row overlap 6 (expected 0.40; |O|=12, |T|=12); cell overlap 6 (expected 1.60; 12, 12); clients O: [0, 3, 4, 7] T: [0, 4, 7]
+  O-SR: row overlap 0 (expected 0.43; |O|=12, |SR|=13); cell overlap 0 (expected 1.47; 12, 11); clients O: [0, 3, 4, 7] SR: [7, 8]
+  T-SR: row overlap 0 (expected 0.43; |T|=12, |SR|=13); cell overlap 3 (expected 1.47; 12, 11); clients T: [0, 4, 7] SR: [7, 8]
+
+== 2. Persistence: per affected (seed, client): blown-stage rate by round 10..19 ('*' = blow-up), then final WMAPE % ==
+-- O
+s43 c7 st1 rate: 0.38  0.39  0.38  0.39  0.39  0.39  1.04  1.06* 1.00  0.40
+          wmape:  35.4   35.7   35.5   36.3   35.9   37.1   36.7   37.1   35.3   35.8
+s45 c0 st1 rate: 0.41  1.17* 0.76  0.86  1.23* 1.11* 1.81* 1.55* 1.27* 1.14*
+          wmape:  50.7   51.2   50.3   49.8   52.4   50.0   51.3   49.6   49.8   49.9
+s46 c3 st1 rate: 0.38  2.83* 0.39  0.39  0.44  0.41  2.25* 0.41  0.41  2.14*
+          wmape:  41.4   42.4   43.8   42.1   41.9   41.8   41.4   42.6   43.1   41.3
+s46 c4 st1 rate: 0.38  0.39  2.06* 0.83  0.40  0.39  0.41  0.41  0.40  0.86
+          wmape:  35.7   36.2   35.8   36.4   36.3   36.1   36.6   36.5   36.2   37.0
+O: P(blown at r+1 | blown at r<19) = 0.50 (n=10); unconditional frozen rate 0.033
+-- T
+s44 c4 st1 rate: 0.38  0.82  0.39  0.39  0.39  2.24* 0.79  0.41  0.39  0.39
+          wmape:  39.3   41.6   41.7   43.9   44.8   45.5   47.7   47.9   46.1   49.5
+s44 c7 st1 rate: 0.38  1.01  1.12* 0.94  0.51  1.64* 0.87  0.51  1.88* 0.45
+          wmape:  37.3   37.1   37.0   36.9   37.2   37.4   37.6   38.1   37.9   37.7
+s45 c0 st1 rate: 0.38  0.60  1.78* 2.57* 2.96* 1.94* 4.24* 5.70* 5.96* 2.88*
+          wmape:  36.8   36.8   37.0   36.8   37.7   37.2   37.3   36.8   36.8   37.0
+T: P(blown at r+1 | blown at r<19) = 0.64 (n=11); unconditional frozen rate 0.033
+-- SR
+s43 c7 st1 rate: 0.26  0.49  0.63  0.97  0.64  1.14* 1.05  0.78  2.31* 0.57
+          wmape:  32.9   38.3   38.3   38.1   38.3   38.5   38.2   38.5   38.2   38.1
+s44 c8 st1 rate: 0.26  0.98  0.39  2.67* 2.66* 3.08* 2.75* 0.40  0.40  0.40
+          wmape:  33.9   41.2   37.2   41.1   39.4   43.6   38.9   40.7   40.9   40.0
+s45 c8 st1 rate: 0.27  2.00* 0.40  0.40  1.89* 2.05* 0.40  0.40  1.12* 1.07*
+          wmape:  32.7   39.4   35.8   39.4   37.5   41.7   37.5   38.8   38.7   37.8
+s46 c7 st1 rate: 0.26  0.39  2.07* 0.39  2.54* 0.40  0.40  0.40  0.40  0.40
+          wmape:  33.1   38.5   38.4   37.8   38.3   38.0   37.9   38.3   38.6   38.2
+SR: P(blown at r+1 | blown at r<19) = 0.42 (n=12); unconditional frozen rate 0.036
+
+== 3. Stage anatomy: blown row vs same (seed, client) previous round and vs non-blown median (stage of the blow) ==
+-- O: cols = seed client round stage | rANS, stage-WMAPE%, joint-prior | prev-round same | final WMAPE cur, prev | prev blown
+  43 7 17 1 1.06 65.45 1.00 1.04 64.76 1.00 37.13 36.70 False
+  45 0 11 1 1.17 66.80 1.68 0.41 65.05 1.86 51.18 50.73 False
+  45 0 14 1 1.23 70.03 1.81 0.86 64.57 0.48 52.40 49.83 False
+  45 0 15 1 1.11 65.24 0.47 1.23 70.03 1.81 49.97 52.40 True
+  45 0 16 1 1.81 67.52 0.73 1.11 65.24 0.47 51.27 49.97 True
+  45 0 17 1 1.55 64.10 0.47 1.81 67.52 0.73 49.59 51.27 True
+  45 0 18 1 1.27 64.48 0.48 1.55 64.10 0.47 49.78 49.59 True
+  45 0 19 1 1.14 64.64 0.82 1.27 64.48 0.48 49.86 49.78 True
+  46 3 11 1 2.83 70.40 0.98 0.38 66.44 0.84 42.44 41.35 False
+  46 3 16 1 2.25 64.97 0.98 0.41 68.29 0.80 41.45 41.82 False
+  46 3 19 1 2.14 65.06 0.94 0.41 74.64 0.80 41.28 43.08 False
+  46 4 12 1 2.06 62.95 1.03 0.39 63.42 0.61 35.84 36.25 False
+  median blown: rate 1.41 wmape 65.2 joint 0.96; median previous-round: 0.95 65.1 0.76; non-blown frozen medians (all stages): rate 0.24 joint 0.25
+  joint-prior in blown row > 1.05: 2/12; wmape ratio cur/prev stage median 1.00
+-- T: cols = seed client round stage | rANS, stage-WMAPE%, joint-prior | prev-round same | final WMAPE cur, prev | prev blown
+  44 4 15 1 2.24 69.13 1.04 0.39 69.89 1.09 45.46 44.80 False
+  44 7 12 1 1.12 69.15 0.94 1.01 69.65 1.08 36.99 37.15 False
+  44 7 15 1 1.64 68.08 0.99 0.51 68.55 0.94 37.42 37.21 False
+  44 7 18 1 1.88 75.14 1.12 0.51 70.06 1.13 37.91 38.08 False
+  45 0 12 1 1.78 70.68 1.03 0.60 74.63 0.96 37.00 36.77 False
+  45 0 13 1 2.57 69.13 1.03 1.78 70.68 1.03 36.85 37.00 True
+  45 0 14 1 2.96 83.75 0.96 2.57 69.13 1.03 37.74 36.85 True
+  45 0 15 1 1.94 73.17 1.03 2.96 83.75 0.96 37.16 37.74 True
+  45 0 16 1 4.24 76.01 0.96 1.94 73.17 1.03 37.25 37.16 True
+  45 0 17 1 5.70 69.13 0.90 4.24 76.01 0.96 36.78 37.25 True
+  45 0 18 1 5.96 69.88 0.92 5.70 69.13 0.90 36.82 36.78 True
+  45 0 19 1 2.88 68.91 0.90 5.96 69.88 0.92 37.03 36.82 True
+  median blown: rate 2.40 wmape 69.5 joint 0.97; median previous-round: 1.86 70.0 1.00; non-blown frozen medians (all stages): rate 0.25 joint 0.27
+  joint-prior in blown row > 1.05: 1/12; wmape ratio cur/prev stage median 0.99
+-- SR: cols = seed client round stage | rANS, stage-WMAPE%, joint-prior | prev-round same | final WMAPE cur, prev | prev blown
+  43 7 15 1 1.14 64.65 1.05 0.64 63.81 0.96 38.47 38.28 False
+  43 7 18 1 2.31 64.48 1.05 0.78 65.34 1.05 38.20 38.50 False
+  44 8 13 1 2.67 74.45 0.94 0.39 64.38 0.72 41.13 37.15 False
+  44 8 14 1 2.66 68.26 0.93 2.67 74.45 0.94 39.36 41.13 True
+  44 8 15 1 3.08 87.24 1.01 2.66 68.26 0.93 43.56 39.36 True
+  44 8 16 1 2.75 67.75 0.94 3.08 87.24 1.01 38.91 43.56 True
+  45 8 11 1 2.00 75.09 1.11 0.27 52.02 1.04 39.39 32.68 False
+  45 8 14 1 1.89 67.82 1.07 0.40 74.45 1.23 37.54 39.38 False
+  45 8 15 1 2.05 87.69 1.11 1.89 67.82 1.07 41.74 37.54 True
+  45 8 18 1 1.12 73.29 1.24 0.40 72.96 1.23 38.71 38.81 False
+  45 8 19 1 1.07 70.10 1.24 1.12 73.29 1.24 37.85 38.71 True
+  46 7 12 1 2.07 63.67 0.94 0.39 63.26 0.74 38.35 38.49 False
+  46 7 14 1 2.54 63.53 1.01 0.39 63.38 0.73 38.27 37.83 False
+  median blown: rate 2.07 wmape 68.3 joint 1.05; median previous-round: 0.64 67.8 1.01; non-blown frozen medians (all stages): rate 0.24 joint 0.26
+  joint-prior in blown row > 1.05: 5/13; wmape ratio cur/prev stage median 1.00
+
+== 4. Raw-update statistics, blow-up vs non-blow-up frozen rows (median blow | median ok | AUC; AUC>0.5 means larger in blow-ups) ==
+Raw stats are seed-independent (same trace); rows = (seed, client, round) of each codec, so AUC is row-weighted.
+-- O (n blow=12, ok=348)
+   norm_ratio                0.893 |    0.936 | AUC 0.55
+   max_tensor_norm_ratio     1.375 |    1.196 | AUC 0.58
+   max_scale_drift           1.384 |    1.229 | AUC 0.59
+   prev_corr                 0.055 |    0.057 | AUC 0.43
+   kurtosis                 25.893 |   22.831 | AUC 0.59
+   r10_corr                  0.074 |    0.051 | AUC 0.57
+-- T (n blow=12, ok=348)
+   norm_ratio                1.031 |    0.918 | AUC 0.59
+   max_tensor_norm_ratio     1.399 |    1.196 | AUC 0.61
+   max_scale_drift           1.404 |    1.227 | AUC 0.64
+   prev_corr                 0.054 |    0.057 | AUC 0.39
+   kurtosis                 24.968 |   22.831 | AUC 0.49
+   r10_corr                  0.045 |    0.053 | AUC 0.45
+-- SR (n blow=13, ok=347)
+   norm_ratio                0.994 |    0.918 | AUC 0.60
+   max_tensor_norm_ratio     1.241 |    1.196 | AUC 0.63
+   max_scale_drift           1.240 |    1.229 | AUC 0.61
+   prev_corr                 0.052 |    0.057 | AUC 0.50
+   kurtosis                 20.659 |   23.292 | AUC 0.42
+   r10_corr                  0.102 |    0.051 | AUC 0.66
+Cell-level, any codec blown (client, round):
+   norm_ratio                0.968 |    0.887 | AUC 0.61
+   max_tensor_norm_ratio     1.341 |    1.126 | AUC 0.63
+   max_scale_drift           1.353 |    1.150 | AUC 0.64
+   prev_corr                 0.054 |    0.058 | AUC 0.46
+   kurtosis                 21.804 |   23.456 | AUC 0.46
+   r10_corr                  0.061 |    0.047 | AUC 0.57
+Largest raw-stat cells (top 5 by max_scale_drift / norm_ratio / lowest prev_corr):
+   max_scale_drift: (c4,r16) 2.18, (c8,r12) 2.10, (c6,r12) 1.97, (c5,r15) 1.96, (c5,r11) 1.91
+   norm_ratio: (c4,r16) 1.89, (c8,r12) 1.82, (c8,r17) 1.53, (c4,r13) 1.50, (c4,r14) 1.49
+   prev_corr: (c0,r18) -0.10, (c5,r15) -0.09, (c1,r19) -0.06, (c3,r14) -0.05, (c0,r19) -0.05
+
+== 5. Blow-ups by round (rows over 40 seed-client pairs; round 10 = trained) ==
+round_id  10  11  12  13  14  15  16  17  18  19
+O          0   2   1   0   1   1   2   2   1   2
+T          0   0   2   1   1   3   1   1   2   1
+SR         0   1   1   1   3   3   1   0   2   1
+Number of distinct (seed, client) pairs that first blow at round r:
+round_id  10  11  12  13  14  15  16  17  18  19
+O          0   2   1   0   0   0   0   1   0   0
+T          0   0   2   0   0   1   0   0   0   0
+SR         0   1   1   1   0   1   0   0   0   0

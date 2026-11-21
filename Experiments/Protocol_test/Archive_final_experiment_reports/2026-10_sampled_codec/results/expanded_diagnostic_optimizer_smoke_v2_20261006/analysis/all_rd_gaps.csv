@@ -1,9 +1,0 @@
-candidate,reference,metric,reason,forward_rate_change_percent,reverse_rate_change_percent,symmetric_rate_change_percent,bidirectional_knot_rate_change_percent,equal_rate_reason,equal_rate_wmape_change_percent,reverse_equal_rate_wmape_change_percent,symmetric_equal_rate_wmape_change_percent
-O,O,full_si_rans,,0.0,0.0,0.0,0.0,,0.0,0.0,0.0
-O,S_m256_e6,full_si_rans,,-33.7790660571489,51.00964913346034,-42.394357595304626,-41.45377212869481,non_overlapping_rate,,,
-S_m256_e6,O,full_si_rans,,51.00964913346034,-33.7790660571489,42.394357595304626,41.45377212869481,non_overlapping_rate,,,
-S_m256_e6,S_m256_e6,full_si_rans,,0.0,0.0,0.0,0.0,,0.0,0.0,0.0
-O,O,joint_prior,,0.0,0.0,0.0,0.0,,0.0,0.0,0.0
-O,S_m256_e6,joint_prior,,-18.95145712686318,23.382847433207285,-21.167152280035232,-20.353162731509997,,-22.71657561583207,29.393852299958034,-26.055213957895052
-S_m256_e6,O,joint_prior,,23.382847433207285,-18.95145712686318,21.167152280035232,20.353162731509997,,29.393852299958034,-22.71657561583207,26.055213957895052
-S_m256_e6,S_m256_e6,joint_prior,,0.0,0.0,0.0,0.0,,0.0,0.0,0.0
