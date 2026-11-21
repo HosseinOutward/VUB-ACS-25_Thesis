@@ -1,0 +1,48 @@
+{
+  "rows": 72,
+  "targets": [
+    5,
+    17,
+    29
+  ],
+  "rounds": [
+    12,
+    29,
+    45,
+    59
+  ],
+  "levels": [
+    {
+      "level_k": 1,
+      "mse": 3.0255917586,
+      "var_y": 3.439870894,
+      "pooled_r2": 0.1204345012,
+      "gaussian_proxy_vs_own_bits": 0.0,
+      "mse_reduction_vs_own_percent": 0.0
+    },
+    {
+      "level_k": 5,
+      "mse": 2.8861988499,
+      "var_y": 3.439870894,
+      "pooled_r2": 0.1609572164,
+      "gaussian_proxy_vs_own_bits": 0.0340233191,
+      "mse_reduction_vs_own_percent": 4.6071287796
+    },
+    {
+      "level_k": 10,
+      "mse": 2.7665200608,
+      "var_y": 3.439870894,
+      "pooled_r2": 0.1957488679,
+      "gaussian_proxy_vs_own_bits": 0.0645724767,
+      "mse_reduction_vs_own_percent": 8.5626785928
+    },
+    {
+      "level_k": 30,
+      "mse": 2.5416062277,
+      "var_y": 3.439870894,
+      "pooled_r2": 0.26113325,
+      "gaussian_proxy_vs_own_bits": 0.1257384042,
+      "mse_reduction_vs_own_percent": 15.9963924251
+    }
+  ]
+}
