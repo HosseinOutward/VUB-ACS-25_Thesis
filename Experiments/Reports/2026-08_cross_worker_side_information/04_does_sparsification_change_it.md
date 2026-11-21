@@ -23,14 +23,14 @@ bits/coordinate coded blind — over half the entire 0.89-bit budget.
 ---
 
 ## T11 — Top-k sparsification with error feedback
-[run24_longf_sparse10_o](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run24_longf_sparse10_o/compression_records.csv),
-[run25_longf_sparse10_t](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run25_longf_sparse10_t/compression_records.csv)
+[run24_longf_sparse10_o](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run24_longf_sparse10_o/compression_records.csv),
+[run25_longf_sparse10_t](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run25_longf_sparse10_t/compression_records.csv)
 
 **Idea.** Code the vector the way sparse FL actually transmits it, and see whether the O-vs-T gap
 widens.
 
 **How.** `--sparsify-keep 0.1` in the
-[report replay](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/experiment/replay.py): `effective = raw + residual`, send top-k by
+[report replay](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/experiment/replay.py): `effective = raw + residual`, send top-k by
 magnitude, `residual = effective - sent`, carried per worker across rounds. Verified
 `sent + residual == effective` exactly, exactly k coordinates sent, and keep=1.0 a no-op. A separate
 `sparsification_records.csv` carries error against the *raw* delta, since sparsifying changes
@@ -46,8 +46,8 @@ claimed.
 ---
 
 ## T12 — One shared support for the whole cohort
-[run26_longf_shared10_o](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run26_longf_shared10_o/compression_records.csv),
-[run27_longf_shared10_t](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run27_longf_shared10_t/compression_records.csv)
+[run26_longf_shared10_o](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run26_longf_shared10_o/compression_records.csv),
+[run27_longf_shared10_t](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run27_longf_shared10_t/compression_records.csv)
 
 **Idea.** Force the support to be *identical* across workers, so the mask stops being per-worker
 information and every worker's side information lines up coordinate for coordinate.

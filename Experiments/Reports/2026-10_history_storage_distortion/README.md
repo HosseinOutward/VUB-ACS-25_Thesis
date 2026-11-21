@@ -18,7 +18,7 @@ The studies use one seed-44 SVHN/ResNet18 identity-FL trajectory. All 30 clients
 - [Per-layer MAPE table](PER_LAYER_MAPE.md).
 - [Retained evidence index](results/README.md): five reports, six figures, compact summaries, metadata, storage/timing/histogram tables, and pooled layer/magnitude tables. The four removed detailed CSVs are documented with hashes and row counts in [removed_bulk.json](results/removed_bulk.json); they are intentionally not retained.
 
-The archived scripts are in [code/](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Archive/2026-10_history_storage_distortion/code). Shared FL, trace, codec, and normalization implementations are imported from `FL_code`; production code is not copied into this archive.
+The archived scripts are in [code/](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Archive/2026-10_history_storage_distortion/code). Shared FL, trace, codec, and normalization implementations are imported from `FL_code`; production code is not copied into this archive.
 
 ## Regeneration
 

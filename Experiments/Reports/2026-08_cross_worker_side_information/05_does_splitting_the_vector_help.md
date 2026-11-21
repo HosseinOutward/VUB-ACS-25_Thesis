@@ -5,8 +5,8 @@ Setup and scope: [00_setup.md](00_setup.md).
 ---
 
 ## M1 — Which coordinates actually use the extra side information?
-[run5](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run5_longf_o_elem/compression_records.csv) vs
-[run7](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run7_longf_t_elem/compression_records.csv) element dumps; compact derived
+[run5](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run5_longf_o_elem/compression_records.csv) vs
+[run7](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run7_longf_t_elem/compression_records.csv) element dumps; compact derived
 tables are retained in [the M1 analysis](results/analysis/elements_o_vs_t/strata_summary.csv).
 
 **Idea.** If some coordinates need the cross-worker columns and others do not, separate quantizers
@@ -27,13 +27,13 @@ workers.
 ---
 
 ## T13 — Three quantizers on the measured partition
-[run28_longf_op3db](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run28_longf_op3db/compression_records.csv), using the retained
+[run28_longf_op3db](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run28_longf_op3db/compression_records.csv), using the retained
 three-way partition (historical artifact: `results/partitions/three_way_db.npy`; omitted from this tree)
 
 **Idea.** Give T-preferring, indifferent and O-preferring coordinates their own quantizer, all with
 O's full side information, so only the partition differs.
 
-**How.** [`OP_RoundCodec`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/experiment/experiment_codecs/partition_round_codec.py): one quantizer per
+**How.** [`OP_RoundCodec`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/experiment/experiment_codecs/partition_round_codec.py): one quantizer per
 label, applied to *rows* after a single whole-vector
 preprocessing, so normalization, metadata and SI stay identical to O. Each part priced by its own
 conditional prior. A `frozen_round_codec` hook keeps the split alive through the frozen rounds —
@@ -47,8 +47,8 @@ detects O-vs-T at **t = +5.45**.
 ---
 
 ## T14 — Reassign each coordinate to whichever quantizer codes it best
-[run29_longf_op3_crosseval](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run29_longf_op3_crosseval/compression_records.csv) ->
-[run30_longf_op3_iter2](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run30_longf_op3_iter2/compression_records.csv), using the
+[run29_longf_op3_crosseval](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run29_longf_op3_crosseval/compression_records.csv) ->
+[run30_longf_op3_iter2](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run30_longf_op3_iter2/compression_records.csv), using the
 reassigned partition (historical artifact: `results/partitions/three_way_reassigned.npy`; omitted from this tree)
 
 **Idea.** T13's partition was chosen before those three quantizers existed. Ask them directly — this
@@ -69,7 +69,7 @@ rounds.
 ---
 
 ## M2 — What did the split actually learn?
-analysis of the [run29-derived labels](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/partitions/three_way_reassigned.json)
+analysis of the [run29-derived labels](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/partitions/three_way_reassigned.json)
 
 **Idea.** If the assignment clusters structurally — by layer, or by the weights feeding one neuron —
 it could be assigned for free instead of transmitted.

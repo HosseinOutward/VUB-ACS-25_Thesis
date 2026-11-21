@@ -79,14 +79,14 @@ future win would be an upper-bound result rather than a deployable worker-side p
 ## Evidence and reproduction
 
 The [run manifest](results/run_manifest.md) links every retained final and exploratory record and
-gives current rerun commands. Compact derived evidence is under [results/analysis](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/analysis):
+gives current rerun commands. Compact derived evidence is under [results/analysis](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/analysis):
 `rd_gaps.csv`, `rd_curves.csv`, `archive_rd_gaps.csv` and `baseline_reproduction.csv`. Regenerate it
-with [analyse_rd.py](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/experiment/analyse_rd.py). The complete experimental package and its tests are
-under [experiment/index_aware_codec](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/experiment/index_aware_codec).
+with [analyse_rd.py](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/experiment/analyse_rd.py). The complete experimental package and its tests are
+under [experiment/index_aware_codec](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/experiment/index_aware_codec).
 
 The FE extension, including all aggregate/per-case records and logs, is under
-[results/sparse_encoder_history](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history). Regenerate its tables and plots
-with [analyse_sparse_encoder_history.py](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/experiment/analyse_sparse_encoder_history.py).
+[results/sparse_encoder_history](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history). Regenerate its tables and plots
+with [analyse_sparse_encoder_history.py](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/experiment/analyse_sparse_encoder_history.py).
 
 This report is the canonical owner of all its records; shared replay and RD helpers live in
 `Experiments/Protocol_test/` without compatibility result links.

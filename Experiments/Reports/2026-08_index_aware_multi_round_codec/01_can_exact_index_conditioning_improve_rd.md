@@ -5,8 +5,8 @@ Setup and caveats: [00_setup.md](00_setup.md). The compact source for every numb
 [rd_gaps.csv](results/analysis/rd_gaps.csv).
 
 ## M1 — Exact nearby-coordinate identity
-[Implementation and tests](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/experiment/index_aware_codec/index_aware_model.py),
-[quantizer integration](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/experiment/index_aware_codec/index_quantizer.py)
+[Implementation and tests](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/experiment/index_aware_codec/index_aware_model.py),
+[quantizer integration](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/experiment/index_aware_codec/index_quantizer.py)
 
 **Idea.** Determine whether adjacent coordinates can receive different learned features; value
 hashing or modulo aliasing would make a negative RD result uninterpretable.
@@ -54,8 +54,8 @@ fixes. The control is the same historical O/T records as T1.
 **Verdict.** Multi-round data removes most single-round overfit, but all indexed gains remain negative.
 
 ## T3 — Final expanded OMI and TMI
-[`OMI`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OMI/compression_records.csv),
-[`TMI`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TMI/compression_records.csv)
+[`OMI`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OMI/compression_records.csv),
+[`TMI`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TMI/compression_records.csv)
 
 **Idea.** Test the complete improved proposal: exact identity, shared gradients, larger models,
 longer training, weighted lag-1 replay, bounded routing and candidate collapse rejection.

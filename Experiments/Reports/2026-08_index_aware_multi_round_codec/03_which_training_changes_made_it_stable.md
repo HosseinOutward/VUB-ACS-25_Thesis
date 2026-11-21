@@ -54,8 +54,8 @@ current-task sampling to 95%.
 **Verdict.** Conservative routing creates plausible probes, but one client is not a generalization test.
 
 ## T10 — Two attempts plus constant-plane rejection
-[`final OMI`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OMI/compression_records.csv),
-[`final TMI`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TMI/compression_records.csv),
+[`final OMI`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OMI/compression_records.csv),
+[`final TMI`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TMI/compression_records.csv),
 `failed repeat-1 partial` (historical artifact: `results/archive/index_aware_v2/index_aware_TMI/compression_records.csv`; omitted from this tree)
 
 **Idea.** Prevent a finite but useless all-constant quantizer from winning candidate selection.
@@ -70,7 +70,7 @@ TMI nevertheless remains `+0.02417 bit` vs T (3.96× floor).
 **Verdict.** The gate fixes collapse, not the frozen-generalization problem.
 
 ## M2 — Replacement O/T reproducibility
-[`new O/T`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records), `previous O/T` (historical artifact: `results/archive/baselines/`; omitted from this tree),
+[`new O/T`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records), `previous O/T` (historical artifact: `results/archive/baselines/`; omitted from this tree),
 [`baseline_reproduction.csv`](results/analysis/baseline_reproduction.csv)
 
 **Idea.** Replace inherited baseline files with fresh runs under the exact final replay workflow and

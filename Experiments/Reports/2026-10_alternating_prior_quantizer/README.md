@@ -31,7 +31,7 @@ diagnostics with fixed SI, not evidence that joint training is generally optimal
 - [Report](report.md): complete phase matrix and all stage RD points; [RD plot](rd_phases.png).
 - [Measurements](measurements.csv): all 90 client/phase/stage observations, including symbol
   counts and failure flags. No clients triggered exclusions; all comparisons retain 5/5.
-- [Configuration](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Archive/2026-10_alternating_prior_quantizer/config.json): the original effective settings and historical run identity.
+- [Configuration](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Archive/2026-10_alternating_prior_quantizer/config.json): the original effective settings and historical run identity.
 - `code/`: experiment training, plan, and analysis code plus the experiment and FL configs.
   Shared training libraries are reused from the repository. Only file-location paths were
   adjusted in the training code/configs; the metadata records the original run locations.

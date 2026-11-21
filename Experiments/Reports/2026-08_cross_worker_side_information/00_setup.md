@@ -16,7 +16,7 @@ Common replay: rounds 12-20, 5 workers, one training round at 12 then 8 frozen,
 `--history-source raw_deltas`, bins=3, planes=3. Rate is the retrained conditional prior rate,
 distortion is stage WMAPE in dB, and a gap is the horizontal distance between two RD curves.
 
-**Noise floor 0.0061 bits** — [run8](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run8_longf_o_seed44/compression_records.csv),
+**Noise floor 0.0061 bits** — [run8](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run8_longf_o_seed44/compression_records.csv),
 O retrained at seed 44 in a separate cache directory. A
 separate directory is required because the cache keys on content, not on seed.
 

@@ -5,8 +5,8 @@ Setup and scope: [00_setup.md](00_setup.md).
 ---
 
 ## T1 — O against T: the measurement itself
-[run5_longf_o_elem](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run5_longf_o_elem/compression_records.csv) vs
-[run7_longf_t_elem](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run7_longf_t_elem/compression_records.csv)
+[run5_longf_o_elem](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run5_longf_o_elem/compression_records.csv) vs
+[run7_longf_t_elem](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run7_longf_t_elem/compression_records.csv)
 
 **Idea.** T conditions on the worker's own 5 past reconstructions, O on all 25. They are otherwise
 identical, so their gap *is* the value of the distributed side information.
@@ -21,11 +21,11 @@ RD curves, pooled over all 45 client-rounds.
 ---
 
 ## T2 — No side information at all
-[run9_longf_n_nosi](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run9_longf_n_nosi/compression_records.csv)
+[run9_longf_n_nosi](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run9_longf_n_nosi/compression_records.csv)
 
 **Idea.** Establish what the pipeline costs without any past data, so the gain has a real baseline.
 
-**How.** New [`N_RoundCodec`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/experiment/experiment_codecs/research_round_codecs.py): the quantizer
+**How.** New [`N_RoundCodec`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/experiment/experiment_codecs/research_round_codecs.py): the quantizer
 trains marginal, and the prior is denied server SI via
 `retrained_prior_uses_server_si=False`, with `refresh_frozen_si=False` so the frozen rounds cannot
 smuggle it back. Built because the recorded `marginal_rate` is *not* a valid no-WZ baseline — it
@@ -39,8 +39,8 @@ from the worker's own past, not from the other workers.
 ---
 
 ## T3 — Which half of the pipeline the gain comes from
-derived from [run9](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run9_longf_n_nosi/compression_records.csv) and
-[run5](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run5_longf_o_elem/compression_records.csv)
+derived from [run9](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run9_longf_n_nosi/compression_records.csv) and
+[run5](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run5_longf_o_elem/compression_records.csv)
 
 **Idea.** The pipeline has two stages that could be responsible: the SI-aware quantizer, and the
 conditional entropy coder.
@@ -57,7 +57,7 @@ nearly worthless — awkward, since CLAUDE.md treats the entropy coder as "not t
 ---
 
 ## T4 — Seed noise floor
-[run8_longf_o_seed44](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run8_longf_o_seed44/compression_records.csv)
+[run8_longf_o_seed44](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run8_longf_o_seed44/compression_records.csv)
 
 **Idea.** Nothing above is interpretable without knowing what two identical runs differ by.
 
@@ -71,7 +71,7 @@ content, not on seed.
 ---
 
 ## T5 — Does a frozen quantizer go stale, or does its side information?
-[run10_longf_o_rawsi](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run10_longf_o_rawsi/compression_records.csv)
+[run10_longf_o_rawsi](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run10_longf_o_rawsi/compression_records.csv)
 
 **Idea.** O's lead grows over the 8 frozen rounds. Either the model ages, or the side information it
 reads degrades as reconstructions replace raw deltas in the history.

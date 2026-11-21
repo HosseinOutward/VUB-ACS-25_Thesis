@@ -18,7 +18,7 @@ Use the supplementary full-vector report for full square directed equal-distorti
 
 ## Execution
 
-Plan: [s_full_vector_20261016.json](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-10_sampled_codec/plans/s_full_vector_20261016.json). It composes a fresh reference plan and a three-case sweep plan.
+Plan: [s_full_vector_20261016.json](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-10_sampled_codec/plans/s_full_vector_20261016.json). It composes a fresh reference plan and a three-case sweep plan.
 
 ```bash
 CUDA_VISIBLE_DEVICES=GPU-fb701071-aa18-5004-3861-1c836295d773 .venv/bin/python -m Experiments.Protocol_test.detached_replay launch \

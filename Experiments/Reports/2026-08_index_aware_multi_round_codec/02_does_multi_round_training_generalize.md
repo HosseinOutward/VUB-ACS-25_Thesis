@@ -4,7 +4,7 @@ Setup and caveats: [00_setup.md](00_setup.md). Results come from the six complet
 [rd_gaps.csv](results/analysis/rd_gaps.csv).
 
 ## T4 — Non-index OM against O
-[`OM`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OM/compression_records.csv), [`O`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/O/compression_records.csv)
+[`OM`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OM/compression_records.csv), [`O`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/O/compression_records.csv)
 
 **Idea.** Measure whether an aligned lag-1 problem helps without any coordinate embedding.
 
@@ -17,7 +17,7 @@ the extra problem. This control rules out the claim that every multi-round gain 
 **Verdict.** Lag-1 data helps the oracle codec slightly; OM is the best final curve.
 
 ## T5 — Non-index TM against T
-[`TM`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TM/compression_records.csv), [`T`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/T/compression_records.csv)
+[`TM`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TM/compression_records.csv), [`T`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/T/compression_records.csv)
 
 **Idea.** Repeat T4 where only worker-local temporal SI is legal.
 
@@ -29,10 +29,10 @@ frozen refresh see only the current worker's temporal ledger. T is the no-lag co
 **Verdict.** Lag-1 replay helps oracle SI but hurts temporal-only SI in this implementation.
 
 ## T6 — Training-round gain against frozen-round reversal
-[`OMI`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OMI/compression_records.csv),
-[`TMI`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TMI/compression_records.csv),
-[`OM`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OM/compression_records.csv),
-[`TM`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TM/compression_records.csv)
+[`OMI`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OMI/compression_records.csv),
+[`TMI`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TMI/compression_records.csv),
+[`OM`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OM/compression_records.csv),
+[`TM`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TM/compression_records.csv)
 
 **Idea.** Separate adaptation quality from reusable quality; averaging all 45 rows can hide a model
 that is excellent exactly where it was fitted and poor everywhere it is reused.

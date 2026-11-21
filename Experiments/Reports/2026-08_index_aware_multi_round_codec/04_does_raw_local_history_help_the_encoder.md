@@ -20,8 +20,8 @@ largest training/frozen subset gap is `0.00135 bit`, both below the `0.0061-bit`
 **Verdict.** The approximately `0.012-bit` FE losses are not duplicate-run noise.
 
 ## T11 — Feed local raw-source history to the OM encoder
-[`OM_FE`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/OM_FE/compression_records.csv),
-[`OM`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/OM/compression_records.csv)
+[`OM_FE`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/OM_FE/compression_records.csv),
+[`OM`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/OM/compression_records.csv)
 
 **Idea.** Test whether the requesting client's past updates help the encoder choose symbols when the
 decoder and entropy prior retain OM's stronger server-visible side information.
@@ -39,8 +39,8 @@ The comparison pools 20 one-train-plus-12-frozen trajectories: clients 0–4, st
 **Verdict.** Local history at the encoder worsens OM consistently across training and reuse.
 
 ## T12 — Feed local raw-source history to the TM encoder
-[`TM_FE`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/TM_FE/compression_records.csv),
-[`TM`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/TM/compression_records.csv)
+[`TM_FE`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/TM_FE/compression_records.csv),
+[`TM`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/TM/compression_records.csv)
 
 **Idea.** Repeat T11 when the requesting client's temporal history is the only decoder-visible side
 information, so exactly the same values become available to both encoder and decoder.

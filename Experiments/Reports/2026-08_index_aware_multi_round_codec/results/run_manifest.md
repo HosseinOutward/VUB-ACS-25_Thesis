@@ -24,17 +24,17 @@ V2 experiment profile. OMI/TMI use the pinned indexed profile in their manifests
 
 | evidence | MODE | protocol | distinguishing setup |
 |---|---|---|---|
-| [O](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/O/compression_records.csv) | `O` | `wz_cancer\|train_at_round=12` | ordinary oracle, no lag |
-| [T](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/T/compression_records.csv) | `T` | `wz_cancer\|replace_O_with='T'\|train_at_round=12` | ordinary temporal, no lag |
-| [OM](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OM/compression_records.csv) | `OM` | `wz_cancer\|replace_O_with='OM'\|train_at_round=12\|train_offsets=(1,)` | ordinary oracle, lag 1 |
-| [TM](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TM/compression_records.csv) | `TM` | `wz_cancer\|replace_O_with='TM'\|train_at_round=12\|train_offsets=(1,)` | ordinary temporal, lag 1 |
-| [OMI](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OMI/compression_records.csv) | `OMI` | `wz_cancer\|replace_O_with='OMI'\|train_at_round=12\|train_offsets=(1,)` | V2 index, 75/25, gate ≤0.05 |
-| [TMI](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TMI/compression_records.csv) | `TMI` | `wz_cancer\|replace_O_with='TMI'\|train_at_round=12\|train_offsets=(1,)` | V2 index, 95/5, gate ≤0.001 |
+| [O](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/O/compression_records.csv) | `O` | `wz_cancer\|train_at_round=12` | ordinary oracle, no lag |
+| [T](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/T/compression_records.csv) | `T` | `wz_cancer\|replace_O_with='T'\|train_at_round=12` | ordinary temporal, no lag |
+| [OM](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OM/compression_records.csv) | `OM` | `wz_cancer\|replace_O_with='OM'\|train_at_round=12\|train_offsets=(1,)` | ordinary oracle, lag 1 |
+| [TM](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TM/compression_records.csv) | `TM` | `wz_cancer\|replace_O_with='TM'\|train_at_round=12\|train_offsets=(1,)` | ordinary temporal, lag 1 |
+| [OMI](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/OMI/compression_records.csv) | `OMI` | `wz_cancer\|replace_O_with='OMI'\|train_at_round=12\|train_offsets=(1,)` | V2 index, 75/25, gate ≤0.05 |
+| [TMI](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/records/TMI/compression_records.csv) | `TMI` | `wz_cancer\|replace_O_with='TMI'\|train_at_round=12\|train_offsets=(1,)` | V2 index, 95/5, gate ≤0.001 |
 
 ## Sparse encoder-history extension
 
 The exact case/configuration manifest is
-[test_config.json](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/test_config.json). The queue is resumable and
+[test_config.json](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/test_config.json). The queue is resumable and
 skips every complete 13-row case:
 
 ```bash
@@ -44,10 +44,10 @@ skips every complete 13-row case:
 
 | evidence | role |
 |---|---|
-| [OM](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/OM/compression_records.csv) | oracle multi-round control |
-| [OM_FE](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/OM_FE/compression_records.csv) | OM with local history also at encoder |
-| [TM](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/TM/compression_records.csv) | temporal multi-round control |
-| [TM_FE](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/TM_FE/compression_records.csv) | TM with local history also at encoder |
+| [OM](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/OM/compression_records.csv) | oracle multi-round control |
+| [OM_FE](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/OM_FE/compression_records.csv) | OM with local history also at encoder |
+| [TM](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/TM/compression_records.csv) | temporal multi-round control |
+| [TM_FE](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history/records/TM_FE/compression_records.csv) | TM with local history also at encoder |
 
 O, T, OMI and TMI sparse records are retained beside these four because they were produced by the
 same queue and manifest. Per-case records, resolved configurations and worker logs remain under

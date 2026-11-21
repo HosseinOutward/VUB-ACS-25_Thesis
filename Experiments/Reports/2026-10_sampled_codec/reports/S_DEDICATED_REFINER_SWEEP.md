@@ -1,6 +1,6 @@
 # Dedicated acquisition refiner: multi-seed S versus O
 
-Plan: [s_dedicated_refiner_five_seed_20261010.json](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-10_sampled_codec/plans/s_dedicated_refiner_five_seed_20261010.json).
+Plan: [s_dedicated_refiner_five_seed_20261010.json](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-10_sampled_codec/plans/s_dedicated_refiner_five_seed_20261010.json).
 
 **Completed 10 October 2026: all 30 cases, zero symbol errors.** The run took about
 2 hours 11 minutes. All 20 nonzero-refiner fits preserved the starting prefix bit-for-bit;

@@ -12,12 +12,12 @@ Results are quoted against **T**, so positive means it still beats non-WZ. Plain
 ---
 
 ## T6 — Offset training, dense offsets (1,2,3)
-[run12_longf_om_dense123](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run12_longf_om_dense123/compression_records.csv)
+[run12_longf_om_dense123](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run12_longf_om_dense123/compression_records.csv)
 
 **Idea.** Widen the training set with the round's own problem rebuilt as it stood at earlier rounds.
 Payload and frozen handoff are unchanged; only the training rows grow.
 
-**How.** [`OM_RoundCodec`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/experiment/experiment_codecs/research_round_codecs.py) with
+**How.** [`OM_RoundCodec`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/experiment/experiment_codecs/research_round_codecs.py) with
 `train_offsets=3`.
 
 **Result.** **+2.96%** vs T — i.e. **worse than plain O** by 0.010 bits.
@@ -27,7 +27,7 @@ Payload and frozen handoff are unchanged; only the training rows grow.
 ---
 
 ## T7 — Offset training, gapped offsets (1,3,5,7)
-[run11_longf_om_gap1357](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run11_longf_om_gap1357/compression_records.csv)
+[run11_longf_om_gap1357](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run11_longf_om_gap1357/compression_records.csv)
 
 **Idea.** Blocks cost memory, not time, so spreading the offsets reaches 7 rounds back for 4 blocks
 instead of 7 — a longer horizon for the same cost.
@@ -44,12 +44,12 @@ which settled on OM at bins=2.
 ---
 
 ## T8 — Blank the worker's own columns during training
-[run15_longf_od30](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run15_longf_od30/compression_records.csv) (0.3),
-[run16_longf_od60](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run16_longf_od60/compression_records.csv) (0.6)
+[run15_longf_od30](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run15_longf_od30/compression_records.csv) (0.3),
+[run16_longf_od60](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run16_longf_od60/compression_records.csv) (0.6)
 
 **Idea.** Remove the crutch on a share of training rows and the model must read the other workers.
 
-**How.** [`OD_RoundCodec`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/experiment/experiment_codecs/research_round_codecs.py). Own columns
+**How.** [`OD_RoundCodec`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/experiment/experiment_codecs/research_round_codecs.py). Own columns
 located at `[client_id*window, +window)` in the SERVER_ONLY
 view, so nothing is reordered. Blanked on training rows only — inference never blanks. The withheld
 state is signalled by a learned `nn.Embedding(2,4)` rather than a raw bit, so the network can
@@ -63,7 +63,7 @@ cross-worker signal.
 ---
 
 ## T9 — Stop the flag becoming a gate
-[run17_longf_od30_fo20](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run17_longf_od30_fo20/compression_records.csv)
+[run17_longf_od30_fo20](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run17_longf_od30_fo20/compression_records.csv)
 
 **Idea.** If "withheld" always coincides with blanked columns, the model can treat the flag as a gate
 and stop reading those columns whenever it is set — so the flag stops being usable at inference.
@@ -79,8 +79,8 @@ inside a failed direction.
 ---
 
 ## T10 — Scramble the worker's own columns instead of blanking
-[run23_longf_od_scr40](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run23_longf_od_scr40/compression_records.csv) (0.4),
-[run22_longf_od_scr70](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run22_longf_od_scr70/compression_records.csv) (0.7)
+[run23_longf_od_scr40](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run23_longf_od_scr40/compression_records.csv) (0.4),
+[run22_longf_od_scr70](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/blob/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_cross_worker_side_information/results/records/run22_longf_od_scr70/compression_records.csv) (0.7)
 
 **Idea.** Zeros are out of distribution, so a model can detect a blanked row and route around it —
 blanking may be a weaker attack than it looks. Permuted values look real and carry no information.

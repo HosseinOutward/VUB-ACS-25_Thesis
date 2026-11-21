@@ -55,4 +55,4 @@ The screen used one round-14 client and one seed per L27 row. Trial 13 was repea
 
 Before changing protocol defaults, confirm trials 13, 7, and 19 on all five round-14 clients and at least one additional round. Trial 13 should remain the default candidate unless that broader check changes the ranking.
 
-Raw results and factor effects are in [`summary.json`](summary.json) and [`trials/`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Archive/hyper_param_search/results/round14_oracle_taguchi/trials).
+Raw results and factor effects are in [`summary.json`](summary.json) and [`trials/`](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Archive/hyper_param_search/results/round14_oracle_taguchi/trials).

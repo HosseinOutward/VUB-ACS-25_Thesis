@@ -74,7 +74,7 @@ and remain outside this portable report.
 ## Sparse encoder-history extension
 
 T11–T12 use a separate multi-start replay preserved under
-[results/sparse_encoder_history](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/11458d28a4bddeba0d9b70f07256cbd222a3f337/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history). For each client `c`, training
+[results/sparse_encoder_history](https://github.com/HosseinOutward/VUB-ACS-25_Thesis/tree/37502e5da09d846d78aa68f1825cb0d8de572b0f/Experiments/Protocol_test/Archive_final_experiment_reports/2026-08_index_aware_multi_round_codec/results/sparse_encoder_history). For each client `c`, training
 starts at rounds `10+5c` and `15+5c`; every start is duplicated once with the same seed. Each of the
 20 cases trains once and freezes for twelve rounds, giving 260 rows per codec. OM, TM, OM_FE and
 TM_FE share the ordinary 74×6, 140-epoch model, lag offsets 1 and 2, and current/lag-1/lag-2 sampling
