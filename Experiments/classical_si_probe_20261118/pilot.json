@@ -1,0 +1,38 @@
+{
+  "name": "classical-si-pilot-20261118",
+  "output_root": "results/pilot_v1",
+  "cases": [
+    [
+      3,
+      4,
+      0
+    ],
+    [
+      3,
+      4,
+      17
+    ],
+    [
+      4,
+      4,
+      0
+    ],
+    [
+      4,
+      4,
+      17
+    ]
+  ],
+  "seeds": [
+    43,
+    44,
+    45
+  ],
+  "history": 3,
+  "levels": [
+    2,
+    4,
+    8,
+    16
+  ]
+}

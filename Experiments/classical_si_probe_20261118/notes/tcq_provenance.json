@@ -1,0 +1,238 @@
+[
+  {
+    "vendor": "tcq_turbopress",
+    "repository": "https://github.com/godsonj64/turbopress",
+    "commit": "e02f5ed6ad9c001d7069c732783058226aaf7ca2",
+    "license": "Apache-2.0",
+    "files": [
+      {
+        "path": "vendor/tcq_turbopress/LICENSE",
+        "bytes": 11352,
+        "sha256": "04e11ebe16aa7b79294a4d41376c15a4dc209bb4284d8fdd81e49c8f42decbdb"
+      },
+      {
+        "path": "vendor/tcq_turbopress/README.upstream.md",
+        "bytes": 35599,
+        "sha256": "ef6bc191a77b1d1cc9d38af5bf64ebc6e3b82c891f6a18365f46fe316ea075e0"
+      },
+      {
+        "path": "vendor/tcq_turbopress/codebooks.py",
+        "bytes": 3004,
+        "sha256": "ea14f0774ed6807586348da3521697f7a07434d1d55b710e76a39c664f795b10"
+      },
+      {
+        "path": "vendor/tcq_turbopress/numpy_trellis.py",
+        "bytes": 4544,
+        "sha256": "6ffb94283ffeba27f36e0d8c62073dca69b0fecddfb1bd296ef6d139cc80d8ff"
+      },
+      {
+        "path": "vendor/tcq_turbopress/trellis.py",
+        "bytes": 12445,
+        "sha256": "2e8c20435be52fa3966c9d05a0abfa6b664e9ba2cffc7e966ae60aebf71c8380"
+      },
+      {
+        "path": "vendor/tcq_turbopress/upstream_test_trellis.py",
+        "bytes": 4389,
+        "sha256": "2ba25a2ae889b798708dc2fb29d3c51d5505ccf848f1d924999447b64ff7f801"
+      }
+    ]
+  },
+  {
+    "vendor": "tcq_discus",
+    "repository": "https://github.com/ramonblancocaamano/DISTRIBUTED_SOURCE_CODING_USING_SYNDROMES",
+    "commit": "ab9a8b7d62ead0e97f9889aa3df7f4b0ff177d1b",
+    "license": "No license provided upstream; local research copy",
+    "files": [
+      {
+        "path": "vendor/tcq_discus/CODE/CASE1_EST_X_WHEN_Y_KNOWN_AT_RX/decisor.m",
+        "bytes": 239,
+        "sha256": "8bd8deeaa74e8d1bfe8401fda6ac2aef2cde23d7fa95cfa543d98aa596237585"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE1_EST_X_WHEN_Y_KNOWN_AT_RX/decoder_side_info.m",
+        "bytes": 1878,
+        "sha256": "cb6fb1a4a19f2a5ce9a58b59d1e58047122a778346faa033a4649a1be52382d8"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE1_EST_X_WHEN_Y_KNOWN_AT_RX/estimator_case1.m",
+        "bytes": 301,
+        "sha256": "9baf42e99cb6d9c2ebe44f0baf792d8d524c90dd1b5c6c81cd66b70fa26d07b7"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE1_EST_X_WHEN_Y_KNOWN_AT_RX/lloyd_max_quantizer.m",
+        "bytes": 801,
+        "sha256": "adaa0e5c03ab1c870b1dd874bc096a66a12a261dddae2aa9a8d606bcf5be39f3"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE1_EST_X_WHEN_Y_KNOWN_AT_RX/main.m",
+        "bytes": 1667,
+        "sha256": "3f70509524bde305b488494debdc0f3f06160d2c070246f38f26407efa33be07"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE1_EST_X_WHEN_Y_KNOWN_AT_RX/metric.m",
+        "bytes": 200,
+        "sha256": "41a7431b652c18b893f4006dd7a5403fd726a97e03a7432b47e997c97ac30bc7"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE1_EST_X_WHEN_Y_KNOWN_AT_RX/mse_calculation.m",
+        "bytes": 195,
+        "sha256": "0556d6664649d8e79e6491c33160f5b1cb75a06bbab1d7f8277c6315400c985d"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE1_EST_X_WHEN_Y_KNOWN_AT_RX/set_partitioning.m",
+        "bytes": 675,
+        "sha256": "49c4f7dcf326fa64680b78a6aec36777fa0afbc95a3fb6f1b43b54f3a2b7eaf5"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE1_EST_X_WHEN_Y_KNOWN_AT_RX/tcq_encoder1.m",
+        "bytes": 6078,
+        "sha256": "97be9f1e786d873c85afe62dcd70254e9666b573ccccd32ed1fd0a10fa1c2b36"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE2_EST_X_WHEN_X_INDEPENDENT_OF_Y/decoder1.m",
+        "bytes": 1573,
+        "sha256": "7a1279a3b28b470f8d4280cd2e6679ca8ba76296b142e3cd78fbd8f5a966120d"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE2_EST_X_WHEN_X_INDEPENDENT_OF_Y/decoder2.m",
+        "bytes": 1743,
+        "sha256": "9acb62f114df1cf3d8c29c8b59b16b7a0d7c20d0aa20bd91cd3417577c101b58"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE2_EST_X_WHEN_X_INDEPENDENT_OF_Y/lloyd_max_quantizer.m",
+        "bytes": 801,
+        "sha256": "adaa0e5c03ab1c870b1dd874bc096a66a12a261dddae2aa9a8d606bcf5be39f3"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE2_EST_X_WHEN_X_INDEPENDENT_OF_Y/main.m",
+        "bytes": 1805,
+        "sha256": "2b6fbb8c98544d308c4ff93347d0734379332008484108471d3b0cdf5ba04686"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE2_EST_X_WHEN_X_INDEPENDENT_OF_Y/metric.m",
+        "bytes": 200,
+        "sha256": "41a7431b652c18b893f4006dd7a5403fd726a97e03a7432b47e997c97ac30bc7"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE2_EST_X_WHEN_X_INDEPENDENT_OF_Y/mse_calculation.m",
+        "bytes": 195,
+        "sha256": "0556d6664649d8e79e6491c33160f5b1cb75a06bbab1d7f8277c6315400c985d"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE2_EST_X_WHEN_X_INDEPENDENT_OF_Y/set_partitioning.m",
+        "bytes": 675,
+        "sha256": "49c4f7dcf326fa64680b78a6aec36777fa0afbc95a3fb6f1b43b54f3a2b7eaf5"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE2_EST_X_WHEN_X_INDEPENDENT_OF_Y/tcq_encoder1.m",
+        "bytes": 6078,
+        "sha256": "97be9f1e786d873c85afe62dcd70254e9666b573ccccd32ed1fd0a10fa1c2b36"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE2_EST_X_WHEN_X_INDEPENDENT_OF_Y/tcq_encoder2.m",
+        "bytes": 6832,
+        "sha256": "441ae2f63dccc82aea1a27580b554444cdafc5240f13564cc7685ab47740df80"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE3_EST_X_WHEN_Y_KNOWN_AT_BOTH_SIDES/decoder1.m",
+        "bytes": 1573,
+        "sha256": "7a1279a3b28b470f8d4280cd2e6679ca8ba76296b142e3cd78fbd8f5a966120d"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE3_EST_X_WHEN_Y_KNOWN_AT_BOTH_SIDES/estimator_case3.m",
+        "bytes": 304,
+        "sha256": "5fa834c855adb2f96f1ad5c4e5e887afe671c9988309e94bc1d1d503ed0a3cce"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE3_EST_X_WHEN_Y_KNOWN_AT_BOTH_SIDES/lloyd_max_quantizer.m",
+        "bytes": 801,
+        "sha256": "adaa0e5c03ab1c870b1dd874bc096a66a12a261dddae2aa9a8d606bcf5be39f3"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE3_EST_X_WHEN_Y_KNOWN_AT_BOTH_SIDES/main.m",
+        "bytes": 1683,
+        "sha256": "1c7967ead5d69fdae6085de1b669ebba5fda4ba16b31afc7bc7498649919102b"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE3_EST_X_WHEN_Y_KNOWN_AT_BOTH_SIDES/metric.m",
+        "bytes": 200,
+        "sha256": "41a7431b652c18b893f4006dd7a5403fd726a97e03a7432b47e997c97ac30bc7"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE3_EST_X_WHEN_Y_KNOWN_AT_BOTH_SIDES/mse_calculation.m",
+        "bytes": 195,
+        "sha256": "0556d6664649d8e79e6491c33160f5b1cb75a06bbab1d7f8277c6315400c985d"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE3_EST_X_WHEN_Y_KNOWN_AT_BOTH_SIDES/set_partitioning.m",
+        "bytes": 675,
+        "sha256": "49c4f7dcf326fa64680b78a6aec36777fa0afbc95a3fb6f1b43b54f3a2b7eaf5"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE3_EST_X_WHEN_Y_KNOWN_AT_BOTH_SIDES/tcq_encoder1.m",
+        "bytes": 6078,
+        "sha256": "97be9f1e786d873c85afe62dcd70254e9666b573ccccd32ed1fd0a10fa1c2b36"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE4_EST_X_EXCLUSIVE_BASED_ON_Y/estimator_case4.m",
+        "bytes": 243,
+        "sha256": "594d88dbbd80145065237822cb2b0b2d66c50fe7740499ca386e2f8794b9cacc"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE4_EST_X_EXCLUSIVE_BASED_ON_Y/main.m",
+        "bytes": 1126,
+        "sha256": "de07b8dc78e4018dcb6ba22bb39f48fdde46f205cc461ec0825558f4def8b6a2"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CASE4_EST_X_EXCLUSIVE_BASED_ON_Y/mse_calculation.m",
+        "bytes": 195,
+        "sha256": "0556d6664649d8e79e6491c33160f5b1cb75a06bbab1d7f8277c6315400c985d"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/CONCLUSIONS/conclusions.m",
+        "bytes": 950,
+        "sha256": "02ec71915083dfb301808e60cfecd756fdcc9b52318d9c518040e3708f1e8bfc"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/TCQ_TEST/README.txt",
+        "bytes": 290,
+        "sha256": "e0dd676df4b998d8107c178ea1cb68cd538df0b853b4f577e29ea8270a516d90"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/TCQ_TEST/lloyd_max_quantizer.m",
+        "bytes": 801,
+        "sha256": "adaa0e5c03ab1c870b1dd874bc096a66a12a261dddae2aa9a8d606bcf5be39f3"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/TCQ_TEST/main.m",
+        "bytes": 965,
+        "sha256": "ee2635c4eae2cb0b6f63ebbf4d0532c1a3b2c43d22f86bd5092c7658bea57566"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/TCQ_TEST/metric.m",
+        "bytes": 200,
+        "sha256": "41a7431b652c18b893f4006dd7a5403fd726a97e03a7432b47e997c97ac30bc7"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/TCQ_TEST/mse_calculation.m",
+        "bytes": 195,
+        "sha256": "0556d6664649d8e79e6491c33160f5b1cb75a06bbab1d7f8277c6315400c985d"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/TCQ_TEST/set_partitioning.m",
+        "bytes": 675,
+        "sha256": "49c4f7dcf326fa64680b78a6aec36777fa0afbc95a3fb6f1b43b54f3a2b7eaf5"
+      },
+      {
+        "path": "vendor/tcq_discus/CODE/TCQ_TEST/tcq_encoder.m",
+        "bytes": 5029,
+        "sha256": "6550e5d5c133b5360c02e2d453aaa7bea1d552a12f4ae98a98cce82c0068de43"
+      },
+      {
+        "path": "vendor/tcq_discus/README.md",
+        "bytes": 1283,
+        "sha256": "86f5c6d155100f21540dc0e66b1256bea4a760b460a3fcbe4395343f4a4c9671"
+      }
+    ]
+  }
+]

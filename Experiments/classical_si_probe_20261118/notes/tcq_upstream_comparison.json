@@ -1,0 +1,33 @@
+{
+  "inputs": {
+    "shape": [
+      2,
+      32
+    ],
+    "distribution": "standard_normal",
+    "seed": 20261118
+  },
+  "codebook": "same downloaded Gaussian Lloyd-Max doubled codebook per state count",
+  "comparisons": [
+    {
+      "states": 4,
+      "level_codes_mismatches": 0,
+      "path_bits_mismatches": 0,
+      "member_codes_mismatches": 0,
+      "max_level_code_difference": 0,
+      "max_path_bit_difference": 0,
+      "max_member_code_difference": 0,
+      "match": true
+    },
+    {
+      "states": 64,
+      "level_codes_mismatches": 0,
+      "path_bits_mismatches": 0,
+      "member_codes_mismatches": 0,
+      "max_level_code_difference": 0,
+      "max_path_bit_difference": 0,
+      "max_member_code_difference": 0,
+      "match": true
+    }
+  ]
+}

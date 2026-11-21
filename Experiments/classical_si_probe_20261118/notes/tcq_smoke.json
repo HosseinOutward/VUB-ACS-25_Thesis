@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "name": "tcq_turbopress_s64_r1",
+      "mse": 0.3421993168997424,
+      "nominal_rate": 1.0
+    },
+    {
+      "name": "tcq_turbopress_s64_r2",
+      "mse": 0.09777700149047415,
+      "nominal_rate": 2.0
+    },
+    {
+      "name": "tcq_turbopress_s64_r3",
+      "mse": 0.026138250494889183,
+      "nominal_rate": 3.0
+    },
+    {
+      "name": "tcq_turbopress_s64_r4",
+      "mse": 0.006627823866514243,
+      "nominal_rate": 4.0
+    },
+    {
+      "name": "discus_case1_pathonly_fine4",
+      "mse": 0.34460933409262107,
+      "nominal_rate": 1.0
+    },
+    {
+      "name": "discus_case1_pathonly_fine8",
+      "mse": 0.09616542914248974,
+      "nominal_rate": 1.0
+    },
+    {
+      "name": "discus_case1_pathonly_fine16",
+      "mse": 0.02661452182006882,
+      "nominal_rate": 1.0
+    },
+    {
+      "name": "discus_case1_pathonly_fine32",
+      "mse": 0.011256608359510936,
+      "nominal_rate": 1.0
+    }
+  ],
+  "exhaustive_viterbi_paths": "passed for states4/8/16/64, length6",
+  "matlab_decoder_manual_switch_equivalence": "passed",
+  "executed_upstream_matlab": false,
+  "seconds": 0.23721295496216044,
+  "maxrss_kib": 35988
+}

@@ -1,0 +1,100 @@
+{
+  "files": [
+    {
+      "file": "tensor0.npz",
+      "pass": true,
+      "counts": {
+        "0": 4096,
+        "1": 2048,
+        "2": 2048
+      },
+      "checks": {
+        "samples_shape": true,
+        "samples_float32_finite": true,
+        "positions_unique": true,
+        "split_counts": true,
+        "split_position_sets_disjoint": true
+      }
+    },
+    {
+      "file": "tensor1.npz",
+      "pass": true,
+      "counts": {
+        "0": 4096,
+        "1": 2048,
+        "2": 2048
+      },
+      "checks": {
+        "samples_shape": true,
+        "samples_float32_finite": true,
+        "positions_unique": true,
+        "split_counts": true,
+        "split_position_sets_disjoint": true
+      }
+    },
+    {
+      "file": "tensor2.npz",
+      "pass": true,
+      "counts": {
+        "0": 4096,
+        "1": 2048,
+        "2": 2048
+      },
+      "checks": {
+        "samples_shape": true,
+        "samples_float32_finite": true,
+        "positions_unique": true,
+        "split_counts": true,
+        "split_position_sets_disjoint": true
+      }
+    },
+    {
+      "file": "tensor3.npz",
+      "pass": true,
+      "counts": {
+        "0": 4096,
+        "1": 2048,
+        "2": 2048
+      },
+      "checks": {
+        "samples_shape": true,
+        "samples_float32_finite": true,
+        "positions_unique": true,
+        "split_counts": true,
+        "split_position_sets_disjoint": true
+      }
+    },
+    {
+      "file": "tensor4.npz",
+      "pass": true,
+      "counts": {
+        "0": 4096,
+        "1": 2048,
+        "2": 2048
+      },
+      "checks": {
+        "samples_shape": true,
+        "samples_float32_finite": true,
+        "positions_unique": true,
+        "split_counts": true,
+        "split_position_sets_disjoint": true
+      }
+    },
+    {
+      "file": "tensor5.npz",
+      "pass": true,
+      "counts": {
+        "0": 4096,
+        "1": 2048,
+        "2": 2048
+      },
+      "checks": {
+        "samples_shape": true,
+        "samples_float32_finite": true,
+        "positions_unique": true,
+        "split_counts": true,
+        "split_position_sets_disjoint": true
+      }
+    }
+  ]
+}

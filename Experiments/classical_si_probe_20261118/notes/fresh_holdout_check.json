@@ -1,0 +1,84 @@
+{
+  "check": "fresh_holdout_vs_old_data",
+  "tensors": [
+    {
+      "tensor": 0,
+      "old_train_count": 4096,
+      "fresh_train_count": 4096,
+      "old_cal_count": 2048,
+      "fresh_cal_count": 2048,
+      "fresh_test_count": 1152,
+      "training_cal_positions_identical": true,
+      "training_cal_samples_identical": true,
+      "fresh_test_disjoint_from_all_old_positions": true,
+      "fresh_test_old_position_overlap_count": 0,
+      "pass": true
+    },
+    {
+      "tensor": 1,
+      "old_train_count": 4096,
+      "fresh_train_count": 4096,
+      "old_cal_count": 2048,
+      "fresh_cal_count": 2048,
+      "fresh_test_count": 4096,
+      "training_cal_positions_identical": true,
+      "training_cal_samples_identical": true,
+      "fresh_test_disjoint_from_all_old_positions": true,
+      "fresh_test_old_position_overlap_count": 0,
+      "pass": true
+    },
+    {
+      "tensor": 2,
+      "old_train_count": 4096,
+      "fresh_train_count": 4096,
+      "old_cal_count": 2048,
+      "fresh_cal_count": 2048,
+      "fresh_test_count": 4096,
+      "training_cal_positions_identical": true,
+      "training_cal_samples_identical": true,
+      "fresh_test_disjoint_from_all_old_positions": true,
+      "fresh_test_old_position_overlap_count": 0,
+      "pass": true
+    },
+    {
+      "tensor": 3,
+      "old_train_count": 4096,
+      "fresh_train_count": 4096,
+      "old_cal_count": 2048,
+      "fresh_cal_count": 2048,
+      "fresh_test_count": 4096,
+      "training_cal_positions_identical": true,
+      "training_cal_samples_identical": true,
+      "fresh_test_disjoint_from_all_old_positions": true,
+      "fresh_test_old_position_overlap_count": 0,
+      "pass": true
+    },
+    {
+      "tensor": 4,
+      "old_train_count": 4096,
+      "fresh_train_count": 4096,
+      "old_cal_count": 2048,
+      "fresh_cal_count": 2048,
+      "fresh_test_count": 4096,
+      "training_cal_positions_identical": true,
+      "training_cal_samples_identical": true,
+      "fresh_test_disjoint_from_all_old_positions": true,
+      "fresh_test_old_position_overlap_count": 0,
+      "pass": true
+    },
+    {
+      "tensor": 5,
+      "old_train_count": 4096,
+      "fresh_train_count": 4096,
+      "old_cal_count": 2048,
+      "fresh_cal_count": 2048,
+      "fresh_test_count": 4096,
+      "training_cal_positions_identical": true,
+      "training_cal_samples_identical": true,
+      "fresh_test_disjoint_from_all_old_positions": true,
+      "fresh_test_old_position_overlap_count": 0,
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

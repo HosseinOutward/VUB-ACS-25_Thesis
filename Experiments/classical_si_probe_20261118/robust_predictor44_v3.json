@@ -1,0 +1,37 @@
+{
+  "name": "classical-si-robust-p44-20261118",
+  "output_root": "results/robust_predictor44_v3",
+  "cases": [
+    [
+      3,
+      4,
+      0
+    ],
+    [
+      3,
+      4,
+      17
+    ],
+    [
+      4,
+      4,
+      0
+    ],
+    [
+      4,
+      4,
+      17
+    ]
+  ],
+  "seeds": [
+    43
+  ],
+  "history": 3,
+  "levels": [
+    2,
+    4,
+    8,
+    16
+  ],
+  "predictor_seed": 44
+}

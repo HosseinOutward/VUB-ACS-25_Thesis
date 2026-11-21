@@ -1,0 +1,18 @@
+{
+  "records": 24192,
+  "symbol_errors_max": 0.0,
+  "unique_streams": 6567,
+  "prior_models": {
+    "marginal": 10291,
+    "cols(0,)_bins8": 7814,
+    "cols(0, 1)_bins2": 2609,
+    "cols(1,)_bins8": 2200,
+    "cols(0, 1)_bins4": 1209,
+    "cols(0, 1)_bins8": 45,
+    "constant": 24
+  },
+  "marginal_minus_conditional_bits_range": [
+    -0.0010828506124158643,
+    0.16197667672819893
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "repository_url": "https://github.com/basturkme/federated_learning",
+  "commit": "0cdbc6dfa46b56c114ff33646bc271563b51ba3a",
+  "retrieved_utc": "2026-11-18",
+  "upstream_license": "No LICENSE file and no license metadata declared at this commit; no open-source license inferred.",
+  "files": [
+    {
+      "source_url": "https://raw.githubusercontent.com/basturkme/federated_learning/0cdbc6dfa46b56c114ff33646bc271563b51ba3a/README.md",
+      "local_path": "vendor/lattice_mq/README.md",
+      "bytes": 41,
+      "sha256": "e7cde9f9858886e530fb52c04d489b47c1791f3561d54624974ef9ee1ae22a99"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/basturkme/federated_learning/0cdbc6dfa46b56c114ff33646bc271563b51ba3a/quantizers.py",
+      "local_path": "vendor/lattice_mq/quantizers.py.txt",
+      "bytes": 12280,
+      "sha256": "ba784f0cac3deaf3a620a68f5e85b1b7a6ea69096ba68bb98d795fbc38439050"
+    }
+  ],
+  "adaptations": [
+    "scalar_functions.py extracts the two original scalar functions with only math/random imports; demonstrations and unused scipy/matplotlib/numpy imports omitted.",
+    "lattice_adapter.py vectorizes the scalar stochastic rounding/modulo encoder and nearest-coset decoder with explicit NumPy Generator state.",
+    "No public Hadamard rotation, coordinate subsampling, probabilistic shaping, entropy coder, or asymptotic lattice claims."
+  ]
+}

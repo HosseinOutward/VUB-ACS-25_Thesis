@@ -1,0 +1,152 @@
+{
+  "description": "CPU synthetic smoke; not gradient research evidence",
+  "train_samples": 4096,
+  "test_samples": 2048,
+  "seed": 54,
+  "records": [
+    {
+      "levels": 2,
+      "beta": 0.0,
+      "active_symbols": 2,
+      "mse": 0.07880526778461014,
+      "shuffled_si_mse": 1.7165400271259836,
+      "initialization": "cyclic-2",
+      "iterations": 5
+    },
+    {
+      "levels": 2,
+      "beta": 0.01,
+      "active_symbols": 2,
+      "mse": 0.07880526778461014,
+      "shuffled_si_mse": 1.6419596407588926,
+      "initialization": "cyclic-2",
+      "iterations": 5
+    },
+    {
+      "levels": 2,
+      "beta": 0.1,
+      "active_symbols": 2,
+      "mse": 0.09756744476053894,
+      "shuffled_si_mse": 0.6279659165869346,
+      "initialization": "downloaded-ECVQ",
+      "iterations": 0
+    },
+    {
+      "levels": 2,
+      "beta": 1.0,
+      "active_symbols": 2,
+      "mse": 0.11586302157812398,
+      "shuffled_si_mse": 1.647258958517543,
+      "initialization": "cyclic-4",
+      "iterations": 10
+    },
+    {
+      "levels": 4,
+      "beta": 0.0,
+      "active_symbols": 4,
+      "mse": 0.03952408004901072,
+      "shuffled_si_mse": 1.7665604138424131,
+      "initialization": "cyclic-4",
+      "iterations": 8
+    },
+    {
+      "levels": 4,
+      "beta": 0.01,
+      "active_symbols": 4,
+      "mse": 0.045054089388231675,
+      "shuffled_si_mse": 1.6267101707519909,
+      "initialization": "cyclic-2",
+      "iterations": 7
+    },
+    {
+      "levels": 4,
+      "beta": 0.1,
+      "active_symbols": 4,
+      "mse": 0.06467446172951175,
+      "shuffled_si_mse": 0.16374238845568012,
+      "initialization": "downloaded-ECVQ",
+      "iterations": 0
+    },
+    {
+      "levels": 4,
+      "beta": 1.0,
+      "active_symbols": 3,
+      "mse": 0.1013260373697262,
+      "shuffled_si_mse": 1.0894929847060275,
+      "initialization": "cyclic-2",
+      "iterations": 9
+    },
+    {
+      "levels": 8,
+      "beta": 0.0,
+      "active_symbols": 8,
+      "mse": 0.03462023914519956,
+      "shuffled_si_mse": 1.4784569569299866,
+      "initialization": "cyclic-4",
+      "iterations": 7
+    },
+    {
+      "levels": 8,
+      "beta": 0.01,
+      "active_symbols": 8,
+      "mse": 0.038020585038203505,
+      "shuffled_si_mse": 1.474700470206143,
+      "initialization": "cyclic-4",
+      "iterations": 6
+    },
+    {
+      "levels": 8,
+      "beta": 0.1,
+      "active_symbols": 7,
+      "mse": 0.045697802815079326,
+      "shuffled_si_mse": 0.8741994848218595,
+      "initialization": "cyclic-4",
+      "iterations": 5
+    },
+    {
+      "levels": 8,
+      "beta": 1.0,
+      "active_symbols": 3,
+      "mse": 0.1013260373697262,
+      "shuffled_si_mse": 1.068089862828975,
+      "initialization": "cyclic-2",
+      "iterations": 8
+    },
+    {
+      "levels": 16,
+      "beta": 0.0,
+      "active_symbols": 16,
+      "mse": 0.009577959789321936,
+      "shuffled_si_mse": 0.01112578842216598,
+      "initialization": "downloaded-ECVQ",
+      "iterations": 0
+    },
+    {
+      "levels": 16,
+      "beta": 0.01,
+      "active_symbols": 16,
+      "mse": 0.009577959789321936,
+      "shuffled_si_mse": 0.010724154776756709,
+      "initialization": "downloaded-ECVQ",
+      "iterations": 0
+    },
+    {
+      "levels": 16,
+      "beta": 0.1,
+      "active_symbols": 6,
+      "mse": 0.06568565271513055,
+      "shuffled_si_mse": 0.35238025038522713,
+      "initialization": "cyclic-2",
+      "iterations": 11
+    },
+    {
+      "levels": 16,
+      "beta": 1.0,
+      "active_symbols": 3,
+      "mse": 0.09179302391399173,
+      "shuffled_si_mse": 0.5836577392651328,
+      "initialization": "cyclic-2",
+      "iterations": 7
+    }
+  ]
+}

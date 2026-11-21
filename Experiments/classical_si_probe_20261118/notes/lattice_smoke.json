@@ -1,0 +1,44 @@
+{
+  "passed": [
+    "downloaded scalar encoder equivalence with paired uniform draws",
+    "downloaded scalar decoder equivalence",
+    "no-alias recovery under small prediction error",
+    "decoder SI changes decoded coset point without changing symbols",
+    "deterministic seed replay",
+    "shared fit_models interface; held-out synthetic smoke"
+  ],
+  "n_train": 512,
+  "n_test": 256,
+  "elapsed_seconds": 0.004145949031226337,
+  "synthetic_smoke_only": true,
+  "points": [
+    {
+      "name": "scalar_nested_lattice_mq_k2",
+      "bits_per_float": 1.0,
+      "mse": 0.011027528629615983,
+      "epsilon": 0.0518727587939016,
+      "alias_fraction": 0.63671875
+    },
+    {
+      "name": "scalar_nested_lattice_mq_k4",
+      "bits_per_float": 2.0,
+      "mse": 0.004568610246367092,
+      "epsilon": 0.1556182763817048,
+      "alias_fraction": 0.00390625
+    },
+    {
+      "name": "scalar_nested_lattice_mq_k8",
+      "bits_per_float": 3.0,
+      "mse": 0.002244211501046784,
+      "epsilon": 0.0778091381908524,
+      "alias_fraction": 0.00390625
+    },
+    {
+      "name": "scalar_nested_lattice_mq_k16",
+      "bits_per_float": 4.0,
+      "mse": 0.000495393034773991,
+      "epsilon": 0.0518727587939016,
+      "alias_fraction": 0.0
+    }
+  ]
+}
