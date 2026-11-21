@@ -52,6 +52,9 @@ def test_rans_uses_the_declared_prior_and_records_the_oracle_comparison(
     assert torch.equal(decode(transmitted, codec._rans_prior(metadata)), bins)
     assert record.oracle_full_si_rans_rate == pytest.approx(sum(record.oracle_full_si_rans_stage_rates))
     assert record.oracle_full_si_prior_rate == pytest.approx(sum(record.oracle_full_si_prior_stage_rates))
+    capped = record.oracle_full_si_capped_prior_stage_rates
+    assert all(c <= min(p, 1.0) + 1e-6 for c, p in zip(capped, record.oracle_full_si_prior_stage_rates, strict=True))
+    assert sum(capped) <= record.marginal_rate + 1e-6
     assert record.coder_rate == pytest.approx(
         record.temporal_si_rans_rate if token == "Ttemporalrans" else record.oracle_full_si_rans_rate)
     assert not hasattr(record, "server_si_rans_rate")

@@ -175,6 +175,11 @@ def test_quantized_sample_keeps_ordinary_only_transport(monkeypatch: pytest.Monk
                       / target.numel()).tolist()
     expected_prior[0] += record.sample_payload_rate
     assert record.oracle_full_si_prior_stage_rates == pytest.approx(expected_prior)
+    marginal = PriorCalculator.compute_marginal_prior(bins, 2, 2)
+    expected_capped = (PriorCalculator.compute_capped_code_lengths(prior, marginal, bins, 2)[:, codec._ordinary_mask]
+                       .sum(dim=1) / target.numel()).tolist()
+    expected_capped[0] += record.sample_payload_rate
+    assert record.oracle_full_si_capped_prior_stage_rates == pytest.approx(expected_capped)
     reconstruction = codec.decode(encoded, record)
     assert torch.equal(reconstruction[sampled], acquired)
     oracle_state = {name: value.clone() for name, value in codec._oracle_full_si_prior_model.state_dict().items()}

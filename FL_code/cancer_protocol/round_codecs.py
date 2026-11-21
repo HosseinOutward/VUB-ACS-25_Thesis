@@ -94,6 +94,8 @@ class CancerRecord(CompressionRecord):
     server_si_prior_rate: float | None = None
     oracle_full_si_prior_rate: float | None = None
     oracle_full_si_prior_stage_rates: list[float] | None = None
+    # Diagnostic bound, not a transport: each element pays min(oracle prior, marginal) code length.
+    oracle_full_si_capped_prior_stage_rates: list[float] | None = None
     marginal_rate: float | None = None
     stage_mses: list[float] | None = None
     stage_wmapes: list[float] | None = None
@@ -256,6 +258,7 @@ class _WZRoundCodec(BaseRoundCodec):
                 "server_si_prior_rate": True,
                 "oracle_full_si_prior_rate": True,
                 "oracle_full_si_prior_stage_rates": True,
+                "oracle_full_si_capped_prior_stage_rates": True,
                 "marginal_rate": True,
                 "coder_rate": False,
                 "coder_stage_rates": False,
@@ -391,8 +394,10 @@ class _WZRoundCodec(BaseRoundCodec):
 
         marginal_prior = PriorCalculator.compute_marginal_prior(
             bins, self.c_cfg.bins_per_plane, self.c_cfg.num_planes)
-        record.update_record_fields(marginal_rate=PriorCalculator.compute_rate_from_prior_tensor(
-            marginal_prior, bins, self.c_cfg.num_planes))
+        record.update_record_fields(
+            marginal_rate=PriorCalculator.compute_rate_from_prior_tensor(marginal_prior, bins, self.c_cfg.num_planes),
+            oracle_full_si_capped_prior_stage_rates=PriorCalculator.compute_capped_code_lengths(
+                oracle_prior, marginal_prior, bins, self.c_cfg.num_planes).mean(dim=1).tolist())
         self.collect_element_rates(quantizer_prior_code_lengths, bins, record)
         return {"payload_content": (bins, metadata)}
 
