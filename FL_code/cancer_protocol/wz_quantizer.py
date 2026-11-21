@@ -25,7 +25,7 @@ from FL_code.FL_core.utils import (
 
 from .brent_wz_models import EncoderDecoderLayeredRNN
 from .history import _CHUNK_ELEMENTS, CompressedHistoryVector, HistoryVector
-from .prior_code import INFERENCE_BATCH, DedupedPriorCalculator, PriorCalculator
+from .prior_code import INFERENCE_BATCH, DedupedPriorCalculator, PriorCalculator, excess_rate_penalty
 
 
 # Below this point, exact grouping costs more than the avoided RNN work.
@@ -695,6 +695,10 @@ class WZcfgQuant(BaseModel):
     prior_train_repeats: int = 3
     max_training_attempts: int = Field(default=8, ge=1, strict=True)
     prior_retrain_epochs: int = Field(default=30, ge=1, strict=True)
+    # Weight and ramp-in fraction of excess_rate_penalty in both the quantizer and prior fine-tuning
+    # losses; a zero weight disables it. Defaults: Experiments/Archive/2026-11_prior_excess_penalty.
+    prior_excess_weight: float = Field(default=0.2, ge=0)
+    prior_excess_ramp: float = Field(default=0.5, ge=0, le=1)
 
     training_progress_bar: bool = False
     training_log_every_epochs: int | None = None
@@ -889,7 +893,8 @@ class WZQuantizerCancer:
             posterior_prob = soft_codes[plane][sample_indices, bins[plane]]
             prior_prob = priors[plane][sample_indices, bins[plane]]
             rate = _sample_mean(
-                torch.log((posterior_prob + 1e-12) / (prior_prob + 1e-12)),
+                torch.log((posterior_prob + 1e-12) / (prior_prob + 1e-12))
+                + excess_rate_penalty(prior_prob, c_cfg, progress),
                 sample_weights,
             )
 

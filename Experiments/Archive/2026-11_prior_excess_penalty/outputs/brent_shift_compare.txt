@@ -1,0 +1,19 @@
+rate gap % vs brent_shift_w0.0 (negative favors the run)
+  brent_shift_w0.05      2b froze fine-   -8.7  2b froze quant  -26.0  2b train fine-   +0.5  2b train quant  +10.2  4b froze fine-   -3.8  4b froze quant  -21.7  4b train fine-   +0.4  4b train quant   +8.1
+  brent_shift_w0.2       2b froze fine-  -13.5  2b froze quant  -26.2  2b train fine-   +3.4  2b train quant  +11.1  4b froze fine-   -7.7  4b froze quant  -21.6  4b train fine-   +2.3  4b train quant   +9.5
+  brent_shift_w0.7       2b froze fine-  -16.4  2b froze quant  -25.8  2b train fine-  +10.8  2b train quant  +10.5  4b froze fine-  -13.1  4b froze quant  -23.0  4b train fine-   +4.9  4b train quant   +8.2
+  brent_shift_sq_w0.05   2b froze fine-   +8.6  2b froze quant   -1.8  2b train fine-   +3.6  2b train quant   +2.4  4b froze fine-   -3.1  4b froze quant  -11.1  4b train fine-   -0.4  4b train quant   -1.7
+  brent_shift_sq_w0.2    2b froze fine-  -12.6  2b froze quant  -16.1  2b train fine-   +3.9  2b train quant   -0.3  4b froze fine-   -7.6  4b froze quant  -12.6  4b train fine-   +0.9  4b train quant   -1.1
+blow-ups (stage rate above the raw symbol rate):
+  brent_shift_w0.0       quantizer 2b t1 frozen st3 1.019 | max element bits 26.6
+  brent_shift_w0.0       native    none | max element bits 26.6
+  brent_shift_w0.05      quantizer none | max element bits 21.7
+  brent_shift_w0.05      native    none | max element bits 25.9
+  brent_shift_w0.2       quantizer none | max element bits 26.6
+  brent_shift_w0.2       native    none | max element bits 26.6
+  brent_shift_w0.7       quantizer none | max element bits 24.9
+  brent_shift_w0.7       native    none | max element bits 19.3
+  brent_shift_sq_w0.05   quantizer none | max element bits 26.6
+  brent_shift_sq_w0.05   native    none | max element bits 26.6
+  brent_shift_sq_w0.2    quantizer none | max element bits 26.6
+  brent_shift_sq_w0.2    native    none | max element bits 26.6
